@@ -24,10 +24,10 @@ export const solutionsMegaMenu: SolutionsColumn[] = [
     tagline: "Hands-on bots & prototyping",
     items: [
       { label: "Robotics Kits", href: "https://www.ttrc.store/", desc: "Buy on Official TTRC Store", isExternal: true },
-      { label: "Project Development", href: "/projects", desc: "Hardware guidance & capstones" },
+      { label: "PCB Services", href: "/services/pcb-design-fabrication-assembly", desc: "Custom circuit fabrication & PCBA" },
       { label: "3D Printing", href: "/services/3d-printing", desc: "High quality PLA, PETG & TPU prints" },
       { label: "Laser Cutting", href: "/services/laser-cutting", desc: "Precision stainless steel sheet cutting" },
-      { label: "PCB Services", href: "/services/pcb-design-fabrication-assembly", desc: "Custom circuit fabrication" },
+      { label: "Project Development", href: "/projects", desc: "Hardware guidance & capstones" },
       { label: "Robotics Training", href: "/courses", desc: "Beginner to advanced courses" }
     ]
   },
@@ -66,8 +66,8 @@ export const solutionsMegaMenu: SolutionsColumn[] = [
     audience: "Startups & Teams",
     tagline: "Speed-to-market prototypes",
     items: [
-      { label: "Rapid Prototyping", href: "/services/3d-printing", desc: "Functional concept parts" },
-      { label: "PCB Development", href: "/services/pcb-design-fabrication-assembly", desc: "Schematic to assembled board" },
+      { label: "Robotics Kits & Motors", href: "https://www.ttrc.store/", desc: "Verified controllers & actuators", isExternal: true },
+      { label: "PCB Development", href: "/services/pcb-design-fabrication-assembly", desc: "Schematic to assembled PCBA" },
       { label: "3D Printing & Enclosures", href: "/services/3d-printing", desc: "PLA, PETG & TPU custom parts" },
       { label: "Laser Cutting", href: "/services/laser-cutting", desc: "Stainless steel chassis & brackets" },
       { label: "Product Engineering", href: "/solutions", desc: "Full-lifecycle engineering" }
@@ -100,9 +100,9 @@ export const servicesMegaMenu = {
       title: "Prototyping & Fabrication",
       isStrategic: true,
       items: [
+        { label: "PCB Services", href: "/services/pcb-design-fabrication-assembly", desc: "Design + Fabrication + Assembly (PCBA)", badge: "Strategic" },
         { label: "3D Printing", href: "/services/3d-printing", desc: "High Quality & Affordable (PLA, PETG, TPU)", badge: "Strategic" },
-        { label: "Laser Cutting", href: "/services/laser-cutting", desc: "Precision Stainless Steel Cutting (Not Wood)", badge: "Strategic" },
-        { label: "PCB Services", href: "/services/pcb-design-fabrication-assembly", desc: "Design + Fabrication + Assembly (PCBA)", badge: "Strategic" }
+        { label: "Laser Cutting", href: "/services/laser-cutting", desc: "Precision Stainless Steel Cutting (Not Wood)", badge: "Strategic" }
       ]
     },
     {

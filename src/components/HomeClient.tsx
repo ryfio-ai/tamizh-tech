@@ -207,22 +207,38 @@ function LazyVideo({ src = "/3d printing.mp4" }: { src?: string }) {
   );
 }
 
-// Hero Carousel Slides: Exactly 3 Slides (Laser Cutting Video, 3D Printing Video, Official TTRC Store)
+// Hero Carousel Slides: Prioritized Order (RoboKits & Store -> PCB Fabrication Video -> 3D Printing Video -> Laser Cutting Video)
 const heroSlides = [
   {
-    id: "laser-cutting-video",
-    badge: "FIBER LASER CUTTING",
-    title: "Precision Laser Cutting Services",
-    subtitle: "SS304/SS316 Stainless Steel & Sheet Metal Precision Fabrication",
-    videoSrc: "/laser-cutting.mp4",
-    image: "/service/laser-cutting-services.png",
-    imageAlt: "Tamizh Tech Precision Laser Cutting in Coimbatore",
+    id: "ttrc-store",
+    badge: "ROBOKITS & COMPETITION BOTS",
+    title: "Official Tamizh Tech Store",
+    subtitle: "Buy Verified Robots, STEM Kits & FlySky Transmitters Online",
+    videoSrc: null,
+    image: "/hero-combined.jpg",
+    imageAlt: "Tamizh Tech Robotics official ecommerce platform TTRC Store",
     price: null,
     regularPrice: null,
     discount: null,
-    href: "/services/laser-cutting",
-    ctaText: "Explore Laser Cutting",
-    eyebrow: "INDUSTRIAL PRECISION SHEET METAL FABRICATION",
+    href: "https://www.ttrc.store/",
+    ctaText: "Explore RoboKits Store",
+    eyebrow: "NOW LIVE: OFFICIAL TAMIZH TECH STORE — WWW.TTRC.STORE",
+    isExternal: true,
+  },
+  {
+    id: "pcb-fabrication-video",
+    badge: "PCB FABRICATION & PCBA",
+    title: "Turnkey PCB Fabrication & Assembly",
+    subtitle: "1–4 Layer FR-4 Circuit Boards, SMT Assembly & Custom Robotics Controllers",
+    videoSrc: "/pcb1.mp4",
+    image: "/pcb.jpg",
+    imageAlt: "Tamizh Tech Turnkey PCB Fabrication and SMT Assembly in Coimbatore",
+    price: null,
+    regularPrice: null,
+    discount: null,
+    href: "/services/pcb-design-fabrication-assembly",
+    ctaText: "Explore PCB Services",
+    eyebrow: "TURNKEY PCB FABRICATION, SMT ASSEMBLY & DFM VERIFICATION",
     isExternal: false,
   },
   {
@@ -242,20 +258,20 @@ const heroSlides = [
     isExternal: false,
   },
   {
-    id: "ttrc-store",
-    badge: "OFFICIAL STORE • TTRC.STORE",
-    title: "Official Tamizh Tech Store",
-    subtitle: "Buy Verified Robots, STEM Kits & FlySky Transmitters Online",
-    videoSrc: null,
-    image: "/hero-combined.jpg",
-    imageAlt: "Tamizh Tech Robotics official ecommerce platform TTRC Store",
+    id: "laser-cutting-video",
+    badge: "FIBER LASER CUTTING",
+    title: "Precision Laser Cutting Services",
+    subtitle: "SS304/SS316 Stainless Steel & Sheet Metal Precision Fabrication (Not Wood)",
+    videoSrc: "/laser-cutting.mp4",
+    image: "/service/laser-cutting-services.png",
+    imageAlt: "Tamizh Tech Precision Laser Cutting in Coimbatore",
     price: null,
     regularPrice: null,
     discount: null,
-    href: "https://www.ttrc.store/",
-    ctaText: "Visit TTRC Store",
-    eyebrow: "NOW LIVE: OFFICIAL TAMIZH TECH STORE — WWW.TTRC.STORE",
-    isExternal: true,
+    href: "/services/laser-cutting",
+    ctaText: "Explore Laser Cutting",
+    eyebrow: "INDUSTRIAL PRECISION SHEET METAL FABRICATION",
+    isExternal: false,
   },
 ];
 
@@ -1078,8 +1094,113 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* 3D Printing Service Section */}
+      {/* PCB Fabrication & Assembly Service Section */}
       <section className="section bg-white py-24 border-t border-border/30">
+        <div className="container px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left side: Video with Double-Bezel Frame */}
+            <AnimatedSection className="lg:col-span-6 relative" direction="left">
+              <div className="p-2 sm:p-2.5 rounded-[2rem] bg-slate-100/90 ring-1 ring-slate-200/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)]">
+                <div className="relative aspect-video bg-black rounded-[calc(2rem-0.5rem)] overflow-hidden border border-slate-200/60 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)] group">
+                  <LazyVideo src="/pcb1.mp4" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none flex flex-col justify-end p-5 md:p-6">
+                    <span className="text-[10px] font-bold text-[#FF6B00] tracking-widest uppercase mb-1 block">
+                      TAMIZHTECH ELECTRONICS LAB
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-white font-heading">
+                      Active SMT Soldering & Bench Testing
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-0.5 hidden sm:block">
+                      1–4 layer FR-4 bare board fabrication, fine-pitch QFP placement, and power rail bring-up in Coimbatore.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </AnimatedSection>
+
+            {/* Right side: Copy, Micro Gallery & Actions */}
+            <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left" direction="right" delay={0.1}>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 text-xs font-bold tracking-wide uppercase mb-4 w-fit">
+                <Cpu className="w-3.5 h-3.5 text-teal-600" />
+                <span>Turnkey Electronics Engineering</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black text-text-primary mb-6 leading-tight font-heading">
+                Turnkey PCB Fabrication & Assembly <br />
+                <span className="text-accent underline decoration-2 decoration-accent/40 underline-offset-4">From Schematic to Hardware</span>
+              </h2>
+              <p className="text-text-secondary text-base leading-relaxed mb-4">
+                <strong>Turnkey PCB assembly</strong> is an end-to-end manufacturing service where a single provider manages every step—from design file review and BOM component sourcing to bare board fabrication, automated SMT/THT assembly, and rigorous testing (AOI, X-ray, ICT). Available as Full Turnkey or Partial Turnkey (Consignment) in Coimbatore with Pan-India dispatch.
+              </p>
+
+              {/* Real Boards Gallery Strip */}
+              <div className="grid grid-cols-4 gap-2 mb-6">
+                {[
+                  { src: "/pcb.jpg", label: "Custom FR-4" },
+                  { src: "/pcb3.jpg", label: "Bare vs PCBA" },
+                  { src: "/pcb4.jpg", label: "20A ESC Driver" },
+                  { src: "/pcb5.jpg", label: "SMT Rework Lab" },
+                ].map((item, idx) => (
+                  <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-slate-200/80 bg-slate-100 group/img">
+                    <Image
+                      src={item.src}
+                      alt={item.label}
+                      fill
+                      className="object-cover group-hover/img:scale-110 transition-transform duration-300"
+                      sizes="(max-width: 768px) 25vw, 120px"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-black/70 p-1 text-[9px] font-bold text-white text-center truncate">
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                {[
+                  "Full Turnkey & Partial Turnkey (Consignment)",
+                  "Single Point of Contact & Lower Risk",
+                  "BOM Sourcing from Authorized Distributors",
+                  "1, 2 & 4 Layer FR-4 (Lead-Free HASL / ENIG)",
+                  "Automated SMT & Through-Hole Soldering",
+                  "AOI & Hardware Power Rail Bring-Up Testing"
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-text-secondary">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row gap-3.5">
+                <a
+                  href="https://wa.me/918148045030?text=Hi%20TamizhTech,%20I%20am%20interested%20in%20your%20Turnkey%20PCB%20Design%2C%20Fabrication%20%26%20Assembly%20Services.%20Please%20share%20quotation%20details."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto"
+                >
+                  <button className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-center pl-6 pr-2 py-2.5 text-xs sm:text-sm font-bold text-white bg-accent hover:bg-accent-hover rounded-full shadow-xs hover:shadow-md active:scale-[0.98] transition-all group">
+                    <span>Order PCB via WhatsApp</span>
+                    <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center ml-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-105 shrink-0">
+                      <ArrowRight className="w-3.5 h-3.5 text-white" />
+                    </span>
+                  </button>
+                </a>
+                <Link href="/services/pcb-design-fabrication-assembly" className="w-full sm:w-auto">
+                  <button className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-center pl-6 pr-2 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200/80 rounded-full shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all group">
+                    <span>Explore PCB Services</span>
+                    <span className="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-accent/10 flex items-center justify-center ml-3 transition-all duration-300 group-hover:translate-x-0.5 group-hover:scale-105 shrink-0">
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-700 group-hover:text-accent" />
+                    </span>
+                  </button>
+                </Link>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* 3D Printing Service Section */}
+      <section className="section bg-subtle py-24 border-t border-border/30">
         <div className="container px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left side: Video */}

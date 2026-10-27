@@ -87,11 +87,11 @@ export function Footer() {
               <div className="pt-2 text-[11px] font-semibold text-slate-500 space-y-1">
                 <div className="flex items-center gap-1.5 text-slate-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                  <span>Robotics & Industrial Automation</span>
+                  <span>RoboKits, PCB Fabrication, 3D Printing & Laser Cutting</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-slate-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                  <span>3D Printing, Laser Cutting & PCB</span>
+                  <span>Robotics & Industrial Automation</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-slate-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
@@ -145,6 +145,20 @@ export function Footer() {
                 Services
               </h3>
               <ul className="space-y-2 text-xs">
+                <li className="pt-1 pb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Prototyping & Fabrication</span>
+                  <div className="space-y-1.5 pl-2 border-l border-orange-200">
+                    <Link href="/services/pcb-design-fabrication-assembly" className="text-[#FF6B00] font-semibold hover:underline block">
+                      PCB Services (Design + PCBA)
+                    </Link>
+                    <Link href="/services/3d-printing" className="text-[#FF6B00] font-semibold hover:underline block">
+                      3D Printing (Design + Print)
+                    </Link>
+                    <Link href="/services/laser-cutting" className="text-[#FF6B00] font-semibold hover:underline block">
+                      Laser Cutting (SS Sheet Metal)
+                    </Link>
+                  </div>
+                </li>
                 <li>
                   <Link href="/services#robotics" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
                     Robotics & Automation
@@ -154,20 +168,6 @@ export function Footer() {
                   <Link href="/industrial-automation-coimbatore" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
                     Industrial Automation (PLC/SCADA)
                   </Link>
-                </li>
-                <li className="pt-1 pb-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Rapid Prototyping</span>
-                  <div className="space-y-1.5 pl-2 border-l border-orange-200">
-                    <Link href="/services/3d-printing" className="text-[#FF6B00] font-semibold hover:underline block">
-                      3D Printing (Design + Print)
-                    </Link>
-                    <Link href="/services/laser-cutting" className="text-[#FF6B00] font-semibold hover:underline block">
-                      Laser Cutting (SS Sheet Metal)
-                    </Link>
-                    <Link href="/services/pcb-design-fabrication-assembly" className="text-[#FF6B00] font-semibold hover:underline block">
-                      PCB Services (Design + PCBA)
-                    </Link>
-                  </div>
                 </li>
                 <li>
                   <Link href="/services#embedded" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
@@ -342,9 +342,9 @@ export function Footer() {
               </button>
               {openAccordions.services && (
                 <ul className="pt-2 pl-2 space-y-2 text-xs text-slate-600">
+                  <li><Link href="/services/pcb-design-fabrication-assembly" className="text-[#FF6B00] font-semibold">PCB Services (Design + PCBA)</Link></li>
                   <li><Link href="/services/3d-printing" className="text-[#FF6B00] font-semibold">3D Printing (Design + Print)</Link></li>
                   <li><Link href="/services/laser-cutting" className="text-[#FF6B00] font-semibold">Laser Cutting (SS Metal)</Link></li>
-                  <li><Link href="/services/pcb-design-fabrication-assembly" className="text-[#FF6B00] font-semibold">PCB Services (Design + PCBA)</Link></li>
                   <li><Link href="/services#robotics" className="hover:text-[#FF6B00]">Robotics & Automation</Link></li>
                   <li><Link href="/industrial-automation-coimbatore" className="hover:text-[#FF6B00]">Industrial Automation</Link></li>
                   <li><Link href="/solutions/schools" className="hover:text-[#FF6B00]">STEM Tinkering Labs</Link></li>

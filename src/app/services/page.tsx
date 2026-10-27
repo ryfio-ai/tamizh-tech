@@ -109,6 +109,108 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* PCB Fabrication & Assembly Service Showcase Section */}
+      <section id="pcb-showcase" className="section bg-white py-24 border-t border-border/30 scroll-mt-24">
+        <div className="container px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left side: Real Video & Real Media Badges */}
+            <AnimatedSection className="lg:col-span-6 relative aspect-video bg-black rounded-3xl overflow-hidden border border-border shadow-xl group">
+              <video
+                src="/pcb1.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none flex flex-col justify-end p-6 md:p-8">
+                <span className="text-[10px] font-bold text-accent tracking-widest uppercase mb-1 block">
+                  Verified Electronics Workshop
+                </span>
+                <h3 className="text-lg md:text-xl font-bold text-white font-heading">
+                  Active SMT Soldering & PCBA Rework
+                </h3>
+                <p className="text-xs text-slate-300 mt-1 max-w-md hidden sm:block">
+                  Precision fine-pitch component placement, reflow soldering, and bench brings-up in Coimbatore.
+                </p>
+              </div>
+            </AnimatedSection>
+
+            {/* Right side: Copy & WhatsApp Button */}
+            <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left" direction="right" delay={0.1}>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 text-xs font-bold tracking-wide uppercase mb-4 w-fit">
+                <Cpu className="w-3.5 h-3.5 text-teal-600" />
+                <span>Turnkey Electronics Engineering</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black text-text-primary mb-6 leading-tight font-heading">
+                Turnkey PCB Fabrication & Assembly <br />
+                <span className="text-accent underline decoration-2 decoration-accent/40 underline-offset-4">From Schematic to Hardware</span>
+              </h2>
+              <p className="text-text-secondary text-base md:text-lg leading-relaxed mb-4">
+                <strong>Turnkey PCB assembly</strong> is an end-to-end manufacturing service where a single provider manages every step—from design file review and BOM component sourcing to bare board fabrication, automated SMT/THT assembly, and comprehensive testing (AOI, X-ray, ICT). Available as Full Turnkey or Partial Turnkey (Consignment) in Coimbatore with Pan-India dispatch.
+              </p>
+
+              {/* Real Boards Gallery Strip */}
+              <div className="grid grid-cols-4 gap-2 mb-6">
+                {[
+                  { src: "/pcb.jpg", label: "Custom FR-4" },
+                  { src: "/pcb3.jpg", label: "Bare vs PCBA" },
+                  { src: "/pcb4.jpg", label: "20A ESC Driver" },
+                  { src: "/pcb5.jpg", label: "SMT Rework Lab" },
+                ].map((item, idx) => (
+                  <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-slate-200/80 bg-slate-100 group/img">
+                    <Image
+                      src={item.src}
+                      alt={item.label}
+                      fill
+                      className="object-cover group-hover/img:scale-110 transition-transform duration-300"
+                      sizes="(max-width: 768px) 25vw, 120px"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-black/70 p-1 text-[9px] font-bold text-white text-center truncate">
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                {[
+                  "Full Turnkey & Partial Turnkey (Consignment)",
+                  "Single Point of Contact & Lower Risk",
+                  "BOM Sourcing from Authorized Distributors",
+                  "1, 2 & 4 Layer FR-4 (Lead-Free HASL / ENIG)",
+                  "Automated SMT & Through-Hole Soldering",
+                  "AOI & Hardware Power Rail Bring-Up Testing"
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-text-secondary">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a
+                  href="https://wa.me/918148045030?text=Hi%20TamizhTech,%20I%20am%20interested%20in%20your%20Turnkey%20PCB%20Design%2C%20Fabrication%20%26%20Assembly%20Services.%20Please%20share%20quotation%20details."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto"
+                >
+                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
+                    Order PCB via WhatsApp
+                  </Button>
+                </a>
+                <Link href="/services/pcb-design-fabrication-assembly" className="w-full sm:w-auto">
+                  <Button variant="outline" size="lg" className="w-full justify-center border-border hover:bg-slate-50 font-bold rounded-lg px-8 py-3.5">
+                    View PCB Service Details
+                  </Button>
+                </Link>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
       {/* 3D Printing Service Showcase Section */}
       <section id="3d-printing-showcase" className="section bg-subtle py-24 border-t border-border/30 scroll-mt-24">
         <div className="container px-6">

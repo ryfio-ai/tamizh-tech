@@ -112,6 +112,36 @@ export const metadata: Metadata = {
     "Industrial Robotics Solutions",
     "Robotics Integration Services",
     "Robotics R&D Company",
+    // 8. PCB Fabrication, Design & Assembly (PCBA)
+    "PCB Fabrication Service India",
+    "PCB Fabrication Coimbatore",
+    "Turnkey PCB Assembly India",
+    "SMD PCB Assembly Coimbatore",
+    "PCB Design Service Coimbatore",
+    "Circuit Board Fabrication Tamil Nadu",
+    "Custom PCB Prototype Manufacturing",
+    "Robotics Motor Driver PCB",
+    "FR4 PCB Fabrication India",
+    "ESC Controller Board Manufacturing",
+    "Surface Mount Technology Assembly India",
+    "PCB Printing Service Coimbatore",
+    // 9. 3D Printing & Additive Manufacturing
+    "3D Printing Service Coimbatore",
+    "Rapid Prototyping Services Coimbatore",
+    "PLA PETG TPU 3D Printing",
+    "Custom Robotics 3D Printing",
+    "FDM 3D Printing India",
+    // 10. Stainless Steel Laser Cutting
+    "Laser Cutting Coimbatore",
+    "Stainless Steel Laser Cutting Coimbatore",
+    "Fiber Laser Sheet Metal Cutting",
+    "SS 304 Laser Cutting India",
+    "Robotics Chassis Laser Cutting",
+    // 11. Robokits & Online Hardware
+    "Robokits India",
+    "Robokits Coimbatore",
+    "Robotics Kits Online India",
+    "TTRC Store Robotics Hardware",
   ]
 };
 

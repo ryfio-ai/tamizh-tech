@@ -41,13 +41,13 @@ export interface QuoteModalProps {
 }
 
 const SERVICE_OPTIONS = [
+  { id: "products", label: "Robotics Kits & Products", subtitle: "Competition Bots & Official TTRC Store", icon: Layers },
+  { id: "pcb-services", label: "PCB Services", subtitle: "Design + Fabrication + Assembly (PCBA)", icon: Cpu },
   { id: "3d-printing", label: "3D Printing", subtitle: "Prototypes, Custom Parts, Miniatures (PLA/PETG/TPU)", icon: Printer },
-  { id: "laser-cutting", label: "Laser Cutting", subtitle: "Stainless Steel Cutting (Not Wood)", icon: Scissors },
-  { id: "pcb-services", label: "PCB Services", subtitle: "Design + Fabrication + Assembly", icon: Cpu },
+  { id: "laser-cutting", label: "Laser Cutting", subtitle: "Stainless Steel SS 304/316 Cutting (Not Wood)", icon: Scissors },
   { id: "robotics", label: "Robotics & Automation", subtitle: "Custom Autonomous & Manipulator Systems", icon: Bot },
   { id: "industrial-automation", label: "Industrial Automation", subtitle: "PLC, SCADA & Factory Lines", icon: Factory },
   { id: "stem-labs", label: "STEM Lab Setup", subtitle: "School & College ATL / Innovation Labs", icon: FlaskConical },
-  { id: "products", label: "Robotics Kits & Products", subtitle: "Competition Bots & FlySky Controllers", icon: Layers },
   { id: "training", label: "Training & Workshops", subtitle: "Hands-on Technical Upskilling", icon: GraduationCap },
   { id: "custom-engineering", label: "Custom Engineering / R&D", subtitle: "Bespoke Hardware & Prototyping", icon: Wrench },
 ];

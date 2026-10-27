@@ -1,17 +1,31 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Industrial Automation & PCB Design Coimbatore | TamizhTech",
-  description: "Expert industrial automation, PCB design, 3D printing, and laser cutting services in Coimbatore. Engineered for reliability. Request a quote.",
+  title: "PCB Fabrication, 3D Printing & Laser Cutting Services in Coimbatore | Tamizh Tech",
+  description: "Comprehensive engineering services in Coimbatore: turnkey PCB design & PCBA fabrication, high-precision 3D printing (PLA/PETG/TPU), stainless steel fiber laser cutting, and industrial automation. Fast prototype turnaround.",
+  keywords: [
+    "pcb fabrication service coimbatore",
+    "pcb assembly service india",
+    "turnkey pcba prototyping",
+    "custom pcb design coimbatore",
+    "smd pcb assembly",
+    "3d printing services coimbatore",
+    "rapid prototyping coimbatore",
+    "stainless steel laser cutting coimbatore",
+    "fiber laser sheet metal cutting",
+    "industrial automation coimbatore",
+    "robotics engineering coimbatore",
+    "fr4 circuit board fabrication"
+  ],
   alternates: {
     canonical: "https://www.tamizhtech.in/services",
   },
   openGraph: {
-    title: "Industrial Automation & PCB Design Coimbatore | TamizhTech",
-    description: "Expert industrial automation, PCB design, 3D printing, and laser cutting services in Coimbatore. Engineered for reliability. Request a quote.",
+    title: "PCB Fabrication, 3D Printing & Laser Cutting Services in Coimbatore | Tamizh Tech",
+    description: "Turnkey PCB design & PCBA fabrication, high-precision 3D printing, stainless steel fiber laser cutting, and industrial automation in Coimbatore.",
     url: "https://www.tamizhtech.in/services",
     type: "website",
-    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "TamizhTech Engineering Services" }]
+    images: [{ url: "/pcb.jpg", width: 1200, height: 630, alt: "Tamizh Tech PCB Fabrication and Engineering Services" }]
   }
 };
 

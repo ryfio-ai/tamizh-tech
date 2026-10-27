@@ -14,6 +14,7 @@ import { ServiceTechnicalArticles } from "@/components/services/ServiceTechnical
 import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { ServiceCta } from "@/components/services/ServiceCta";
 import { ServiceStickyCta } from "@/components/services/ServiceStickyCta";
+import { TurnkeyPcbBreakdown } from "@/components/services/TurnkeyPcbBreakdown";
 import { QuoteModal } from "@/components/forms/QuoteModal";
 import { trackMarketingEvent } from "@/lib/analytics";
 
@@ -71,18 +72,36 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         "name": "Tamizh Tech Robotics Company",
         "image": `${siteUrl}/logo/TTRC LOGO.png`,
         "telephone": "+91 81480 45030",
+        "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Coimbatore",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
-          "addressCountry": "India",
+          "postalCode": "641001",
+          "addressCountry": "IN",
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "11.0168",
+          "longitude": "76.9558"
         },
         "url": siteUrl,
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "India",
-      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Coimbatore"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
       "url": canonicalUrl,
     },
     {
@@ -129,6 +148,11 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         paragraphs={service.overview.paragraphs}
         highlights={service.overview.highlights}
       />
+
+      {/* 2.5 Turnkey PCB Assembly Breakdown (Definition, Scope, Full vs Partial, Benefits & GEO) */}
+      {service.slug === "pcb-design-fabrication-assembly" && (
+        <TurnkeyPcbBreakdown onOpenQuote={() => setIsQuoteOpen(true)} />
+      )}
 
       {/* 3. Capabilities & Materials */}
       <ServiceCapabilities

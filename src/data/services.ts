@@ -48,7 +48,24 @@ export const services: ServiceItem[] = [
     href: "/services/industrial-automation"
   },
 
-  // ── Prototyping & Fabrication (Strategic Commercial Services) ──
+  // ── Prototyping & Fabrication (Strategic Commercial Services: PCB -> 3D Printing -> Laser Cutting) ──
+  {
+    id: "pcb-services",
+    slug: "pcb-services",
+    title: "PCB Services",
+    subtitle: "Design + Fabrication + Assembly (PCBA)",
+    category: "prototyping",
+    image: "/pcb.jpg",
+    desc: "Turnkey printed circuit board services from schematic capture and multi-layer layout to precision bare board fabrication, SMT assembly, and hardware testing.",
+    features: [
+      "1, 2 & 4 Layer FR-4 bare board fabrication with HASL/ENIG finishes",
+      "Schematic design, multi-layer routing & DFM/DRC file validation",
+      "SMD & through-hole component assembly (PCBA) with fine-pitch QFPs",
+      "Power regulation, ESC motor drivers & custom robotics controller boards"
+    ],
+    color: "teal",
+    href: "/services/pcb-design-fabrication-assembly"
+  },
   {
     id: "3d-printing",
     slug: "3d-printing",
@@ -82,23 +99,6 @@ export const services: ServiceItem[] = [
     ],
     color: "yellow",
     href: "/services/laser-cutting"
-  },
-  {
-    id: "pcb-services",
-    slug: "pcb-services",
-    title: "PCB Services",
-    subtitle: "Design + Fabrication + Assembly",
-    category: "prototyping",
-    image: "/service/pcb-services.png",
-    desc: "Turnkey printed circuit board services from schematic capture and multi-layer layout to rapid prototype assembly and hardware testing.",
-    features: [
-      "Schematic design & multi-layer PCB layout",
-      "Gerber generation & DRC rule validation",
-      "SMD & through-hole component assembly (PCBA)",
-      "Power regulation & sensor interface boards"
-    ],
-    color: "teal",
-    href: "/services/pcb-design-fabrication-assembly"
   },
 
   // ── Technology ──

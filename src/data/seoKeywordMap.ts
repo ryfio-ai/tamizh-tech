@@ -172,14 +172,34 @@ export const seoKeywordMap: SEOKeywordMapping[] = [
     notes: "SMD pick-and-place, reflow, through-hole assembly."
   },
   {
-    keyword: "pcb design and assembly service",
+    keyword: "pcb fabrication service coimbatore",
+    intent: "COMMERCIAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    notes: "Turnkey FR-4 circuit board bare fabrication and SMT/THT assembly."
+  },
+  {
+    keyword: "turnkey pcb assembly india",
     intent: "COMMERCIAL",
     page: "/services/pcb-design-fabrication-assembly",
     audience: "B2B Enterprises",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "Turnkey PCBA prototyping and low-volume manufacturing."
+    primaryFocus: true,
+    notes: "Full turnkey PCBA prototyping, component procurement, and bench bringing-up."
+  },
+  {
+    keyword: "robokits india",
+    intent: "TRANSACTIONAL",
+    page: "/products/competition",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    notes: "Robo race, robo soccer, line follower, and combat bot hardware kits."
   },
   {
     keyword: "robotics automation",

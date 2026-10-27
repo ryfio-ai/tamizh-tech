@@ -79,10 +79,28 @@ export const seoKeywords: SEOKeywordTarget[] = [
     notes: "Factory automation, AGVs, AMRs, and custom conveyor sensor automation."
   },
   {
+    keyword: "pcb fabrication service coimbatore",
+    intent: "COMMERCIAL",
+    contentType: "service",
+    targetPage: "/services/pcb-design-fabrication-assembly",
+    priority: "HIGH",
+    businessValue: "PRIMARY_REVENUE",
+    notes: "Turnkey PCB design, bare board FR-4 fabrication, and SMT/THT assembly (PCBA) for robotics controllers and IoT prototypes."
+  },
+  {
+    keyword: "turnkey pcb assembly india",
+    intent: "B2B",
+    contentType: "service",
+    targetPage: "/services/pcb-design-fabrication-assembly",
+    priority: "HIGH",
+    businessValue: "PRIMARY_REVENUE",
+    notes: "Full-lifecycle PCB manufacturing from schematic review to assembled and bench-tested boards."
+  },
+  {
     keyword: "3d printing service coimbatore",
     intent: "COMMERCIAL",
     contentType: "service",
-    targetPage: "/services",
+    targetPage: "/services/3d-printing",
     priority: "HIGH",
     businessValue: "PRIMARY_REVENUE",
     notes: "High quality 3D printing services at affordable price. Prototypes, custom parts, robotic components, and miniatures in PLA, PETG, TPU."
@@ -91,10 +109,19 @@ export const seoKeywords: SEOKeywordTarget[] = [
     keyword: "stainless steel laser cutting coimbatore",
     intent: "B2B",
     contentType: "service",
-    targetPage: "/services",
+    targetPage: "/services/laser-cutting",
     priority: "HIGH",
     businessValue: "PRIMARY_REVENUE",
     notes: "High-precision laser cutting for stainless steel (SS 304, SS 316) sheet metal and robotic chassis panels (not wood)."
+  },
+  {
+    keyword: "robokits india",
+    intent: "TRANSACTIONAL",
+    contentType: "category",
+    targetPage: "/products/competition",
+    priority: "HIGH",
+    businessValue: "PRIMARY_REVENUE",
+    notes: "High-demand hardware query for competition robotics kits, ESCs, motors, and controllers."
   },
 
   // ── 3. B2B Educational Labs (Schools & Colleges) ──

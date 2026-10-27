@@ -276,7 +276,7 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
         title: "PCB Services",
         desc: "Custom schematic design, bare board fabrication, and component assembly (PCBA).",
         href: "/services/pcb-design-fabrication-assembly",
-        image: "/service/pcb-services.png"
+        image: "/pcb.jpg"
       },
       {
         slug: "robotics-automation",
@@ -455,6 +455,13 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     relatedServices: [
       {
+        slug: "pcb-design-fabrication-assembly",
+        title: "PCB Services",
+        desc: "Turnkey circuit board fabrication and SMT assembly for electronics controllers mounted on laser-cut chassis.",
+        href: "/services/pcb-design-fabrication-assembly",
+        image: "/pcb.jpg"
+      },
+      {
         slug: "3d-printing",
         title: "3D Printing Services",
         desc: "Complement metal laser-cut frames with lightweight 3D printed enclosures, brackets, and sensor mounts.",
@@ -499,7 +506,7 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     badge: "Turnkey Electronics Engineering",
     h1: "Turnkey PCB Services: Design, Fabrication & Assembly (PCBA)",
     heroSub: "Quality-focused PCB design, fabrication and assembly with quotation based on actual project scope. Structured stages covering schematic capture, multi-layer routing, bare board fabrication, and SMT/THT assembly.",
-    primaryImage: "/service/pcb-services.png",
+    primaryImage: "/pcb.jpg",
     targetAudience: "Electronics product designers, robotics developers, IoT startups, and engineering researchers needing custom circuit boards without coordinating multiple fragmented vendors.",
     problemSolved: "Eliminates multi-vendor coordination bottlenecks between schematic designers, bare PCB board houses, and assembly labs by managing full lifecycle in one workflow.",
     deliverable: "Customer's choice of: (1) Gerber manufacturing files, (2) Bare fabricated FR-4 circuit boards, or (3) Fully assembled and bench-tested PCBA units with verified power rails.",
@@ -508,8 +515,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     overview: {
       heading: "Complete Hardware Lifecycle: Schematic to Assembled Board",
       paragraphs: [
+        "Turnkey PCB assembly is an end-to-end manufacturing service where a single provider manages every step of creating a printed circuit board, including design file review, component procurement, bare board fabrication, surface mount (SMT) and through-hole assembly, testing, and final delivery.",
         "Tamizh Tech provides turnkey Printed Circuit Board (PCB) services tailored for robotics controllers, embedded systems, industrial telemetry, and IoT hardware developers in Coimbatore and across Tamil Nadu.",
-        "Instead of coordinating between separate design houses, board fabricators, and manual assembly technicians, our turnkey workflow covers schematic capture, multi-layer routing, Design for Manufacturing (DFM) verification, bare board fabrication, SMT/THT component assembly, and hardware power rail testing.",
+        "Instead of coordinating between separate design houses, board fabricators, and manual assembly technicians, our turnkey workflow covers component sourcing, bare board fabrication, SMT & THT assembly, and comprehensive inspection (AOI, X-ray, ICT). We support both Full Turnkey (where we handle 100% of procurement and production) and Partial Turnkey / Consignment (where you provide custom ICs and we source the rest).",
         "A common search query among developers is 'PCB printing'. In engineering practice, PCB printing refers to industrial circuit board fabrication—a multi-step chemical etching, photolithographic imaging, CNC drilling, and solder mask curing process on FR-4 laminates rather than office paper printing. We deliver industry-grade, IPC-compliant fabricated and assembled circuit boards built for harsh environments.",
         "We also assist engineering teams in optimizing physical board dimensions (length × width), component density, and layer stackups. Whether you are packaging a micro sensor node (25mm × 35mm), an ESP32/STM32 controller (50mm × 70mm), or a high-current motor driver (80mm × 100mm), our engineers ensure proper mounting hole keep-outs, connector clearances, and thermal dissipation paths before releasing Gerber files."
       ],
@@ -568,7 +576,7 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
         },
         {
           name: "Solder Mask & Legend",
-          desc: "High-contrast solder masks (Standard Green, Matte Black, Blue, Red) with legible component silkscreen reference designators.",
+          desc: "High-contrast solder masks (Standard Green, Matte Black, Purple, Blue, Red) with legible component silkscreen reference designators.",
           badge: "Crisp Silkscreen & Colors"
         }
       ]
@@ -597,25 +605,61 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     visualProof: [
       {
-        title: "Multi-Layer PCB Design & Routing",
-        desc: "High-density multi-layer routing, differential pair impedance matching, and ground plane design.",
-        image: "/service/pcb-services.png",
+        title: "SMT Assembly & Soldering Rework",
+        desc: "Active bench assembly, precision SMD soldering, and manual rework in our Coimbatore laboratory.",
+        image: "/pcb.jpg",
+        type: "video",
+        videoSrc: "/pcb1.mp4"
+      },
+      {
+        title: "Multi-Layer Circuit Board Quality Inspection",
+        desc: "Fabricated bare circuit boards and populated PCBA units inspected for trace continuity and zero short circuits.",
+        image: "/pcb3.jpg",
+        type: "video",
+        videoSrc: "/pcb2.mp4"
+      },
+      {
+        title: "Custom Fabricated FR-4 Circuit Boards",
+        desc: "Tamizh Tech signature matte black and purple solder mask bare boards with high-contrast silkscreen and gold pads.",
+        image: "/pcb.jpg",
         type: "image"
       },
       {
-        title: "Assembled Hardware & PCBA Bring-Up",
-        desc: "SMT assembled circuit boards with microcontrollers, power regulators, and communication transceivers.",
-        image: "/gallery/16.jpeg",
+        title: "Bare Etched Board vs Assembled PCBA",
+        desc: "Dual view of bare FR-4 routing layout alongside fully assembled 20A motor controller with QFP microcontroller.",
+        image: "/pcb3.jpg",
         type: "image"
       },
       {
-        title: "Integrated Electronics in Robotic Systems",
-        desc: "Custom motor drive and power distribution circuit boards mounted in operational hardware assemblies.",
-        image: "/gallery/17.jpeg",
+        title: "3S-4S LiPo 20A ESC Controller Boards",
+        desc: "In-house engineered robotics motor speed controllers with www.tamizhtech.in silkscreen and high-current copper traces.",
+        image: "/pcb4.jpg",
+        type: "image"
+      },
+      {
+        title: "Precision SMT Rework & Hardware Bring-Up",
+        desc: "Fine-pitch soldering, copper braid desoldering, and DC power rail validation under laboratory fixtures.",
+        image: "/pcb5.jpg",
         type: "image"
       }
     ],
     faqs: [
+      {
+        q: "What is turnkey PCB assembly?",
+        a: "Turnkey PCB assembly is an end-to-end manufacturing service where a single provider manages every step of creating a printed circuit board, including design file review, component procurement, bare board fabrication, surface mount (SMT) and through-hole assembly, testing, and final delivery. Clients only need to provide Gerber files and a Bill of Materials (BOM), eliminating the burden of coordinating multiple fragmented vendors."
+      },
+      {
+        q: "What is included in turnkey PCB assembly?",
+        a: "Turnkey PCB assembly includes four key stages: (1) Component Sourcing: The manufacturer purchases all parts listed in your BOM from authorized distributors; (2) PCB Fabrication: Bare circuit boards are produced according to your Gerber files and dimensional specifications (1, 2, or 4 layers in FR-4); (3) Assembly: Components are mounted using automated SMT pick-and-place machines, reflow soldering, and wave or hand soldering for through-hole parts; and (4) Testing and Inspection: Boards are rigorously validated using Automated Optical Inspection (AOI), X-ray for BGAs, In-Circuit Testing (ICT), or functional hardware testing."
+      },
+      {
+        q: "What is the difference between full turnkey and partial turnkey PCB assembly?",
+        a: "In Full Turnkey PCB assembly, the vendor handles 100% of the process—from procuring every resistor, capacitor, and IC to final assembly, testing, and packaging. You only provide the Gerber design files and BOM. In Partial Turnkey (Consignment), you supply specialized, proprietary, or hard-to-find components yourself, while the manufacturer sources standard passives, fabricates the bare boards, and performs assembly and testing."
+      },
+      {
+        q: "What are the key benefits of turnkey PCB assembly?",
+        a: "The three primary benefits of turnkey PCB assembly are: (1) Single Point of Contact: No need to coordinate between separate board fabricators, parts distributors, and assembly houses; (2) Faster Lead Times: Streamlined integrated workflows remove waiting gaps between different supply chain vendors; and (3) Lower Risk: The manufacturer verifies component compatibility, lifecycle status (NRND/EOL), and netlists early to catch design or sourcing issues before mass production."
+      },
       {
         q: "What is PCB design?",
         a: "PCB design is the engineering process of taking a circuit schematic and translating it into a physical board layout. It involves component placement, routing conductive copper traces across multiple layers, establishing continuous ground planes, observing design rule clearances (DRC), and generating RS-274X Gerber and drill files for manufacturing."
@@ -830,9 +874,26 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     whatsappMessage: "Hi Tamizh Tech, I need PCB Design/Fabrication/Assembly support for my hardware project.",
     seo: {
-      title: "Turnkey PCB Design, Fabrication & Assembly in Coimbatore | Tamizh Tech",
-      description: "End-to-end PCB services in Coimbatore. Schematic design, multi-layer routing, bare board fabrication, and SMT/THT assembly (PCBA). Rapid prototype delivery. Get a quote.",
-      keywords: ["pcb design coimbatore", "pcba service coimbatore", "turnkey pcb assembly", "smt assembly coimbatore", "circuit board fabrication"]
+      title: "PCB Fabrication & Turnkey PCBA Services in Coimbatore | Tamizh Tech",
+      description: "Premier turnkey PCB design, bare board fabrication, and SMT/THT assembly (PCBA) services in Coimbatore, India. 1-4 layer FR-4, Lead-Free HASL, ENIG, rapid prototyping. Direct quotation.",
+      keywords: [
+        "pcb fabrication service india",
+        "pcb design coimbatore",
+        "pcba service coimbatore",
+        "turnkey pcb assembly coimbatore",
+        "turnkey pcb assembly india",
+        "smt assembly coimbatore",
+        "circuit board fabrication coimbatore",
+        "custom pcb design india",
+        "fr4 pcb fabrication tamil nadu",
+        "prototype pcb manufacturing india",
+        "low volume pcb assembly",
+        "robotics motor driver pcb",
+        "esc controller board fabrication",
+        "pcb printing service coimbatore",
+        "surface mount technology assembly",
+        "gerber dfm check service"
+      ]
     }
   },
 
