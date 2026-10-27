@@ -41,3 +41,4 @@ dist
 build
 test-results/
 playwright-report/
+scratch/

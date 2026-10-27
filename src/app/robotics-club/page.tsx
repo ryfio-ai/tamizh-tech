@@ -4,8 +4,11 @@ import Image from "next/image";
 import { ArrowRight, Brain, Trophy, Zap, Users, ShieldCheck, Target, Rocket, Award, MoveRight, CheckCircle2, Ship, Wind, Swords } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Tamil Robotics Club | TRC | Premier Robotics Hub",
+  title: "Tamil Robotics Club | TRC | Premier Robotics Hub Coimbatore",
   description: "Join the Tamil Robotics Club (TRC) — India's most tech-forward robotics hub for school and college students. Experience hands-on engineering from Coimbatore to the world.",
+  alternates: {
+    canonical: "https://www.tamizhtech.in/robotics-club",
+  },
 };
 
 const events = [

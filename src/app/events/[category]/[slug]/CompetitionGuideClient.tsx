@@ -389,9 +389,27 @@ export default function CompetitionGuideClient({ guide }: CompetitionGuideClient
               <h2 className="text-xl sm:text-2xl font-bold font-heading text-slate-950 mb-2">
                 Buy Tournament-Tested Hardware at TTRC Store
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
                 Looking to purchase competition-ready line followers, Robo Race drift chassis, Robo Soccer strikers, FlySky transmitters, or high-traction buggy wheels for this tournament? All official Tamizh Tech robotics hardware is sold exclusively through our ecommerce platform.
               </p>
+              <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#FF6B00]">
+                <Link
+                  href={
+                    guide.slug === "line-follower"
+                      ? "/robokits/line-follower-robot"
+                      : guide.slug === "robo-race"
+                      ? "/robokits/robo-race"
+                      : guide.slug === "robo-soccer"
+                      ? "/robokits/robo-soccer"
+                      : guide.slug === "robo-sumo"
+                      ? "/robokits/robo-sumo"
+                      : "/robokits"
+                  }
+                  className="hover:underline flex items-center gap-1"
+                >
+                  View Engineering Specs & Bulk College Quotes →
+                </Link>
+              </div>
             </div>
             <a
               href="https://www.ttrc.store/"

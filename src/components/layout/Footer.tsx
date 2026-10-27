@@ -224,6 +224,23 @@ export function Footer() {
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
+              <ul className="space-y-1.5 pt-1 text-xs">
+                <li>
+                  <Link href="/robokits" className="text-slate-600 hover:text-[#FF6B00] transition-colors block font-semibold">
+                    RoboKits Specifications →
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/college-events" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
+                    College Events & Fests
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/robotics-competitions" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
+                    Robotics Competitions
+                  </Link>
+                </li>
+              </ul>
             </div>
 
             {/* Column 5: Company & Learn */}
@@ -378,6 +395,11 @@ export function Footer() {
                     <span>Visit TTRC Store</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
+                </div>
+                <div className="pt-2 pl-1 space-y-1.5 text-xs">
+                  <div><Link href="/robokits" className="text-[#FF6B00] font-semibold">RoboKits Specifications →</Link></div>
+                  <div><Link href="/college-events" className="text-slate-600 hover:text-[#FF6B00]">College Events & Fests</Link></div>
+                  <div><Link href="/robotics-competitions" className="text-slate-600 hover:text-[#FF6B00]">Robotics Competitions</Link></div>
                 </div>
               </div>
             </div>

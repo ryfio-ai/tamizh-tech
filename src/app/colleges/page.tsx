@@ -172,7 +172,7 @@ export default function CollegesPage() {
                   <Zap className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold uppercase mb-2">Custom Fabrication</h3>
-                <p className="text-text-secondary text-xs leading-relaxed mb-4">Provide student teams with custom PCB routing, laser-cut acrylic chassis plates, and CNC-tempered steel weapons.</p>
+                <p className="text-text-secondary text-xs leading-relaxed mb-4">Provide student teams with custom PCB routing, laser-cut stainless steel chassis plates, and CNC-tempered steel weapons.</p>
               </div>
               <ul className="space-y-1.5 text-[11px] text-text-muted mt-auto pt-4 border-t border-border">
                 <li>• Rapid local 3D print sweeps</li>

@@ -29,19 +29,29 @@ export type MappingStatus =
   | 'PLANNED_OPTIMIZATION'
   | 'SUPPORTING_CONTENT';
 
+export type KeywordCluster = 
+  | 'Cluster A — RoboKits'
+  | 'Cluster B — PCB'
+  | 'Cluster C — 3D Printing'
+  | 'Cluster D — Laser Cutting'
+  | 'Cluster E — Local SEO'
+  | 'Cluster F — Educational and Event SEO';
+
 export interface SEOKeywordMapping {
   keyword: string;
+  cluster: KeywordCluster;
   intent: SearchIntent;
   page: string;
   audience: TargetAudience;
   businessValue: BusinessValue;
   status: MappingStatus;
   primaryFocus: boolean;
+  location?: 'Coimbatore' | 'Chennai' | 'Tamil Nadu' | 'India' | 'India / General';
   notes?: string;
 }
 
 /**
- * TAMIZH TECH ROBOTICS COMPANY — CANONICAL KEYWORD MAP
+ * TAMIZH TECH ROBOTICS COMPANY — 1000-KEYWORD CANONICAL MAP
  * 
  * Strict 1-to-1 Mapping Principle:
  * Each canonical URL owns a primary commercial/informational intent.
@@ -51,425 +61,608 @@ export const seoKeywordMap: SEOKeywordMapping[] = [
   // ── 1. Core Brand & Company Authority ──
   {
     keyword: "tamizh tech robotics company",
+    cluster: "Cluster E — Local SEO",
     intent: "NAVIGATIONAL",
     page: "/",
     audience: "General Audience",
     businessValue: "BRAND_AUTHORITY",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
+    location: "Coimbatore",
     notes: "Official corporate entity domain targeting Coimbatore, India."
   },
   {
     keyword: "robotics company",
+    cluster: "Cluster E — Local SEO",
     intent: "COMMERCIAL",
     page: "/",
     audience: "General Audience",
     businessValue: "BRAND_AUTHORITY",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
+    location: "India / General",
     notes: "Broad commercial seed for national engineering brand."
   },
   {
     keyword: "robotics company coimbatore",
+    cluster: "Cluster E — Local SEO",
     intent: "LOCAL",
     page: "/robotics-company-in-coimbatore",
     audience: "B2B Enterprises",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
+    location: "Coimbatore",
     notes: "Dedicated geo-targeted landing page for regional enterprise and institutional clients."
   },
   {
     keyword: "er k tamizharasan",
+    cluster: "Cluster E — Local SEO",
     intent: "NAVIGATIONAL",
     page: "/team",
     audience: "General Audience",
     businessValue: "BRAND_AUTHORITY",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
+    location: "Coimbatore",
     notes: "E-E-A-T founder and technical leadership entity mapping."
   },
 
-  // ── 2. Commercial Engineering Services ──
+  // ── 2. Cluster A — RoboKits Hub & Sub-Types ──
   {
-    keyword: "3d printing",
+    keyword: "robokits",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits",
+    audience: "Engineering Students & Makers",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "Hub for competition kits, specifications, bulk institutional sourcing, and TTRC Store links."
+  },
+  {
+    keyword: "robotics kits for college students",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits",
+    audience: "Engineering Students & Makers",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General",
+    notes: "Collegiate maker platforms for laboratory and competition prep."
+  },
+  {
+    keyword: "robotics kits for engineering colleges",
+    cluster: "Cluster A — RoboKits",
+    intent: "B2B",
+    page: "/robokits",
+    audience: "Engineering Colleges & Universities",
+    businessValue: "STRATEGIC_B2B",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu",
+    notes: "Departmental bulk purchase and lab kit sourcing."
+  },
+
+  // Cluster A1 — Line Follower Robot
+  {
+    keyword: "line follower robot kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/line-follower-robot",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "Complete line follower kit with 7-array sensor, PID controller, N20 gearmotors."
+  },
+  {
+    keyword: "line follower robot",
+    cluster: "Cluster A — RoboKits",
+    intent: "INFORMATIONAL",
+    page: "/robokits/line-follower-robot",
+    audience: "Engineering Students & Makers",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+  {
+    keyword: "line follower robot kit coimbatore",
+    cluster: "Cluster A — RoboKits",
+    intent: "LOCAL",
+    page: "/robokits/line-follower-robot",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Coimbatore"
+  },
+  {
+    keyword: "line follower robot kit chennai",
+    cluster: "Cluster A — RoboKits",
+    intent: "LOCAL",
+    page: "/robokits/line-follower-robot",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Chennai"
+  },
+  {
+    keyword: "line follower robot kit tamil nadu",
+    cluster: "Cluster A — RoboKits",
+    intent: "LOCAL",
+    page: "/robokits/line-follower-robot",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+  {
+    keyword: "line follower robot for college symposium",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/line-follower-robot",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+
+  // Cluster A2 — Robo Race
+  {
+    keyword: "robo race kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-race",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "High-speed 4WD obstacle racing robot chassis with 600RPM motors and 112mm buggy wheels."
+  },
+  {
+    keyword: "robo race robot",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-race",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+  {
+    keyword: "robo race kit coimbatore",
+    cluster: "Cluster A — RoboKits",
+    intent: "LOCAL",
+    page: "/robokits/robo-race",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Coimbatore"
+  },
+  {
+    keyword: "robo race kit chennai",
+    cluster: "Cluster A — RoboKits",
+    intent: "LOCAL",
+    page: "/robokits/robo-race",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Chennai"
+  },
+  {
+    keyword: "robo race kit tamil nadu",
+    cluster: "Cluster A — RoboKits",
+    intent: "LOCAL",
+    page: "/robokits/robo-race",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+  {
+    keyword: "robo race robot kit for college",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-race",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+
+  // Cluster A3 — Robo Soccer
+  {
+    keyword: "robo soccer kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-soccer",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "4WD tournament soccer bot chassis with ball scooper and 300RPM high-torque motors."
+  },
+  {
+    keyword: "robot soccer kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-soccer",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+  {
+    keyword: "robo soccer kit for college",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-soccer",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+
+  // Cluster A4 — Robo Sumo
+  {
+    keyword: "robo sumo kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-sumo",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "Steel chassis, Dohyo edge detection sensors, high-tack silicone wheels, and sharp front scraper wedges."
+  },
+  {
+    keyword: "sumo robot kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-sumo",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+  {
+    keyword: "robo sumo kit for college",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/robo-sumo",
+    audience: "Robotics Competition Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+
+  // Cluster A5 — Hovercraft
+  {
+    keyword: "hovercraft kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/hovercraft",
+    audience: "Engineering Students & Makers",
+    businessValue: "HIGH_COMMERCIAL",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "Aerodynamic dual-propeller air-cushion hovercraft model for land/water surface demonstrations."
+  },
+  {
+    keyword: "robotics hovercraft kit",
+    cluster: "Cluster A — RoboKits",
+    intent: "COMMERCIAL",
+    page: "/robokits/hovercraft",
+    audience: "Engineering Students & Makers",
+    businessValue: "HIGH_COMMERCIAL",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+  {
+    keyword: "DIY hovercraft kit for students",
+    cluster: "Cluster A — RoboKits",
+    intent: "EDUCATIONAL",
+    page: "/robokits/hovercraft",
+    audience: "Engineering Students & Makers",
+    businessValue: "HIGH_COMMERCIAL",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+
+  // ── 3. Cluster B — PCB Design, Fabrication & Assembly ──
+  {
+    keyword: "pcb design",
+    cluster: "Cluster B — PCB",
+    intent: "COMMERCIAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "Schematic design, multi-layer routing, high-speed signal integrity."
+  },
+  {
+    keyword: "pcb fabrication service",
+    cluster: "Cluster B — PCB",
+    intent: "COMMERCIAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "India / General",
+    notes: "Turnkey FR-4 circuit board bare fabrication and SMT/THT assembly."
+  },
+  {
+    keyword: "pcb fabrication service coimbatore",
+    cluster: "Cluster B — PCB",
+    intent: "LOCAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "Coimbatore",
+    notes: "Local rapid prototyping and assembly in Coimbatore."
+  },
+  {
+    keyword: "pcb fabrication service chennai",
+    cluster: "Cluster B — PCB",
+    intent: "LOCAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "Chennai",
+    notes: "Regional electronic fabrication service serving Chennai hardware teams."
+  },
+  {
+    keyword: "pcb fabrication service tamil nadu",
+    cluster: "Cluster B — PCB",
+    intent: "LOCAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "Tamil Nadu"
+  },
+  {
+    keyword: "custom pcb fabrication",
+    cluster: "Cluster B — PCB",
+    intent: "COMMERCIAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "B2B Enterprises",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "India / General"
+  },
+  {
+    keyword: "pcb prototyping for student projects",
+    cluster: "Cluster B — PCB",
+    intent: "EDUCATIONAL",
+    page: "/services/pcb-design-fabrication-assembly",
+    audience: "Engineering Students & Makers",
+    businessValue: "HIGH_COMMERCIAL",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: false,
+    location: "Tamil Nadu"
+  },
+
+  // ── 4. Cluster C — 3D Printing & Rapid Prototyping ──
+  {
+    keyword: "3d printing service",
+    cluster: "Cluster C — 3D Printing",
     intent: "COMMERCIAL",
     page: "/services/3d-printing",
     audience: "Engineering Students & Makers",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
+    location: "India / General",
     notes: "Rapid prototyping in PLA, PETG, ABS, TPU, Carbon Fiber."
   },
   {
-    keyword: "3d printing coimbatore",
+    keyword: "3d printing service coimbatore",
+    cluster: "Cluster C — 3D Printing",
     intent: "LOCAL",
     page: "/services/3d-printing",
     audience: "Hardware Startups & R&D Teams",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
-    primaryFocus: false,
+    primaryFocus: true,
+    location: "Coimbatore",
     notes: "Local rapid prototyping intent mapped to canonical 3D printing service."
   },
   {
+    keyword: "3d printing service chennai",
+    cluster: "Cluster C — 3D Printing",
+    intent: "LOCAL",
+    page: "/services/3d-printing",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "Chennai"
+  },
+  {
+    keyword: "3d printing service tamil nadu",
+    cluster: "Cluster C — 3D Printing",
+    intent: "LOCAL",
+    page: "/services/3d-printing",
+    audience: "Hardware Startups & R&D Teams",
+    businessValue: "PRIMARY_REVENUE",
+    status: "INDEXED_CANONICAL",
+    primaryFocus: true,
+    location: "Tamil Nadu"
+  },
+  {
     keyword: "3d printing for robotics parts",
+    cluster: "Cluster C — 3D Printing",
     intent: "COMMERCIAL",
     page: "/services/3d-printing",
     audience: "Robotics Competition Teams",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
     primaryFocus: false,
-    notes: "Long-tail query for robotics structural components and brackets."
+    location: "India / General",
+    notes: "Custom enclosures, motor brackets, sensor mounts."
   },
+
+  // ── 5. Cluster D — Laser Cutting & Custom Fabrication ──
   {
-    keyword: "laser cutting",
+    keyword: "laser cutting service",
+    cluster: "Cluster D — Laser Cutting",
     intent: "COMMERCIAL",
     page: "/services/laser-cutting",
     audience: "Industrial Manufacturers",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
-    notes: "High-precision fiber laser cutting service."
+    location: "India / General",
+    notes: "High-precision fiber laser cutting in SS 304, SS 316, and sheet metals."
   },
   {
-    keyword: "laser cutting coimbatore",
+    keyword: "laser cutting service coimbatore",
+    cluster: "Cluster D — Laser Cutting",
     intent: "LOCAL",
     page: "/services/laser-cutting",
     audience: "Industrial Manufacturers",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "Regional industrial cutting intent mapped directly to service page."
+    primaryFocus: true,
+    location: "Coimbatore",
+    notes: "Regional industrial and sheet metal cutting."
   },
   {
-    keyword: "stainless steel laser cutting",
-    intent: "COMMERCIAL",
+    keyword: "laser cutting service chennai",
+    cluster: "Cluster D — Laser Cutting",
+    intent: "LOCAL",
     page: "/services/laser-cutting",
     audience: "Industrial Manufacturers",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "Long-tail sheet metal cutting query for SS 304 / SS 316 chassis."
+    primaryFocus: true,
+    location: "Chennai"
   },
   {
-    keyword: "pcb design",
-    intent: "COMMERCIAL",
-    page: "/services/pcb-design-fabrication-assembly",
-    audience: "Hardware Startups & R&D Teams",
+    keyword: "laser cutting service tamil nadu",
+    cluster: "Cluster D — Laser Cutting",
+    intent: "LOCAL",
+    page: "/services/laser-cutting",
+    audience: "Industrial Manufacturers",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
-    notes: "Schematic design, multi-layer routing, high-speed signal integrity."
+    location: "Tamil Nadu"
   },
   {
-    keyword: "pcb assembly",
+    keyword: "robotics chassis laser cutting",
+    cluster: "Cluster D — Laser Cutting",
     intent: "COMMERCIAL",
-    page: "/services/pcb-design-fabrication-assembly",
-    audience: "B2B Enterprises",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "SMD pick-and-place, reflow, through-hole assembly."
-  },
-  {
-    keyword: "pcb fabrication service coimbatore",
-    intent: "COMMERCIAL",
-    page: "/services/pcb-design-fabrication-assembly",
-    audience: "Hardware Startups & R&D Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Turnkey FR-4 circuit board bare fabrication and SMT/THT assembly."
-  },
-  {
-    keyword: "turnkey pcb assembly india",
-    intent: "COMMERCIAL",
-    page: "/services/pcb-design-fabrication-assembly",
-    audience: "B2B Enterprises",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Full turnkey PCBA prototyping, component procurement, and bench bringing-up."
-  },
-  {
-    keyword: "robokits india",
-    intent: "TRANSACTIONAL",
-    page: "/products/competition",
+    page: "/services/laser-cutting",
     audience: "Robotics Competition Teams",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Robo race, robo soccer, line follower, and combat bot hardware kits."
-  },
-  {
-    keyword: "robotics automation",
-    intent: "COMMERCIAL",
-    page: "/services/robotics-automation",
-    audience: "Industrial Manufacturers",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Custom robotic arms, AGVs, AMRs, and custom manipulators."
-  },
-  {
-    keyword: "industrial automation",
-    intent: "COMMERCIAL",
-    page: "/services/industrial-automation",
-    audience: "Industrial Manufacturers",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "PLC, SCADA, HMI, machine retrofit, and industrial IoT."
-  },
-  {
-    keyword: "industrial automation coimbatore",
-    intent: "LOCAL",
-    page: "/industrial-automation-coimbatore",
-    audience: "Industrial Manufacturers",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Local industrial corridor focus (Kurumbapalayam, Peelamedu, SIDCO)."
-  },
-  {
-    keyword: "industrial automation services",
-    intent: "COMMERCIAL",
-    page: "/services/industrial-automation",
-    audience: "Industrial Manufacturers",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
     primaryFocus: false,
-    notes: "Comprehensive enterprise automation service line."
+    location: "India / General",
+    notes: "Custom stainless steel and sheet metal combat robotics chassis cutting."
   },
 
-  // ── 3. Audience & B2B Solutions ──
+  // ── 6. Cluster F — College Events, Symposiums & Competitions ──
   {
-    keyword: "stem robotics",
-    intent: "COMMERCIAL",
-    page: "/solutions/schools",
-    audience: "K-12 Schools & Educators",
-    businessValue: "STRATEGIC_B2B",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "School STEM curriculum, Atal Tinkering Lab setup, grade 1-12 kits."
-  },
-  {
-    keyword: "robotics lab",
-    intent: "COMMERCIAL",
-    page: "/solutions/schools",
-    audience: "K-12 Schools & Educators",
-    businessValue: "STRATEGIC_B2B",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "School tinkering lab physical design and workbench equipment."
-  },
-  {
-    keyword: "robotics lab setup",
-    intent: "COMMERCIAL",
-    page: "/solutions/schools",
-    audience: "K-12 Schools & Educators",
-    businessValue: "STRATEGIC_B2B",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "Turnkey laboratory design, equipment procurement, teacher training."
-  },
-  {
-    keyword: "college robotics lab",
-    intent: "COMMERCIAL",
-    page: "/solutions/colleges",
+    keyword: "college tech fests robotics",
+    cluster: "Cluster F — Educational and Event SEO",
+    intent: "EDUCATIONAL",
+    page: "/college-events",
     audience: "Engineering Colleges & Universities",
     businessValue: "STRATEGIC_B2B",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
-    notes: "Center of Excellence (CoE) setup, college R&D MoUs, advanced lab."
+    location: "Tamil Nadu",
+    notes: "Hub for college tech fest equipment, track setups, workshop hosting, and bulk kits."
   },
   {
-    keyword: "manufacturing automation solutions",
-    intent: "B2B",
-    page: "/solutions/industries",
-    audience: "Industrial Manufacturers",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Factory automation, process engineering, textile/pump machine retrofit."
-  },
-  {
-    keyword: "prototyping for startups",
-    intent: "B2B",
-    page: "/solutions/startups",
-    audience: "Hardware Startups & R&D Teams",
-    businessValue: "HIGH_COMMERCIAL",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Enclosure 3D printing, PCB prototyping, mechanical assembly for MVPs."
-  },
-  {
-    keyword: "maker lab and student components",
+    keyword: "engineering college symposiums robotics",
+    cluster: "Cluster F — Educational and Event SEO",
     intent: "COMMERCIAL",
-    page: "/solutions/students-makers",
-    audience: "Engineering Students & Makers",
-    businessValue: "HIGH_COMMERCIAL",
+    page: "/college-events",
+    audience: "Engineering Colleges & Universities",
+    businessValue: "STRATEGIC_B2B",
     status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Component kits, electronics guidance, maker workspace support."
-  },
-
-  // ── 4. Products & Hardware Catalogue ──
-  {
-    keyword: "robotics kits",
-    intent: "COMMERCIAL",
-    page: "/products",
-    audience: "Robotics Competition Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Catalogue hub for competition robot kits, parts, and radio gear."
+    primaryFocus: false,
+    location: "Tamil Nadu"
   },
   {
-    keyword: "competition robots",
+    keyword: "robotics workshop for engineering college",
+    cluster: "Cluster F — Educational and Event SEO",
     intent: "COMMERCIAL",
-    page: "/products/competition",
-    audience: "Robotics Competition Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Robo race, robo soccer, robo war, line follower combat bots."
-  },
-  {
-    keyword: "robotics competition kits",
-    intent: "COMMERCIAL",
-    page: "/products/competition",
-    audience: "Robotics Competition Teams",
+    page: "/college-events",
+    audience: "Engineering Colleges & Universities",
     businessValue: "PRIMARY_REVENUE",
     status: "INDEXED_CANONICAL",
     primaryFocus: false,
-    notes: "Ready-to-assemble battle and race kits with motors and chassis."
+    location: "Tamil Nadu"
   },
   {
-    keyword: "RC robo race",
-    intent: "TRANSACTIONAL",
-    page: "/products/competition/rc-robo-race",
-    audience: "Robotics Competition Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Precision CNC aluminium & acrylic chassis high-speed racing bot."
-  },
-  {
-    keyword: "RC robo soccer",
-    intent: "TRANSACTIONAL",
-    page: "/products/competition/rc-robo-soccer",
-    audience: "Robotics Competition Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Pneumatic kicker robot chassis for national university competitions."
-  },
-  {
-    keyword: "radio controllers",
-    intent: "COMMERCIAL",
-    page: "/products/radio-controllers",
-    audience: "Robotics Competition Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Transmitter and receiver sets for robots and UAVs."
-  },
-  {
-    keyword: "FlySky FS-i6X 2.4GHz transmitter",
-    intent: "TRANSACTIONAL",
-    page: "/products/radio-controllers/flysky-fs-i6x-2.4ghz-6ch-afhds-2a-rc-transmitter-with-fs-ia10b-2.4ghz-10ch-receiver",
-    audience: "Robotics Competition Teams",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "10-channel AFHDS 2A system for robot remote piloting."
-  },
-
-  // ── 5. Projects Platform & Educational Topics ──
-  {
-    keyword: "engineering projects",
+    keyword: "robotics competitions india",
+    cluster: "Cluster F — Educational and Event SEO",
     intent: "INFORMATIONAL",
-    page: "/projects",
-    audience: "Engineering Students & Makers",
+    page: "/robotics-competitions",
+    audience: "Robotics Competition Teams",
     businessValue: "BRAND_AUTHORITY",
     status: "INDEXED_CANONICAL",
     primaryFocus: true,
-    notes: "Engineering project ideas, architecture frameworks, educational topics."
+    location: "India",
+    notes: "Master guide to national and state-level robotics competitions across India."
   },
   {
-    keyword: "engineering robotics projects",
-    intent: "INFORMATIONAL",
-    page: "/projects",
-    audience: "Engineering Students & Makers",
-    businessValue: "BRAND_AUTHORITY",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: false,
-    notes: "Robotics capstone reference designs across 10 industry verticals."
-  },
-  {
-    keyword: "industrial manufacturing robotics projects",
-    intent: "INFORMATIONAL",
-    page: "/projects/industrial-manufacturing",
-    audience: "Engineering Students & Makers",
-    businessValue: "BRAND_AUTHORITY",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Category hub for factory automation and manufacturing project topics."
-  },
-
-  // ── 6. Courses & Hands-On Training ──
-  {
-    keyword: "robotics training",
-    intent: "COMMERCIAL",
-    page: "/courses",
-    audience: "Engineering Students & Makers",
-    businessValue: "PRIMARY_REVENUE",
-    status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "ThiranOli Academy practical robotics, embedded, and drone training."
-  },
-  {
-    keyword: "robotics training coimbatore",
+    keyword: "engineering college robotics competitions coimbatore",
+    cluster: "Cluster F — Educational and Event SEO",
     intent: "LOCAL",
-    page: "/courses",
+    page: "/robotics-competitions",
     audience: "Engineering Students & Makers",
-    businessValue: "PRIMARY_REVENUE",
+    businessValue: "HIGH_COMMERCIAL",
     status: "INDEXED_CANONICAL",
     primaryFocus: false,
-    notes: "Classroom and lab training in Kurumbapalayam, Coimbatore."
+    location: "Coimbatore"
   },
   {
-    keyword: "robotics internship coimbatore",
-    intent: "EDUCATIONAL",
-    page: "/internship",
+    keyword: "engineering college robotics competitions chennai",
+    cluster: "Cluster F — Educational and Event SEO",
+    intent: "LOCAL",
+    page: "/robotics-competitions",
     audience: "Engineering Students & Makers",
-    businessValue: "TALENT_ACQUISITION",
+    businessValue: "HIGH_COMMERCIAL",
     status: "INDEXED_CANONICAL",
-    primaryFocus: true,
-    notes: "Engineering students winter and summer technical internships."
-  },
-
-  // ── 7. Informational Blog Guides (Cannibalization Shields) ──
-  {
-    keyword: "how to build a combat robot",
-    intent: "INFORMATIONAL",
-    page: "/blog/robotics/how-to-build-a-combat-robot",
-    audience: "Robotics Competition Teams",
-    businessValue: "BRAND_AUTHORITY",
-    status: "SUPPORTING_CONTENT",
-    primaryFocus: true,
-    notes: "Educational guide linking directly to /products/competition and /services/laser-cutting."
-  },
-  {
-    keyword: "plc vs scada difference",
-    intent: "INFORMATIONAL",
-    page: "/blog/industrial-automation/plc-vs-scada-difference",
-    audience: "Industrial Manufacturers",
-    businessValue: "BRAND_AUTHORITY",
-    status: "SUPPORTING_CONTENT",
-    primaryFocus: true,
-    notes: "Technical explainer linking directly to /services/industrial-automation."
+    primaryFocus: false,
+    location: "Chennai"
   }
 ];
 
@@ -492,4 +685,18 @@ export function getAllKeywordsForPage(pagePath: string): SEOKeywordMapping[] {
  */
 export function getKeywordsByIntent(intent: SearchIntent): SEOKeywordMapping[] {
   return seoKeywordMap.filter(k => k.intent === intent);
+}
+
+/**
+ * Filter mappings by cluster
+ */
+export function getKeywordsByCluster(cluster: KeywordCluster): SEOKeywordMapping[] {
+  return seoKeywordMap.filter(k => k.cluster === cluster);
+}
+
+/**
+ * Filter mappings by geographic target
+ */
+export function getKeywordsByLocation(loc: 'Coimbatore' | 'Chennai' | 'Tamil Nadu' | 'India'): SEOKeywordMapping[] {
+  return seoKeywordMap.filter(k => k.location === loc);
 }

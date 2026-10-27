@@ -23,7 +23,8 @@ export const solutionsMegaMenu: SolutionsColumn[] = [
     audience: "Students & Makers",
     tagline: "Hands-on bots & prototyping",
     items: [
-      { label: "Robotics Kits", href: "https://www.ttrc.store/", desc: "Buy on Official TTRC Store", isExternal: true },
+      { label: "RoboKits Platform", href: "/robokits", desc: "Line follower, robo race, soccer & sumo" },
+      { label: "Robotics Kits (Store)", href: "https://www.ttrc.store/", desc: "Buy on Official TTRC Store", isExternal: true },
       { label: "PCB Services", href: "/services/pcb-design-fabrication-assembly", desc: "Custom circuit fabrication & PCBA" },
       { label: "3D Printing", href: "/services/3d-printing", desc: "High quality PLA, PETG & TPU prints" },
       { label: "Laser Cutting", href: "/services/laser-cutting", desc: "Precision stainless steel sheet cutting" },
@@ -45,6 +46,7 @@ export const solutionsMegaMenu: SolutionsColumn[] = [
     audience: "Colleges",
     tagline: "Engineering R&D & CoE",
     items: [
+      { label: "College Events & Fests", href: "/college-events", desc: "Symposium tracks, bulk kits & workshops" },
       { label: "Robotics Labs", href: "/solutions/colleges", desc: "Advanced Centre of Excellence" },
       { label: "Engineering Projects", href: "/projects", desc: "Industry-grade capstones" },
       { label: "Training Programs", href: "/courses/college", desc: "Embedded, AI & drone tracks" },
@@ -130,6 +132,9 @@ export const servicesMegaMenu = {
 export const learnDropdown = {
   heading: "Learn",
   items: [
+    { label: "RoboKits Hardware", href: "/robokits", desc: "Line follower, robo race & soccer kits" },
+    { label: "Robotics Competitions", href: "/robotics-competitions", desc: "Tournament rules, bot sizing & pit guides" },
+    { label: "College Events & Fests", href: "/college-events", desc: "Symposium tracks & workshop support" },
     { label: "Courses", href: "/courses", desc: "STEM, college engineering, & automation tracks" },
     { label: "Technical Blog", href: "/blog", desc: "Robotics guides, PLC vs SCADA, & OpenCV" },
     { label: "PCB Engineering Guides", href: "/blog/pcb-engineering", desc: "Design rules, Gerber files, SMT & PCBA" },

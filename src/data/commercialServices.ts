@@ -290,7 +290,7 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
       {
         title: "RC Robo Race Competition Bot",
         desc: "Custom-engineered racing chassis built using precision 3D printed and metal components.",
-        href: "/products/competition/rc-robo-race",
+        href: "/robokits/robo-race",
         image: "/gallery/21.jpeg"
       }
     ],
@@ -487,7 +487,7 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
       {
         title: "RC Robo Soccer Striker Chassis",
         desc: "High-torque tournament robot engineered with precision-cut metal structural bulkheads.",
-        href: "/products/competition/rc-robo-soccer",
+        href: "/robokits/robo-soccer",
         image: "/gallery/17.jpeg"
       }
     ],

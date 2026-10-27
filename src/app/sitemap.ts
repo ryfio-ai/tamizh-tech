@@ -85,6 +85,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   addEntry('/stem-education-india', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/robotics-products-india', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/industrial-automation-coimbatore', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/college-events', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robotics-competitions', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robokits', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robokits/line-follower-robot', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robokits/robo-race', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robokits/robo-soccer', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robokits/robo-sumo', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robokits/hovercraft', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
 
   // 3. Content Type Hub Pages
   addEntry('/courses', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');

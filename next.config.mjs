@@ -373,6 +373,12 @@ const nextConfig = {
         destination: '/events/webinar/future-of-industrial-automation',
         permanent: true,
       },
+      // ── Service Canonical Aliases (HTTP 308) ──
+      {
+        source: '/services/pcb-design-fabrication',
+        destination: '/services/pcb-design-fabrication-assembly',
+        permanent: true,
+      },
     ];
   },
   async headers() {
