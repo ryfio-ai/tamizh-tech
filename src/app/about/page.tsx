@@ -144,8 +144,12 @@ export default function AboutPage() {
                     22 October 2024
                   </div>
                   <div>
-                    <span className="text-text-muted text-xs block">Location</span>
-                    Coimbatore, Tamil Nadu
+                    <span className="text-text-muted text-xs block">Corporate Working Office</span>
+                    Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107
+                  </div>
+                  <div className="sm:col-span-2">
+                    <span className="text-text-muted text-xs block">Registered Address</span>
+                    DNo 14/34, Kalarpatti, Idappadi, Salem, Tamil Nadu, India, 637101
                   </div>
                   <div className="sm:col-span-2">
                     <span className="text-text-muted text-xs block">Manufacturing Mandate</span>

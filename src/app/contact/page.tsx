@@ -174,8 +174,18 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Engineering HQ</p>
-                    <p className="text-sm font-bold text-slate-900 leading-snug">Thiruchendur Gdn Rd, Kurumbapalayam SSKulam,<br />Coimbatore, Tamil Nadu 641107</p>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Corporate Working Office</p>
+                    <p className="text-sm font-bold text-slate-900 leading-snug">Thiruchendur Gdn Rd, Kurumbapalayam,<br />Coimbatore, Tamil Nadu 641107</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-accent/40 transition-colors">
+                  <div className="w-12 h-12 bg-slate-50 border border-slate-200 flex items-center justify-center text-[#002B66] rounded-xl shrink-0">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Registered Address</p>
+                    <p className="text-sm font-bold text-slate-900 leading-snug">DNo 14/34, Kalarpatti, Idappadi, Salem,<br />Tamil Nadu, India, 637101</p>
                   </div>
                 </div>
               </div>
@@ -504,10 +514,10 @@ export default function ContactPage() {
           <div className="mb-6">
             <span className="text-[10px] font-black text-accent uppercase tracking-widest block mb-1">Find Us</span>
             <h2 className="text-2xl md:text-3xl font-black text-[#002B66] uppercase tracking-tight font-heading">
-              Our Engineering HQ in Coimbatore
+              Our Corporate Working Office in Coimbatore
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Thiruchendur Gdn Rd, Kurumbapalayam SSKulam, Coimbatore, Tamil Nadu 641107
+              Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107
             </p>
           </div>
           <div className="rounded-2xl overflow-hidden border border-slate-300 shadow-md w-full" style={{ height: '380px' }}>

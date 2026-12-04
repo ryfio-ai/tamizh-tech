@@ -424,9 +424,15 @@ export function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-600">
             {/* NAP Info */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-y-2 gap-x-6 text-center md:text-left">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                <span>Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107</span>
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                  <span><strong className="text-slate-800">Corporate Working Office:</strong> Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span><strong className="text-slate-600">Registered Address:</strong> DNo 14/34, Kalarpatti, Idappadi, Salem, Tamil Nadu, India, 637101</span>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#FF6B00] shrink-0" />

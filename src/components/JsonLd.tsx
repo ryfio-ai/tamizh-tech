@@ -23,7 +23,7 @@ export function GlobalSiteGraphSchema() {
         ],
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
+          "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
           "postalCode": "641107",
@@ -198,11 +198,23 @@ export function OrganizationSchema() {
     "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an electronics and robotics hardware startup in Coimbatore, Tamil Nadu specializing in PCB assembly, 3D printing, and SS 304/316 laser cutting.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
-      "addressLocality": "Coimbatore",
+      "streetAddress": "DNo 14/34, Kalarpatti, Idappadi",
+      "addressLocality": "Salem",
       "addressRegion": "Tamil Nadu",
-      "postalCode": "641107",
+      "postalCode": "637101",
       "addressCountry": "IN"
+    },
+    "location": {
+      "@type": "Place",
+      "name": "Corporate Working Office",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
+        "addressLocality": "Coimbatore",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "641107",
+        "addressCountry": "IN"
+      }
     },
     "geo": {
       "@type": "GeoCoordinates",
@@ -261,7 +273,7 @@ export function LocalBusinessSchema() {
     ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
+      "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
       "addressLocality": "Coimbatore",
       "addressRegion": "Tamil Nadu",
       "postalCode": "641107",
