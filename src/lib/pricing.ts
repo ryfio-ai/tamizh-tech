@@ -1,5 +1,5 @@
-/**
- * Tamizh Tech Robotics Company — Pricing Helper
+﻿/**
+ * TAMIZH TECH PRIVATE LIMITED — Pricing Helper
  * 
  * Safety rules:
  * - Only verified product pricing from the central product data model may be rendered.

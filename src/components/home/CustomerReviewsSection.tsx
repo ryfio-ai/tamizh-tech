@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Star, ArrowRight, ExternalLink } from "lucide-react";
@@ -21,7 +21,7 @@ const reviews: Review[] = [
     timeAgo: "1 year ago",
     headline: "Innovative and Reliable Robotics Solutions!",
     content:
-      "I’ve been following Tamizh Tech Robotics Company for a while and recently got a custom robotics project done through them. I’m genuinely impressed with their professionalism, creativity, and the effort they put into every detail. The team is young but extremely talented; they explained every step clearly and delivered on time. Their Robo Soccer Bot and other innovations are truly next-level.",
+      "I’ve been following TAMIZH TECH PRIVATE LIMITED for a while and recently got a custom robotics project done through them. I’m genuinely impressed with their professionalism, creativity, and the effort they put into every detail. The team is young but extremely talented; they explained every step clearly and delivered on time. Their Robo Soccer Bot and other innovations are truly next-level.",
     useCase: "Custom Robotics",
     stars: 5,
   },
@@ -41,7 +41,7 @@ const reviews: Review[] = [
     timeAgo: "1 year ago",
     headline: "Next-Level Innovations Built from Scratch",
     content:
-      "Their Robo Soccer Bot and other innovations are truly next-level. I love that they are building everything from scratch and supporting local engineering talent. I would definitely recommend Tamizh Tech for any robotics or electronics-based needs, whether it is for education, competition, or custom builds.",
+      "Their Robo Soccer Bot and other innovations are truly next-level. I love that they are building everything from scratch and supporting local engineering talent. I would definitely recommend Tamizh Tech for any robotics or electronics-based needs, whether it is for rapid prototyping, competition, or custom hardware builds.",
     useCase: "Competition Robots",
     stars: 5,
   },
@@ -92,14 +92,14 @@ export function CustomerReviewsSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-text-primary tracking-tight font-heading leading-tight mb-4">
-            Real experiences.{" "}
+            Real engineering.{" "}
             <span className="text-accent underline decoration-4 decoration-accent/25 underline-offset-4">
-              Real robotics.
+              Real manufacturing results.
             </span>
           </h2>
 
           <p className="text-sm sm:text-base text-text-secondary leading-relaxed font-sans max-w-2xl mx-auto mb-6">
-            Real feedback from students, competitive roboticists, and industry partners who design, build, and compete with Tamizh Tech.
+            Direct feedback from founders, competitive roboticists, and engineering partners who manufacture and build with TamizhTech.
           </p>
 
           {/* Google Rating Trust Badge */}
@@ -109,9 +109,9 @@ export function CustomerReviewsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-subtle border border-border hover:border-accent/40 shadow-xs hover:shadow-md transition-all group"
           >
-            <div className="flex items-center gap-1 text-[#FF6B00]">
+            <div className="flex items-center gap-1 text-accent">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-[#FF6B00] text-[#FF6B00]" />
+                <Star key={i} className="w-4 h-4 fill-accent text-accent" />
               ))}
             </div>
             <div className="h-4 w-px bg-border" />
@@ -142,9 +142,9 @@ export function CustomerReviewsSection() {
                   <div>
                     {/* Top bar: Stars + Use Case Badge */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="flex items-center gap-0.5 text-[#FF6B00]">
+                      <div className="flex items-center gap-0.5 text-accent">
                         {[...Array(rev.stars)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-[#FF6B00] text-[#FF6B00]" />
+                          <Star key={i} className="w-4 h-4 fill-accent text-accent" />
                         ))}
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-subtle border border-border/70 text-text-secondary">
@@ -217,7 +217,7 @@ export function CustomerReviewsSection() {
               key={i}
               onClick={() => setActiveIndex(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === activeIndex ? "w-8 bg-[#FF6B00]" : "w-2 bg-slate-200 hover:bg-slate-300"
+                i === activeIndex ? "w-8 bg-accent" : "w-2 bg-slate-200 hover:bg-slate-300"
               }`}
               aria-label={`Go to slide ${i + 1}`}
             />

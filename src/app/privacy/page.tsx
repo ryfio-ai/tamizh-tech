@@ -3,8 +3,8 @@ import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Tamizh Tech Robotics Company",
-  description: "How Tamizh Tech handles and protects your data.",
+  title: "Privacy Policy | TAMIZH TECH PRIVATE LIMITED",
+  description: "How TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) handles and protects your data.",
 };
 
 export default function PrivacyPage() {
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
 
         <div className="prose prose-sm md:prose-base max-w-none text-text-secondary font-medium">
           <p className="mb-6">
-            Tamizh Tech Robotics Company (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting the privacy and security of our enterprise clients and website visitors. This Privacy Policy outlines how we collect, use, and safeguard your information.
+            TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting the privacy and security of our enterprise clients and website visitors. This Privacy Policy outlines how we collect, use, and safeguard your information.
           </p>
 
           <h3 className="text-xl font-black text-text-primary uppercase tracking-tighter mt-12 mb-4">1. Information We Collect</h3>

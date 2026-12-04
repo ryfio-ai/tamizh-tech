@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import CollegeEventsClient from "./CollegeEventsClient";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
       "Hardware kits, competition tracks, and workshop mentoring for university technical festivals across Tamil Nadu.",
     url: "https://www.tamizhtech.in/college-events",
     type: "website",
-    siteName: "Tamizh Tech Robotics Company",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     images: [
       {
@@ -62,7 +62,7 @@ export default function CollegeEventsPage() {
         "Robotics kits, competition track setup, obstacle courses, and hands-on workshops for engineering college symposiums.",
       "provider": {
         "@type": "LocalBusiness",
-        "name": "Tamizh Tech Robotics Company",
+        "name": "TAMIZH TECH PRIVATE LIMITED",
         "telephone": "+918148045030",
         "address": {
           "@type": "PostalAddress",

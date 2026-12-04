@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -24,7 +24,7 @@ export default function IndustrialAutomationCoimbatorePage() {
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "Tamizh Tech Robotics Company",
+      "name": "TAMIZH TECH PRIVATE LIMITED",
       "image": "https://www.tamizhtech.in/logo/TTRC LOGO.png",
       "address": {
         "@type": "PostalAddress",

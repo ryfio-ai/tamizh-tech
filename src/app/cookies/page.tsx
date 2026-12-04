@@ -3,8 +3,8 @@ import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | Tamizh Tech Robotics Company",
-  description: "Information about how we use cookies on our website.",
+  title: "Cookie Policy | TAMIZH TECH PRIVATE LIMITED",
+  description: "Information about how TAMIZH TECH PRIVATE LIMITED uses cookies on our website.",
 };
 
 export default function CookiesPage() {

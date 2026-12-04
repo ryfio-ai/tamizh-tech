@@ -1,5 +1,5 @@
-/**
- * TAMIZH TECH ROBOTICS COMPANY — 500+ KEYWORD SEO INTELLIGENCE MASTER
+﻿/**
+ * TAMIZH TECH PRIVATE LIMITED — 500+ KEYWORD SEO INTELLIGENCE MASTER
  * 
  * Production Canonical: https://www.tamizhtech.in/
  * Total Records: 808 Unique Verified Keywords
@@ -6955,7 +6955,7 @@ export const seoKeywordMaster: SEOKeywordRecord[] = [
     }
   },
   {
-    "keyword": "tamizh tech robotics company",
+    "keyword": "TAMIZH TECH PRIVATE LIMITED",
     "cluster": "robotics-company",
     "intent": "brand",
     "keywordType": "company",
@@ -14677,7 +14677,7 @@ export const seoKeywordMaster: SEOKeywordRecord[] = [
       "conversionPotential": 8,
       "authorityPotential": 10
     },
-    "aeoQuickAnswer": "Tamizh Tech Robotics Company in Coimbatore supplies authentic competition-grade DC motors, buggy wheels, RC transmitters, sensors, and chassis components with direct engineering support."
+    "aeoQuickAnswer": "TAMIZH TECH PRIVATE LIMITED in Coimbatore supplies authentic competition-grade DC motors, buggy wheels, RC transmitters, sensors, and chassis components with direct engineering support."
   },
   {
     "keyword": "where to get laser cutting for robot chassis in coimbatore?",
@@ -15582,7 +15582,7 @@ export const seoKeywordMaster: SEOKeywordRecord[] = [
     "aeoQuickAnswer": "Choose 100mm wheels for tighter turning circles, lower center of gravity, and higher acceleration; choose 112mm wheels for maximum top-end velocity and greater obstacle clearance over track hurdles."
   },
   {
-    "keyword": "what is tamizh tech robotics company located?",
+    "keyword": "what is TAMIZH TECH PRIVATE LIMITED located?",
     "cluster": "aeo-questions",
     "intent": "informational",
     "keywordType": "question",
@@ -15601,7 +15601,7 @@ export const seoKeywordMaster: SEOKeywordRecord[] = [
       "conversionPotential": 8,
       "authorityPotential": 10
     },
-    "aeoQuickAnswer": "Tamizh Tech Robotics Company is headquartered in Coimbatore, Tamil Nadu, India, serving students, colleges, schools, and industrial manufacturing clients nationwide."
+    "aeoQuickAnswer": "TAMIZH TECH PRIVATE LIMITED is headquartered in Coimbatore, Tamil Nadu, India, serving students, colleges, schools, and industrial manufacturing clients nationwide."
   },
   {
     "keyword": "all terrain combat robot",

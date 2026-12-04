@@ -1,4 +1,4 @@
-export interface ServiceCapability {
+﻿export interface ServiceCapability {
   title: string;
   desc: string;
   tags?: string[];
@@ -288,9 +288,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     relatedProducts: [
       {
-        title: "RC Robo Race Competition Bot",
-        desc: "Custom-engineered racing chassis built using precision 3D printed and metal components.",
-        href: "/robokits/robo-race",
+        title: "Official TTRC Store Hardware",
+        desc: "All TamizhTech robotics and electronics hardware products are available on our official store.",
+        href: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=services_products",
         image: "/gallery/21.jpeg"
       }
     ],
@@ -485,9 +485,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     relatedProducts: [
       {
-        title: "RC Robo Soccer Striker Chassis",
-        desc: "High-torque tournament robot engineered with precision-cut metal structural bulkheads.",
-        href: "/robokits/robo-soccer",
+        title: "Official TTRC Store Hardware",
+        desc: "All TamizhTech robotics and electronics hardware products are available on our official store.",
+        href: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=services_products",
         image: "/gallery/17.jpeg"
       }
     ],
@@ -913,7 +913,7 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     overview: {
       heading: "End-to-End Robotics Design, Kinematics & Embedded Control",
       paragraphs: [
-        "Tamizh Tech Robotics Company is a homegrown engineering firm in Coimbatore with deep practical roots in national robotics tournaments, autonomous mobile robotics, and educational engineering platforms.",
+        "TAMIZH TECH PRIVATE LIMITED is a homegrown engineering firm in Coimbatore with deep practical roots in national robotics tournaments, autonomous mobile robotics, and educational engineering platforms.",
         "We do not simply assemble off-the-shelf kits — we engineer custom mechanical chassis frames, design dedicated high-current motor drivers, write deterministic embedded firmware, and integrate LiDAR/vision sensors for real-world robotic tasks."
       ],
       highlights: [

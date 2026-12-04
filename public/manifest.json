@@ -1,11 +1,11 @@
 {
-  "name": "TamizhTech Robotics Company",
+  "name": "TAMIZH TECH PRIVATE LIMITED",
   "short_name": "TamizhTech",
-  "description": "Coimbatore's premier robotics company building competition robot kits, school STEM Tinkering labs, and industrial automation solutions.",
+  "description": "Coimbatore's growing electronics and robotics hardware startup specializing in turnkey PCB assembly, 3D printing, stainless steel laser cutting, and custom robotics.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#FB7115",
+  "theme_color": "#FF6A00",
   "icons": [
     {
       "src": "/logo/TTRC LOGO.png",

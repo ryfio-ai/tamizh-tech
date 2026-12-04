@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CheckCircle2, Building2, MoveRight, GraduationCap, School, Trophy, Cpu, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -46,7 +46,7 @@ export default function ClientsPage() {
             Institutional Collaborations & Engineering Deployments.
           </h1>
           <p className="text-base text-text-secondary leading-relaxed max-w-2xl font-medium mt-6">
-            Tamizh Tech Robotics Company partners with educational institutions, tournament teams, hardware startups, and makers across India.
+            TAMIZH TECH PRIVATE LIMITED partners with educational institutions, tournament teams, hardware startups, and makers across India.
           </p>
         </div>
 

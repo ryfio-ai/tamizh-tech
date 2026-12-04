@@ -5,11 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight, CornerDownLeft, Box, Wrench, GraduationCap, FolderGit2, BookOpen, Calendar } from "lucide-react";
 import { services } from "@/data/services";
-import { courses } from "@/data/courses";
 import { projects } from "@/data/projects";
 import { blogPosts, getBlogCategorySlug } from "@/data/blogPosts";
 import { events } from "@/data/events";
-import { getCourseUrl, getProjectUrl, getBlogUrl, getEventUrl } from "@/lib/routing";
+import { getProjectUrl, getBlogUrl, getEventUrl } from "@/lib/routing";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -18,7 +17,7 @@ interface SearchModalProps {
 
 interface SearchResult {
   id: string;
-  type: "product" | "service" | "course" | "project" | "blog" | "event";
+  type: "product" | "service" | "project" | "blog" | "event";
   category: string;
   title: string;
   subtitle: string;
@@ -109,26 +108,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     }
 
-    // 4. Courses
-    for (const c of courses) {
-      if (!c.published) continue;
-      const desc = c.description || c.desc || "";
-      if (
-        c.title.toLowerCase().includes(trimmed) ||
-        desc.toLowerCase().includes(trimmed) ||
-        c.cat.toLowerCase().includes(trimmed)
-      ) {
-        matches.push({
-          id: `crs-${c.id}`,
-          type: "course",
-          category: "Courses",
-          title: c.title,
-          subtitle: desc || c.cat,
-          url: getCourseUrl(c.categorySlug, c.slug)
-        });
-      }
-    }
-
     // 5. Blog
     for (const b of blogPosts) {
       if (b.published === false) continue;
@@ -199,8 +178,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         return <Box className="w-4 h-4 text-orange-500" />;
       case "service":
         return <Wrench className="w-4 h-4 text-blue-500" />;
-      case "course":
-        return <GraduationCap className="w-4 h-4 text-emerald-500" />;
       case "project":
         return <FolderGit2 className="w-4 h-4 text-purple-500" />;
       case "blog":
@@ -234,7 +211,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search products, services, 3D printing, courses, projects..."
+            placeholder="Search products, services, 3D printing, laser cutting, PCB..."
             className="flex-1 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
           />
           {query && (

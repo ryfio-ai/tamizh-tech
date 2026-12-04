@@ -1,4 +1,4 @@
-export interface CompetitionGuide {
+﻿export interface CompetitionGuide {
   slug: string;
   categorySlug: string;
   title: string;
@@ -736,7 +736,7 @@ export const competitionGuides: CompetitionGuide[] = [
       },
       {
         question: "Where can student teams source genuine competition robotics parts in India?",
-        answer: "Tamizh Tech Robotics Company supplies tournament-tested competition robot chassis kits, high-traction buggy wheels, geared DC motors, and FlySky radio transmitters with official technical specifications and direct engineering support."
+        answer: "TAMIZH TECH PRIVATE LIMITED supplies tournament-tested competition robot chassis kits, high-traction buggy wheels, geared DC motors, and FlySky radio transmitters with official technical specifications and direct engineering support."
       },
       {
         question: "What is the best entry-level competition category for beginners?",

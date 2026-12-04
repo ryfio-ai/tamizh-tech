@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Bot, Brain, Cpu, Network, Factory, Zap, FlaskConical, GraduationCap, Briefcase, Settings } from "lucide-react";
+import { ArrowRight, Bot, Cpu, Settings, Layers } from "lucide-react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { PageHero } from "@/components/ui/PageHero";
 import { Card } from "@/components/ui/Card";
@@ -27,10 +27,7 @@ function getServiceIcon(id: string) {
     case "iot": return IoTIcon;
     case "ai": return AIIcon;
     case "drone": return DroneIcon;
-    case "stem": return FlaskConical;
-    case "research": return Settings;
-    case "training": return GraduationCap;
-    case "consulting": return Briefcase;
+    case "product-development": return Layers;
     case "3d-printing": return Settings;
     case "laser-cutting": return Settings;
     case "pcb-services": return Cpu;

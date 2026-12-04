@@ -9,6 +9,7 @@ export interface TeamMember {
   name: string;
   role: string;
   image: string;
+  din?: string;
   social?: {
     twitter?: string;
     linkedin?: string;
@@ -20,9 +21,10 @@ export interface TeamMember {
 export const TAMIZHTECH_TEAM: TeamMember[] = [
   {
     id: '1',
-    name: 'Tamizharasan K',
-    role: 'Founder & CEO',
+    name: 'Krishnan Tamizharasan',
+    role: 'Founder & Managing Director • Robotics & AI Entrepreneur • DIN: 12084525',
     image: '/team/Tamizharasan K.PNG',
+    din: '12084525',
     social: {
       linkedin: 'https://www.linkedin.com/in/tamizharasan-k-1757a3301/',
       instagram: 'https://www.instagram.com/tamizharasan__k/',
@@ -30,9 +32,10 @@ export const TAMIZHTECH_TEAM: TeamMember[] = [
   },
   {
     id: '2',
-    name: 'Sathish Kumar P',
-    role: 'CTO | Technology, Product & Business Operations',
+    name: 'Sathish Kumar P.',
+    role: 'Director (Promoter) • Technology Entrepreneur & Product Builder • DIN: 12084526',
     image: '/team/sathish.jpeg',
+    din: '12084526',
     social: {
       linkedin: 'https://www.linkedin.com/in/sathishkumarp126/',
       instagram: 'https://www.instagram.com/sathishh_26/',
@@ -40,18 +43,8 @@ export const TAMIZHTECH_TEAM: TeamMember[] = [
   },
   {
     id: '3',
-    name: 'Sukeshan S',
-    role: 'Head of R&D',
-    image: '/team/sukesh.jpeg',
-    social: {
-      linkedin: 'https://www.linkedin.com/in/sukeshan-s-a44b31298/',
-      instagram: 'https://www.instagram.com/sukesshh__/',
-    },
-  },
-  {
-    id: '4',
     name: 'Kowsik K',
-    role: 'Embedded System Engineer',
+    role: 'Embedded Systems Engineer',
     image: '/team/kowsik.jpeg',
     social: {
       linkedin: 'https://www.linkedin.com/in/kowsik-k-38a471329/',
@@ -59,7 +52,7 @@ export const TAMIZHTECH_TEAM: TeamMember[] = [
     },
   },
   {
-    id: '5',
+    id: '4',
     name: 'Amuthabharathi R',
     role: 'Head of R&D',
     image: '/team/amuthabharathi.png',
@@ -79,21 +72,20 @@ interface TeamShowcaseProps {
 export default function TeamShowcase({ members = DEFAULT_MEMBERS }: TeamShowcaseProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const col1 = members.filter((_, i) => i % 3 === 0);
-  const col2 = members.filter((_, i) => i % 3 === 1);
-  const col3 = members.filter((_, i) => i % 3 === 2);
+  const col1 = members.filter((_, i) => i % 2 === 0);
+  const col2 = members.filter((_, i) => i % 2 === 1);
 
   return (
     <div className="flex flex-col md:flex-row items-start gap-8 md:gap-10 lg:gap-14 select-none w-full max-w-5xl mx-auto py-8 px-4 md:px-6 font-sans">
-      {/* ── Left: photo grid ── */}
-      <div className="flex gap-2 md:gap-3 flex-shrink-0 overflow-x-auto pb-1 md:pb-0">
+      {/* ── Left: 2x2 photo grid ── */}
+      <div className="flex gap-3 md:gap-4 flex-shrink-0 overflow-x-auto pb-1 md:pb-0">
         {/* Column 1 */}
-        <div className="flex flex-col gap-2 md:gap-3">
+        <div className="flex flex-col gap-3 md:gap-4">
           {col1.map((member) => (
             <PhotoCard
               key={member.id}
               member={member}
-              className="w-[110px] h-[120px] sm:w-[130px] sm:h-[140px] md:w-[155px] md:h-[165px]"
+              className="w-[130px] h-[145px] sm:w-[150px] sm:h-[165px] md:w-[175px] md:h-[190px]"
               hoveredId={hoveredId}
               onHover={setHoveredId}
             />
@@ -101,25 +93,12 @@ export default function TeamShowcase({ members = DEFAULT_MEMBERS }: TeamShowcase
         </div>
 
         {/* Column 2 */}
-        <div className="flex flex-col gap-2 md:gap-3 mt-[48px] sm:mt-[56px] md:mt-[68px]">
+        <div className="flex flex-col gap-3 md:gap-4 mt-[32px] sm:mt-[40px] md:mt-[48px]">
           {col2.map((member) => (
             <PhotoCard
               key={member.id}
               member={member}
-              className="w-[122px] h-[132px] sm:w-[145px] sm:h-[155px] md:w-[172px] md:h-[182px]"
-              hoveredId={hoveredId}
-              onHover={setHoveredId}
-            />
-          ))}
-        </div>
-
-        {/* Column 3 */}
-        <div className="flex flex-col gap-2 md:gap-3 mt-[22px] sm:mt-[26px] md:mt-[32px]">
-          {col3.map((member) => (
-            <PhotoCard
-              key={member.id}
-              member={member}
-              className="w-[115px] h-[125px] sm:w-[136px] sm:h-[146px] md:w-[162px] md:h-[172px]"
+              className="w-[130px] h-[145px] sm:w-[150px] sm:h-[165px] md:w-[175px] md:h-[190px]"
               hoveredId={hoveredId}
               onHover={setHoveredId}
             />
@@ -128,7 +107,7 @@ export default function TeamShowcase({ members = DEFAULT_MEMBERS }: TeamShowcase
       </div>
 
       {/* ── Right: member name list*/}
-      <div className="flex flex-col sm:grid sm:grid-cols-2 md:flex md:flex-col gap-4 md:gap-5 pt-0 md:pt-2 flex-1 w-full">
+      <div className="flex flex-col sm:grid sm:grid-cols-2 md:flex md:flex-col gap-5 md:gap-6 pt-0 md:pt-4 flex-1 w-full">
         {members.map((member) => (
           <MemberRow
             key={member.id}
@@ -163,7 +142,7 @@ function PhotoCard({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-xl cursor-pointer flex-shrink-0 transition-opacity duration-400',
+        'overflow-hidden rounded-xl cursor-pointer flex-shrink-0 transition-opacity duration-400 border border-slate-200',
         className,
         isDimmed ? 'opacity-60' : 'opacity-100',
       )}
@@ -172,7 +151,7 @@ function PhotoCard({
     >
       <img
         src={member.image}
-        alt={member.name}
+        alt={`${member.name} — ${member.role} at TAMIZH TECH PRIVATE LIMITED`}
         className="w-full h-full object-cover transition-[filter] duration-500"
         style={{
           filter: isActive ? 'grayscale(0) brightness(1)' : 'grayscale(1) brightness(0.77)',
@@ -209,7 +188,7 @@ function MemberRow({
       onMouseLeave={() => onHover(null)}
     >
       {/* Name + social*/}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2.5 flex-wrap">
         <span
           className={cn(
             'w-4 h-3 rounded-[5px] flex-shrink-0 transition-all duration-300',
@@ -288,7 +267,7 @@ function MemberRow({
       </div>
 
       {/* Role */}
-      <p className="mt-1.5 pl-[27px] text-[10px] md:text-xs font-semibold uppercase tracking-[0.15em] text-text-muted">
+      <p className="mt-1.5 pl-[27px] text-[10px] md:text-xs font-semibold uppercase tracking-[0.12em] text-text-muted leading-snug">
         {member.role}
       </p>
     </div>

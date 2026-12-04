@@ -145,7 +145,7 @@ export default async function HierarchicalBlogPostPage({ params }: PageProps) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'TamizhTech Robotics Company',
+      name: 'TAMIZH TECH PRIVATE LIMITED',
       logo: { '@type': 'ImageObject', url: 'https://www.tamizhtech.in/logo/TTRC LOGO.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
@@ -232,7 +232,7 @@ export default async function HierarchicalBlogPostPage({ params }: PageProps) {
             <div>
               <p className="font-black text-text-primary text-sm uppercase tracking-wide">{post.author}</p>
               <p className="text-xs text-text-muted mb-2">{post.authorTitle}</p>
-              <p className="text-sm text-text-secondary leading-relaxed">Er. K. Tamizharasan is the founder of TamizhTech Robotics Company and Tamizh Robotics Club (TRC). He has 10+ years of experience in competitive robotics, industrial automation, and STEM education across Tamil Nadu.</p>
+              <p className="text-sm text-text-secondary leading-relaxed">Krishnan Tamizharasan is the Managing Director of TAMIZH TECH PRIVATE LIMITED and founder of Tamizh Robotics Club (TRC), with hands-on experience in competitive robotics, electronics hardware, and industrial automation across Tamil Nadu.</p>
               <Link href="/team" className="text-xs font-bold text-accent hover:underline mt-1 inline-block">Meet our team →</Link>
             </div>
           </div>

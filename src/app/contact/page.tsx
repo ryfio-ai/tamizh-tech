@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Phone, MapPin, Send, ArrowRight, ShieldCheck, User, Building, MessageSquare, Compass } from "lucide-react";
+import { Mail, Phone, MapPin, Send, ArrowRight, ShieldCheck, User, Building, MessageSquare, Compass, UploadCloud, FileCheck } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
@@ -8,6 +8,9 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/button";
 import { COMMON_COUNTRY_CODES } from "@/lib/phoneNormalization";
 import { submitPublicForm, generateIdempotencyKey } from "@/lib/erpApi";
+
+const MAX_CAD_BYTES = 25 * 1024 * 1024; // 25 MB
+const ALLOWED_CAD_EXTENSIONS = [".zip", ".rar", ".7z", ".gbr", ".gerber", ".step", ".stp", ".stl", ".dxf", ".dwg", ".pdf", ".csv", ".xlsx", ".3mf", ".obj"];
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -27,6 +30,40 @@ export default function ContactPage() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [leadId, setLeadId] = useState("");
   const [idempotencyKey, setIdempotencyKey] = useState<string>("");
+  const [cadFile, setCadFile] = useState<{ name: string; size: number; base64: string } | null>(null);
+  const [fileError, setFileError] = useState("");
+
+  const handleCadFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFileError("");
+    const file = e.target.files?.[0];
+    if (!file) {
+      setCadFile(null);
+      return;
+    }
+    const lowerName = file.name.toLowerCase();
+    const validExt = ALLOWED_CAD_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+    if (!validExt) {
+      setFileError("Unsupported format. Upload Gerber, STEP, STL, DXF, DWG, PDF, BOM (.csv/.xlsx), or ZIP.");
+      setCadFile(null);
+      return;
+    }
+    if (file.size > MAX_CAD_BYTES) {
+      setFileError("File size exceeds 25 MB limit. Please compress into a ZIP under 25 MB.");
+      setCadFile(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const resultStr = String(reader.result || "");
+      const base64Part = resultStr.includes(",") ? resultStr.split(",")[1] : resultStr;
+      setCadFile({ name: file.name, size: file.size, base64: base64Part });
+    };
+    reader.onerror = () => {
+      setFileError("Failed to read selected file. Please try again.");
+      setCadFile(null);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,6 +85,11 @@ export default function ContactPage() {
         setIdempotencyKey(activeKey);
       }
 
+      const baseMsg = form.message.trim() || `Inquiry regarding ${form.purpose}. Preferred callback: ${form.callbackMode}`;
+      const finalMessage = cadFile
+        ? `${baseMsg}\n\n[Attached Design File: ${cadFile.name} (${Math.round(cadFile.size / 1024)} KB)]`
+        : baseMsg;
+
       const result = await submitPublicForm({
         type: "CONTACT",
         idempotencyKey: activeKey,
@@ -59,12 +101,14 @@ export default function ContactPage() {
           city: form.city.trim() || undefined,
           state: "Tamil Nadu",
           subject: `Inquiry: ${form.purpose} — ${form.name.trim()}`,
-          message: form.message.trim() || `Inquiry regarding ${form.purpose}. Preferred callback: ${form.callbackMode}`,
+          message: finalMessage,
         },
+        emailAttachments: cadFile ? [{ filename: cadFile.name, content: cadFile.base64 }] : undefined,
       });
 
       setLeadId(result.submissionNo);
       setIsSuccess(true);
+      setCadFile(null);
       setIdempotencyKey(""); // Clear key on success
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
@@ -82,7 +126,7 @@ export default function ContactPage() {
       {/* Hero */}
       <PageHero
         title="Contact Our Engineering Team"
-        subtitle="Connect with Tamizh Tech Robotics Company for school lab setups, robotic products, training courses, or industrial automation consultations."
+        subtitle="Connect with TAMIZH TECH PRIVATE LIMITED for turnkey PCB assembly, 3D printing, stainless steel laser cutting, custom robotics, and product development."
         breadcrumbActive="Contact"
       />
 
@@ -98,7 +142,7 @@ export default function ContactPage() {
                   We are here to help your team build
                 </h2>
                 <p className="text-sm text-text-secondary mt-3 leading-relaxed">
-                  Have a question about our robots, courses, or industrial automation services? Reach out directly or send us a message through the form.
+                  Have a project requiring PCB assembly, 3D printing, stainless steel laser cutting, or custom robotics? Reach out directly or send your specifications and design files below.
                 </p>
               </div>
 
@@ -142,7 +186,7 @@ export default function ContactPage() {
                     <ShieldCheck className="w-5 h-5 text-accent" /> Regional Engineering Support
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                    Tamizh Tech provides technical training and industrial implementations across Tamil Nadu, Karnataka, Kerala, and across India with on-ground engineering support.
+                    TAMIZH TECH PRIVATE LIMITED delivers turnkey PCB assembly, 3D printing, stainless steel laser cutting, and custom robotics manufacturing across Tamil Nadu, Karnataka, Kerala, and Pan-India.
                   </p>
                   <Link href="/about" className="text-xs font-bold text-accent hover:text-accent-hover inline-flex items-center gap-1.5">
                     Learn about TamizhTech <ArrowRight className="w-3.5 h-3.5" />
@@ -325,33 +369,76 @@ export default function ContactPage() {
                           onChange={(e) => setForm({ ...form, purpose: e.target.value })}
                           className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-8 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all cursor-pointer appearance-none"
                         >
-                          <option value="General Inquiry">General Inquiry / Question</option>
-                          <option value="Industrial Automation">Industrial Automation / PLC / Vision</option>
-                          <option value="School STEM Lab">School STEM / Tinkering Lab Setup</option>
-                          <option value="College Training">College Workshop / Training Program</option>
-                          <option value="Robotics Products">Product Purchase / Competition Bots</option>
-                          <option value="3D Printing">3D Printing / Prototyping Services</option>
-                          <option value="Other">Other Requirement</option>
+                          <option value="Turnkey PCB Assembly">Turnkey PCB Fabrication &amp; Assembly</option>
+                          <option value="3D Printing">3D Printing &amp; Rapid Prototyping</option>
+                          <option value="SS Laser Cutting">Stainless Steel Laser Cutting (SS 304 / SS 316)</option>
+                          <option value="Product Development">Hardware Product Development</option>
+                          <option value="Robotics & Automation">Robotics &amp; Industrial Automation</option>
+                          <option value="General Inquiry">General Technical Inquiry</option>
                         </select>
                       </div>
                     </div>
 
-                    {/* Organization / College / Company Name (Optional) */}
+                    {/* Organization / Company Name (Optional) */}
                     <div>
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                        Organization / College <span className="text-slate-400 font-normal text-[11px]">(Optional)</span>
+                        Organization / Company <span className="text-slate-400 font-normal text-[11px]">(Optional)</span>
                       </label>
                       <div className="relative">
                         <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
                         <input
                           type="text"
-                          placeholder="e.g. PSG Tech / Acme Corp / School"
+                          placeholder="e.g. Hardware Startup / OEM"
                           value={form.company}
                           onChange={(e) => setForm({ ...form, company: e.target.value })}
                           className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all"
                         />
                       </div>
                     </div>
+                  </div>
+
+                  {/* CAD / Design File Upload (Max 25 MB) */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      Upload Design / CAD Files <span className="text-slate-400 font-normal text-[11px]">(Optional • Gerber, STEP, STL, DXF, ZIP — Max 25 MB)</span>
+                    </label>
+                    <input
+                      type="file"
+                      id="contact-cad-upload"
+                      accept=".zip,.rar,.7z,.gbr,.gerber,.step,.stp,.stl,.dxf,.dwg,.pdf,.csv,.xlsx,.3mf,.obj"
+                      onChange={handleCadFileChange}
+                      className="hidden"
+                    />
+                    {!cadFile ? (
+                      <label
+                        htmlFor="contact-cad-upload"
+                        className="flex items-center justify-between border-2 border-dashed border-slate-300 hover:border-[#FF6A00] rounded-xl px-4 py-3 cursor-pointer bg-slate-50 hover:bg-orange-50/40 transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                          <UploadCloud className="w-4 h-4 text-[#FF6A00]" />
+                          <span>Attach Gerber, STEP, STL, DXF, BOM or ZIP archive...</span>
+                        </div>
+                        <span className="text-[10px] font-mono text-slate-400 shrink-0 ml-2">Max 25 MB</span>
+                      </label>
+                    ) : (
+                      <div className="flex items-center justify-between border border-emerald-300 bg-emerald-50 rounded-xl px-4 py-3">
+                        <div className="flex items-center gap-2 overflow-hidden">
+                          <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span className="text-xs font-bold text-slate-800 truncate">{cadFile.name}</span>
+                          <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                            ({Math.round(cadFile.size / 1024)} KB)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setCadFile(null)}
+                          className="text-xs font-bold text-red-600 hover:underline ml-2 shrink-0"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    )}
+                    {fileError && <p className="text-xs text-red-600 font-semibold mt-1.5">{fileError}</p>}
                   </div>
 
                   {/* Message */}
@@ -363,7 +450,7 @@ export default function ContactPage() {
                       <MessageSquare className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
                       <textarea
                         rows={3}
-                        placeholder="Briefly describe what you're looking for (specifications, student count, timeline, etc.)..."
+                        placeholder="Briefly describe your PCB layer count, material selection (SS 304/316, PLA/PETG/TPU), quantity, or timeline..."
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all resize-none"
@@ -432,7 +519,7 @@ export default function ContactPage() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              title="TamizhTech Robotics Company — Coimbatore Location"
+              title="TAMIZH TECH PRIVATE LIMITED — Coimbatore Location"
             />
           </div>
         </div>

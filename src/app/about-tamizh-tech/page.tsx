@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -26,7 +26,7 @@ export default function AboutTamizhTechPage() {
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "Tamizh Tech Robotics Company",
+      "name": "TAMIZH TECH PRIVATE LIMITED",
       "image": "https://www.tamizhtech.in/logo/TTRC LOGO.png",
       "address": {
         "@type": "PostalAddress",
@@ -78,7 +78,7 @@ export default function AboutTamizhTechPage() {
       <FAQSchema faqs={faqItems} />
 
       <PageHero
-        title="TAMIZHTECH ROBOTICS COMPANY"
+        title="TAMIZH TECH PRIVATE LIMITED"
         subtitle="Engineering Today. Innovating Tomorrow. From robotics and embedded systems to AI-driven automation, we turn engineering ideas into real-world solutions."
         breadcrumbActive="About Tamizh Tech"
       />
@@ -94,7 +94,7 @@ export default function AboutTamizhTechPage() {
               </span>
               <h2 className="text-2xl font-bold uppercase tracking-tight mb-4 text-text-primary">Who are we?</h2>
               <p className="text-text-secondary text-sm leading-relaxed">
-                TamizhTech Robotics Company is a premier technology firm headquartered in Coimbatore, Tamil Nadu. From robotics, drone technology, and embedded systems to AI-driven automation, we transform bold engineering ideas into reliable, practical solutions for manufacturing plants, institutions, and builders.
+                TAMIZH TECH PRIVATE LIMITED is a premier technology firm headquartered in Coimbatore, Tamil Nadu. From robotics, drone technology, and embedded systems to AI-driven automation, we transform bold engineering ideas into reliable, practical solutions for manufacturing plants, institutions, and builders.
               </p>
             </div>
 

@@ -1,11 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { 
   B2BSolution, 
   getSolutionServices, 
   getSolutionProducts, 
-  getSolutionCourses,
   SolutionNeed 
 } from "@/data/b2bSolutions";
 import { SolutionHero } from "./SolutionHero";
@@ -14,7 +13,6 @@ import { SolutionProblemSolution } from "./SolutionProblemSolution";
 import { SolutionOfferings } from "./SolutionOfferings";
 import { SolutionRelevantServices } from "./SolutionRelevantServices";
 import { SolutionRelevantProducts } from "./SolutionRelevantProducts";
-import { SolutionRelevantCourses } from "./SolutionRelevantCourses";
 import { SolutionWorkflow } from "./SolutionWorkflow";
 import { SolutionProof } from "./SolutionProof";
 import { SolutionFaq } from "./SolutionFaq";
@@ -33,7 +31,6 @@ export function SolutionPageTemplate({ solution }: SolutionPageTemplateProps) {
 
   const relevantServices = getSolutionServices(solution);
   const relevantProducts = getSolutionProducts(solution);
-  const relevantCourses = getSolutionCourses(solution);
 
   // Track page view on mount
   useEffect(() => {
@@ -114,16 +111,6 @@ export function SolutionPageTemplate({ solution }: SolutionPageTemplateProps) {
     });
   };
 
-  const handleCourseClick = (courseSlug: string, courseTitle: string) => {
-    trackMarketingEvent("solution_related_course_click", {
-      solution_slug: solution.slug,
-      solution_name: solution.name,
-      source_solution: solution.slug,
-      target_course_slug: courseSlug,
-      target_course_title: courseTitle,
-    });
-  };
-
   const handleFaqOpen = (question: string) => {
     trackMarketingEvent("solution_faq_open", {
       solution_slug: solution.slug,
@@ -164,7 +151,7 @@ export function SolutionPageTemplate({ solution }: SolutionPageTemplateProps) {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Tamizh Tech Robotics Company",
+    "name": "TAMIZH TECH PRIVATE LIMITED",
     "url": "https://www.tamizhtech.in/",
     "logo": "https://www.tamizhtech.in/icon.png",
     "telephone": "+918148045030",
@@ -246,13 +233,6 @@ export function SolutionPageTemplate({ solution }: SolutionPageTemplateProps) {
         products={relevantProducts}
         onOpenQuote={handleOpenQuote}
         onProductClick={handleProductClick}
-      />
-
-      {/* 7. Relevant Courses (Separated) */}
-      <SolutionRelevantCourses
-        courses={relevantCourses}
-        onOpenQuote={handleOpenQuote}
-        onCourseClick={handleCourseClick}
       />
 
       {/* 8. Implementation Workflow */}

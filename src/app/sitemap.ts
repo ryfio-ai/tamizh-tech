@@ -1,5 +1,4 @@
 import { MetadataRoute } from 'next';
-import { courses } from '@/data/courses';
 import { blogPosts, getBlogCategorySlug } from '@/data/blogPosts';
 import { projects } from '@/data/projects';
 import { projectCategories } from '@/data/projectCategories';
@@ -9,8 +8,6 @@ import { newsletters } from '@/data/newsletters';
 import { categories } from '@/data/categories';
 import { competitionGuides } from '@/data/competitionGuides';
 import { 
-  getCourseUrl, 
-  getCourseCategoryUrl, 
   getBlogUrl, 
   getBlogCategoryUrl, 
   getProjectUrl, 
@@ -62,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   addEntry('/services/robotics-automation', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/services/industrial-automation', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/solutions', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/solutions/schools', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/solutions/colleges', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/solutions/industries', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/solutions/students-makers', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
@@ -70,7 +66,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   addEntry('/case-studies', '2026-03-01T00:00:00.000Z', 0.8, 'monthly');
   addEntry('/clients', '2026-03-01T00:00:00.000Z', 0.8, 'monthly');
   addEntry('/careers', '2026-03-01T00:00:00.000Z', 0.7, 'monthly');
-  addEntry('/internship', '2026-03-01T00:00:00.000Z', 0.8, 'weekly');
   addEntry('/robotics-club', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/robotics-club/join', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/gallery', '2026-03-01T00:00:00.000Z', 0.8, 'weekly');
@@ -82,20 +77,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 2. High-Intent Local & National SEO/GEO Landing Pages (Dedicated Standalone Pages)
   addEntry('/robotics-company-in-coimbatore', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/stem-education-india', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robotics-products-india', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/industrial-automation-coimbatore', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/college-events', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/robotics-competitions', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robokits', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robokits/line-follower-robot', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robokits/robo-race', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robokits/robo-soccer', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robokits/robo-sumo', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
-  addEntry('/robokits/hovercraft', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/robotics', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/services/product-development', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
 
   // 3. Content Type Hub Pages
-  addEntry('/courses', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/blog', '2026-03-01T00:00:00.000Z', 0.8, 'weekly');
   addEntry('/projects', '2026-03-01T00:00:00.000Z', 0.8, 'monthly');
   addEntry('/events', '2026-03-01T00:00:00.000Z', 0.8, 'weekly');
@@ -105,9 +93,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!cat.published) continue;
     let catUrl = '';
     switch (cat.contentType) {
-      case 'courses':
-        catUrl = getCourseCategoryUrl(cat.slug);
-        break;
       case 'blog':
         catUrl = getBlogCategoryUrl(cat.slug);
         break;
@@ -126,12 +111,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 4b. 10 Project Categories
   for (const pcat of projectCategories) {
     addEntry(getProjectCategoryUrl(pcat.slug), '2026-03-01T00:00:00.000Z', 0.8, 'weekly');
-  }
-
-  // 6. Dynamic Courses (from verified courses data)
-  for (const c of courses) {
-    if (!c.published) continue;
-    addEntry(getCourseUrl(c.categorySlug, c.slug), c.updatedAt || c.createdAt, 0.8, 'weekly');
   }
 
   // 7. Dynamic Blog Posts (from verified blog data)

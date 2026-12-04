@@ -1,4 +1,4 @@
-export type KeywordIntent = 
+﻿export type KeywordIntent = 
   | 'INFORMATIONAL' 
   | 'COMMERCIAL' 
   | 'TRANSACTIONAL' 
@@ -17,7 +17,7 @@ export interface SEOKeywordTarget {
 }
 
 /**
- * Verified keyword targeting mapped strictly to real offerings of Tamizh Tech Robotics Company.
+ * Verified keyword targeting mapped strictly to real offerings of TAMIZH TECH PRIVATE LIMITED.
  * No speculative or fabricated search volumes.
  */
 export const seoKeywords: SEOKeywordTarget[] = [

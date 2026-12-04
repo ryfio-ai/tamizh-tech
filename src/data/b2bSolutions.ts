@@ -1,5 +1,4 @@
 import { commercialServices, CommercialService } from "./commercialServices";
-import { courses, Course } from "./courses";
 
 export interface SolutionNeed {
   id: string;
@@ -1164,10 +1163,8 @@ export function getSolutionProducts(_solution: B2BSolution): any[] {
 }
 
 /**
- * Helper to resolve referenced Courses by slug.
+ * Helper to resolve referenced Courses by slug (deprecated/purged).
  */
-export function getSolutionCourses(solution: B2BSolution): Course[] {
-  return solution.courseSlugs
-    .map(slug => courses.find(c => c.slug === slug || c.id === slug))
-    .filter((c): c is Course => Boolean(c));
+export function getSolutionCourses(_solution: B2BSolution): any[] {
+  return [];
 }

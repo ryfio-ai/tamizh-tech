@@ -3,7 +3,7 @@ export interface ServiceItem {
   slug: string;
   title: string;
   subtitle?: string;
-  category: 'core' | 'prototyping' | 'technology' | 'education';
+  category: 'core' | 'prototyping' | 'technology';
   desc: string;
   features: string[];
   image: string;
@@ -12,20 +12,87 @@ export interface ServiceItem {
 }
 
 export const services: ServiceItem[] = [
-  // ── Core Engineering ──
   {
-    id: "robotics",
-    slug: "robotics",
-    title: "Robotics & Automation",
-    subtitle: "Custom Autonomous & Manipulator Systems",
+    id: "pcb-services",
+    slug: "pcb-design-fabrication-assembly",
+    title: "Turnkey PCB Fabrication & Assembly",
+    subtitle: "Design Review + Sourcing + Assembly + Testing",
+    category: "prototyping",
+    image: "/pcb.jpg",
+    desc: "Turnkey printed circuit board services from schematic review and multi-layer layout to bare board fabrication, component sourcing, SMT/THT assembly, and quality testing with practical pricing.",
+    features: [
+      "1, 2 & 4 Layer FR-4 bare board fabrication with Lead-Free HASL / ENIG finishes",
+      "Fine-pitch SMD & Through-Hole (THT) assembly for controller & motor driver boards",
+      "Optical inspection (AOI), electrical continuity & power-rail bench testing",
+      "Full turnkey component sourcing or consigned (kitted) assembly models"
+    ],
+    color: "teal",
+    href: "/services/pcb-design-fabrication-assembly"
+  },
+  {
+    id: "3d-printing",
+    slug: "3d-printing",
+    title: "3D Printing & Rapid Prototyping",
+    subtitle: "FDM & SLA Additive Manufacturing",
+    category: "prototyping",
+    image: "/service/3d-printing-services.png",
+    desc: "Industrial-grade additive manufacturing for functional prototypes, enclosures, custom brackets, and low-volume production batches.",
+    features: [
+      "Available in PLA, ABS, PETG, and flexible TPU engineering polymers",
+      "FDM and high-resolution SLA resin printing for smooth surface finishes",
+      "High dimensional repeatability for precision mechanical fitments",
+      "No minimum order quantity — single prototypes to batch production"
+    ],
+    color: "orange",
+    href: "/services/3d-printing"
+  },
+  {
+    id: "laser-cutting",
+    slug: "laser-cutting",
+    title: "Stainless Steel Laser Cutting",
+    subtitle: "CNC Fiber Laser — SS 304 & SS 316 Only (Not Wood)",
+    category: "prototyping",
+    image: "/service/laser-cutting.png",
+    desc: "High-precision CNC fiber laser cutting strictly dedicated to Stainless Steel (SS 304 and SS 316). We do not cut wood, MDF, acrylic, or aluminum, preventing contamination and delivering burr-free edges.",
+    features: [
+      "Dedicated Stainless Steel (SS 304 & SS 316) sheet and plate cutting",
+      "Strict metal-only machining — zero wood, MDF, or acrylic cutting",
+      "Burr-free clean edges and tight mechanical slot-fit tolerances",
+      "Custom robot chassis panels, motor mounts, structural brackets, and enclosures"
+    ],
+    color: "yellow",
+    href: "/services/laser-cutting"
+  },
+  {
+    id: "product-development",
+    slug: "product-development",
+    title: "Hardware Product Development",
+    subtitle: "Concept → PCB → Enclosure → Test → Batch",
     category: "core",
     image: "/service/robotics-automation.png",
-    desc: "We design, fabricate, and deploy custom robotic systems for industrial, educational, and research applications.",
+    desc: "Comprehensive idea-to-hardware development under one roof in Coimbatore. We guide hardware startups and OEMs through schematic design, firmware, mechanical enclosures, compliance DFM, and pilot production.",
     features: [
-      "Custom robot design & chassis fabrication",
-      "Autonomous navigation & ROS integration",
-      "Combat & tournament competition bots",
-      "Robotic arms & end-effector mechanisms"
+      "End-to-end hardware architecture from early concept to production",
+      "Engineering DFM review and BOM optimization before fabrication",
+      "Functional prototype builds combining PCBA, 3D printing & SS chassis",
+      "In-house electrical, thermal, and functional bench testing"
+    ],
+    color: "blue",
+    href: "/services/product-development"
+  },
+  {
+    id: "robotics",
+    slug: "robotics-automation",
+    title: "Robotics & Automation",
+    subtitle: "Custom Autonomous & Kinematic Systems",
+    category: "core",
+    image: "/service/robotics-automation.png",
+    desc: "We design, fabricate, and assemble custom robotic platforms and automated mechanisms for industry, research, and competitive applications.",
+    features: [
+      "Custom robot mechanical design & stainless steel chassis fabrication",
+      "Autonomous navigation & multi-sensor integration",
+      "Custom mobile platforms & specialized end-effector mechanisms",
+      "High-reliability multi-channel motor driver integration"
     ],
     color: "blue",
     href: "/services/robotics-automation"
@@ -37,84 +104,29 @@ export const services: ServiceItem[] = [
     subtitle: "PLC, SCADA & Factory Floor Integration",
     category: "core",
     image: "/service/industrial-automation.png",
-    desc: "End-to-end factory automation solutions — from PLCs, HMIs, and SCADA to fully synchronized production cells.",
+    desc: "End-to-end factory automation solutions — from PLCs and HMIs to automated material handling and production monitoring cells.",
     features: [
-      "PLC & SCADA ladder logic & commissioning",
-      "Conveyor & automated material handling",
-      "Machine vision defect inspection",
-      "Factory process optimization & sensors"
+      "PLC & SCADA logic programming and line commissioning",
+      "Automated conveyor and pick-and-place material handling",
+      "Camera-assisted inspection & industrial sensor integration",
+      "Factory process optimization and sensor instrumentation"
     ],
     color: "red",
     href: "/services/industrial-automation"
   },
-
-  // ── Prototyping & Fabrication (Strategic Commercial Services: PCB -> 3D Printing -> Laser Cutting) ──
-  {
-    id: "pcb-services",
-    slug: "pcb-services",
-    title: "PCB Services",
-    subtitle: "Design + Fabrication + Assembly (PCBA)",
-    category: "prototyping",
-    image: "/pcb.jpg",
-    desc: "Turnkey printed circuit board services from schematic capture and multi-layer layout to precision bare board fabrication, SMT assembly, and hardware testing.",
-    features: [
-      "1, 2 & 4 Layer FR-4 bare board fabrication with HASL/ENIG finishes",
-      "Schematic design, multi-layer routing & DFM/DRC file validation",
-      "SMD & through-hole component assembly (PCBA) with fine-pitch QFPs",
-      "Power regulation, ESC motor drivers & custom robotics controller boards"
-    ],
-    color: "teal",
-    href: "/services/pcb-design-fabrication-assembly"
-  },
-  {
-    id: "3d-printing",
-    slug: "3d-printing",
-    title: "3D Printing Services",
-    subtitle: "Quality-Focused Additive Manufacturing (PLA, PETG, TPU)",
-    category: "prototyping",
-    image: "/service/3d-printing-services.png",
-    desc: "Functional parts with practical engineering value. Quality-focused 3D printing for robotics, prototypes, custom parts, and miniatures, with quotations based on actual part geometry and material requirements.",
-    features: [
-      "Functional prototypes, custom parts, robotic components & miniatures",
-      "Available in premium PLA, PETG, and flexible TPU materials",
-      "Printed with high dimensional accuracy for mechanical fitment",
-      "Transparent quotations based on part volume and machine schedule"
-    ],
-    color: "orange",
-    href: "/services/3d-printing"
-  },
-  {
-    id: "laser-cutting",
-    slug: "laser-cutting",
-    title: "Laser Cutting (Stainless Steel)",
-    subtitle: "Precision Stainless Steel Cutting (Not Wood)",
-    category: "prototyping",
-    image: "/service/laser-cutting.png",
-    desc: "High-precision laser cutting specialized strictly in Stainless Steel (SS 304, SS 316) and sheet metals (not wood). Engineered for high-strength robotic chassis, custom brackets, structural panels, and tight-tolerance mechanical assemblies.",
-    features: [
-      "High-precision Stainless Steel (SS 304 & SS 316) sheet cutting",
-      "Specialized in metal laser cutting — not wood or MDF",
-      "Custom robot chassis panels, armor plates & structural brackets",
-      "Burr-free clean edges with high-tolerance mechanical snap-fits"
-    ],
-    color: "yellow",
-    href: "/services/laser-cutting"
-  },
-
-  // ── Technology ──
   {
     id: "embedded",
     slug: "embedded-systems",
-    title: "Embedded Systems",
-    subtitle: "Firmware & Real-Time Hardware",
+    title: "Embedded Systems & Firmware",
+    subtitle: "Deterministic Real-Time Firmware & Drivers",
     category: "technology",
     image: "/service/embedded-systems.png",
-    desc: "Low-level firmware and hardware design for microcontrollers, FPGAs, motor drivers, and real-time deterministic systems.",
+    desc: "Low-level firmware development and hardware design for microcontrollers, motor controllers, and real-time deterministic embedded architectures.",
     features: [
-      "Microcontroller programming (STM32, ESP32, AVR)",
-      "Firmware architecture & FreeRTOS development",
-      "Protocol integration (CAN, SPI, I2C, UART)",
-      "Motor driver & power stage circuitry"
+      "Microcontroller programming (STM32, ESP32, ARM Cortex, AVR)",
+      "Firmware architecture and deterministic RTOS scheduling",
+      "Bus protocol integration (CAN, Modbus, SPI, I2C, UART)",
+      "High-current motor driver and power regulation circuitry"
     ],
     color: "orange",
     href: "/services#embedded"
@@ -122,16 +134,16 @@ export const services: ServiceItem[] = [
   {
     id: "iot",
     slug: "iot-solutions",
-    title: "IoT Solutions",
-    subtitle: "Connected Ecosystems & Dashboards",
+    title: "Industrial IoT Solutions",
+    subtitle: "Telemetry Nodes & Sensor Gateways",
     category: "technology",
     image: "/service/iot-solutions.png",
-    desc: "Connected sensor networks bridging physical hardware with cloud analytics, telemetry dashboards, and remote device monitoring.",
+    desc: "Industrial sensor telemetry nodes bridging operational factory hardware with real-time analytics, remote monitoring, and cloud dashboards.",
     features: [
-      "Industrial sensor network deployment",
-      "Cloud telemetry & real-time dashboards",
-      "Predictive maintenance & remote telemetry",
-      "MQTT, HTTP, & LoRaWAN connectivity"
+      "Ruggedized industrial IoT sensor gateway hardware",
+      "Real-time operational telemetry and dashboard reporting",
+      "Predictive machine monitoring and alert notifications",
+      "MQTT, HTTP, RS485, and LoRaWAN industrial connectivity"
     ],
     color: "teal",
     href: "/services#iot"
@@ -139,16 +151,16 @@ export const services: ServiceItem[] = [
   {
     id: "ai",
     slug: "ai-vision",
-    title: "AI & Computer Vision",
-    subtitle: "Deep Learning & Quality Inspection",
+    title: "Edge AI & Computer Vision",
+    subtitle: "Deep Learning & Visual Quality Inspection",
     category: "technology",
     image: "/service/ai-computer-vision.png",
-    desc: "Deep learning models, OpenCV computer vision, and edge artificial intelligence for automated quality control and object tracking.",
+    desc: "Edge computer vision models and machine vision cameras for automated visual checks, dimension verification, and object tracking.",
     features: [
-      "Real-time visual defect detection & OCR",
-      "OpenCV image processing & feature extraction",
-      "Edge AI deployment on Nvidia Jetson & Raspberry Pi",
-      "Custom classification & object tracking models"
+      "Real-time camera-based inspection and optical verification",
+      "OpenCV image processing and dimensional measurement",
+      "Embedded vision integration on Raspberry Pi & SBC platforms",
+      "Custom classification and object tracking pipelines"
     ],
     color: "purple",
     href: "/services#ai"
@@ -157,87 +169,17 @@ export const services: ServiceItem[] = [
     id: "drone",
     slug: "drone-technology",
     title: "Drone Technology",
-    subtitle: "UAV Design & Aerial Telemetry",
+    subtitle: "Custom UAV Airframes & Avionics",
     category: "technology",
     image: "/service/drone-technology.png",
-    desc: "Custom UAV airframes, autonomous flight controllers, and payload integration for mapping, agriculture, and telemetry.",
+    desc: "Custom multirotor airframes, avionics wiring, and payload integration for survey, telemetry, and industrial applications.",
     features: [
-      "Custom multirotor & hexacopter airframe assembly",
-      "Pixhawk & ArduPilot autonomous waypoint navigation",
-      "Agricultural electrostatic spraying payloads",
-      "Fail-safe RF telemetry & ground control stations"
+      "Custom carbon fiber and composite multirotor airframe assembly",
+      "Autopilot integration and flight waypoint controllers",
+      "Specialized sensor and camera payload mounting fixtures",
+      "Fail-safe RF telemetry and ground communication links"
     ],
     color: "sky",
     href: "/services#drone"
-  },
-
-  // ── Education & R&D ──
-  {
-    id: "stem",
-    slug: "stem-labs",
-    title: "STEM Labs",
-    subtitle: "Turnkey School & College Tinkering Labs",
-    category: "education",
-    image: "/service/stem-labs.png",
-    desc: "Turnkey STEM, AI, and Robotics lab setups for schools and colleges — including equipment, structured syllabus, and trainer mentoring.",
-    features: [
-      "Comprehensive ATL & STEM lab equipment supply",
-      "Bilingual hands-on curriculum (Grades 6–12)",
-      "Teacher training programs & continuous mentoring",
-      "Robotics competition arena kits"
-    ],
-    color: "green",
-    href: "/solutions/schools"
-  },
-  {
-    id: "research",
-    slug: "research-development",
-    title: "Research & Development",
-    subtitle: "Applied Engineering & Innovation",
-    category: "education",
-    image: "/service/research-development.png",
-    desc: "Collaborative R&D with institutions and engineering teams for novel product design, prototyping, and applied technology research.",
-    features: [
-      "Concept feasibility studies & rapid prototyping",
-      "College Centre of Excellence (CoE) hardware",
-      "Patent and technical documentation support",
-      "Interdisciplinary engineering research"
-    ],
-    color: "indigo",
-    href: "/solutions/colleges"
-  },
-  {
-    id: "training",
-    slug: "corporate-training",
-    title: "Training & Workshops",
-    subtitle: "Hands-on Technical Upskilling",
-    category: "education",
-    image: "/service/training-workshops.png",
-    desc: "Practical robotics, PLC automation, and embedded systems training programs for students, faculties, and corporate teams.",
-    features: [
-      "Hands-on robotics & hardware workshops",
-      "Industrial PLC & SCADA masterclasses",
-      "Engineering student capstone mentoring",
-      "Skill certification programs"
-    ],
-    color: "yellow",
-    href: "/courses"
-  },
-  {
-    id: "consulting",
-    slug: "consulting",
-    title: "Engineering Consulting",
-    subtitle: "Architecture & Feasibility",
-    category: "education",
-    image: "/service/engineering-consulting.png",
-    desc: "Expert technical guidance on robotics system architecture, vendor selection, BOM optimization, and automation feasibility.",
-    features: [
-      "System architecture & hardware review",
-      "Component sourcing & BOM cost reduction",
-      "Automation feasibility & ROI estimation",
-      "Project planning & technical advisory"
-    ],
-    color: "pink",
-    href: "/services#consulting"
   }
 ];

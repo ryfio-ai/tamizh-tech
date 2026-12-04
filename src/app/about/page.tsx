@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle, Zap, Cpu } from "lucide-react";
+import { ArrowRight, CheckCircle, Zap, Cpu, Factory, ShieldCheck, Printer, Scissors } from "lucide-react";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PageHero } from "@/components/ui/PageHero";
@@ -11,91 +11,90 @@ import { TargetIcon, HeartIcon, AwardIcon, UsersIcon } from "@/components/ui/Cus
 import TeamShowcase from "@/components/ui/team-showcase";
 
 export const metadata: Metadata = {
-  title: "About TamizhTech | Story, Vision & Team Coimbatore",
-  description: "Learn about the journey, values, and engineering team of TamizhTech Robotics Company in Coimbatore.",
+  title: "About TamizhTech – Hardware Manufacturing, Coimbatore",
+  description: "Coimbatore hardware manufacturing company building PCBs, 3D printed and laser-cut parts and robots for startups and industry since 2021.",
   alternates: {
     canonical: "https://www.tamizhtech.in/about",
   },
   openGraph: {
-    title: "About TamizhTech | Story, Vision & Team Coimbatore",
-    description: "Learn about the journey, values, and engineering team of TamizhTech Robotics Company in Coimbatore.",
+    title: "About TAMIZH TECH PRIVATE LIMITED – Hardware Manufacturing, Coimbatore",
+    description: "Coimbatore electronics & robotics startup building PCBs, 3D printed and laser-cut parts and custom robotics hardware.",
     url: "https://www.tamizhtech.in/about",
-    siteName: "TamizhTech Robotics Company",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About TamizhTech | Story, Vision & Team Coimbatore",
-    description: "Learn about the journey, values, and engineering team of TamizhTech Robotics Company in Coimbatore.",
+    title: "About TAMIZH TECH PRIVATE LIMITED – Hardware Manufacturing, Coimbatore",
+    description: "Coimbatore electronics & robotics startup building PCBs, 3D printed and laser-cut parts and custom robotics hardware.",
   },
 };
 
 const timeline = [
-  { year: "2021", title: "Club Founded", desc: "Tamizh Robotics Club was established as a student tinkering hub in Coimbatore." },
-  { year: "2022", title: "Competition Era", desc: "Began dominant participation in state-level robotics engineering tournaments." },
-  { year: "2023", title: "National Expansion", desc: "Expanded components supply and technical project mentorship to national level." },
-  { year: "2024", title: "Company Inception", desc: "Tamizh Tech Robotics Company was officially incorporated as an LLC on 22 October 2024." },
-  { year: "2025", title: "STEM Setup Dominance", desc: "Began deploying complete robotics tinkering laboratories to schools and colleges across India." },
-  { year: "2026", title: "Official E-Commerce Store", desc: "Launched our official ecommerce platform TTRC Store (ttrc.store) to deliver robotics kits, components, and controllers across India." },
+  { year: "2021", title: "Club Founded", desc: "Tamizh Robotics Club was established as a hardware tinkering collective in Coimbatore." },
+  { year: "2022", title: "Competition Era", desc: "Began competitive participation and development of tournament-winning robotics platforms across Tamil Nadu." },
+  { year: "2023", title: "In-House Prototyping", desc: "Expanded in-house electronics assembly, 3D printing, and mechanical fabrication." },
+  { year: "2024", title: "Startup Foundation", desc: "TamizhTech operations established in Coimbatore on 22 October 2024." },
+  { year: "2025", title: "B2B Manufacturing Expansion", desc: "Scaled turnkey PCB assembly, FDM/SLA 3D printing, and stainless steel fiber laser cutting for hardware startups and OEMs." },
+  { year: "2026", title: "TAMIZH TECH PRIVATE LIMITED & TTRC.STORE", desc: "Incorporated as TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) and launched TTRC Store (ttrc.store) across India." },
 ];
 
 const missionVision = [
   {
     icon: TargetIcon,
     title: "Our Mission",
-    desc: "To build practical, accessible, and impactful technology through robotics, AI, and engineering innovation—solving real-world problems while empowering the next generation of innovators through hands-on learning.",
+    desc: "To help Indian startups and industries turn ideas into reliable, manufacturable hardware quickly, affordably and under one roof.",
     badge: "Purpose"
   },
   {
     icon: AwardIcon,
     title: "Our Vision",
-    desc: "To make India a global hub for robotics and engineering innovation by developing trusted technology solutions, advancing industrial automation, and nurturing future-ready engineers.",
+    desc: "To become India's most trusted partner for robotics and electronics product manufacturing, powering the next generation of Made-in-India hardware.",
     badge: "Future"
   }
 ];
 
 const coreValues = [
   {
+    icon: Factory,
+    title: "One-Roof Manufacturing",
+    desc: "Electronics (PCBA), mechanical (3D printing), and sheet metal (laser cutting) under a single facility."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Engineering Rigor",
+    desc: "Quality testing, visual inspection, and dimensional verification before dispatch."
+  },
+  {
     icon: Zap,
-    title: "Innovation",
-    desc: "Turning ideas into practical technology."
-  },
-  {
-    icon: AwardIcon,
-    title: "Engineering Excellence",
-    desc: "Building reliable, quality-focused solutions."
-  },
-  {
-    icon: UsersIcon,
-    title: "Education",
-    desc: "Inspiring students through hands-on learning."
+    title: "Fast Turnaround",
+    desc: "Rapid prototyping cycles designed to help hardware founders validate and ship faster."
   },
   {
     icon: HeartIcon,
-    title: "Real-World Impact",
-    desc: "Delivering solutions for industry and society."
+    title: "Make in India",
+    desc: "Indigenous engineering and manufacturing empowering local hardware supply chains."
   }
 ];
 
-const team = [
-  { name: "Er. K. Tamizharasan", role: "Founder & CEO", image: "/team/Tamizharasan K.PNG" },
-  { name: "Priya Krishnan",       role: "Head of R&D",   image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" },
-  { name: "Arun Selvaraj",        role: "Lead Engineer",  image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" },
-  { name: "Meera Nair",           role: "AI Specialist",  image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face" },
+const galleryImages = [
+  "/gallery/j14.jpg",
+  "/gallery/j15.jpg",
+  "/gallery/j16.jpg",
+  "/gallery/j17.jpg",
+  "/gallery/j18.jpg",
+  "/gallery/1.JPEG",
+  "/gallery/7.JPG",
+  "/gallery/11.jpg",
 ];
 
 const competitions = [
   { name: "RC Robo Race", desc: "Drift-tuned chassis and high-torque motors engineered for race track agility." },
-  { name: "RC Robo Soccer", desc: "Dual solenoid active kicker bots designed for precision and power on the soccer field." },
+  { name: "RC Robo Soccer", desc: "Precision omni-directional drive with striker mechanism for tournament play." },
   { name: "RC Robo War", desc: "High-impact combat robots with active spinners, lifters, and steel armor plating." },
-  { name: "RC Robo Sumo", desc: "Heavy steel frame and magnetic drive bases designed to push opponents out of the ring." },
-  { name: "RC Boat", desc: "Brushless water-cooled aquatic speedboats designed for stability and speed." },
-  { name: "Hovercraft", desc: "Dual-propeller air cushion vehicles for friction-free terrain navigation." },
-  { name: "Line Follower", desc: "PID-tuned microcontroller speedsters utilizing multi-sensor arrays." },
-  { name: "Maze Solver", desc: "Micromouse platforms featuring real-time autonomous flood-fill algorithms." },
-  { name: "Drone", desc: "Custom-configured multi-rotor systems, FPV racing quadcopters, and drone kits." },
-  { name: "Water Rocketry", desc: "Pressurized launch setups with aerodynamic recovery and fins." },
+  { name: "RC Robo Sumo", desc: "Heavy steel frame and magnetic drive bases designed for arena dominance." },
+  { name: "Line Follower", desc: "PID-tuned microcontroller speedsters utilizing multi-sensor arrays (TTRC LF 6.0)." },
 ];
 
 export default function AboutPage() {
@@ -104,7 +103,7 @@ export default function AboutPage() {
       {/* Hero */}
       <PageHero
         title="Engineering Today. Innovating Tomorrow."
-        subtitle="From robotics and embedded systems to AI-driven automation, we turn engineering ideas into real-world solutions. Learn. Build. Innovate."
+        subtitle="Coimbatore hardware manufacturing company building PCBs, 3D printed and laser-cut parts, and robotics platforms for startups and industry since 2021."
         breadcrumbActive="About"
       />
 
@@ -113,12 +112,18 @@ export default function AboutPage() {
         <div className="container px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <AnimatedSection direction="left">
-              <SectionHeader tag="Who We Are" title="TAMIZHTECH ROBOTICS COMPANY" highlight="Coimbatore" align="left" />
+              <SectionHeader tag="Who We Are" title="TAMIZH TECH PRIVATE LIMITED" highlight="Coimbatore" align="left" />
               <p className="mt-6 text-text-muted text-base md:text-lg leading-relaxed">
-                TamizhTech Robotics Company is an indigenously focused technology firm headquartered in Coimbatore, Tamil Nadu. From robotics, drone technology, and embedded systems to AI-driven automation, we transform bold engineering ideas into reliable, practical solutions for manufacturing plants, institutions, and builders.
+                TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is a growing electronics and robotics startup headquartered in Coimbatore, Tamil Nadu. We design, develop, and manufacture electronics, mechanical parts, and robotics hardware for startups, OEMs, EV innovators, and builders across India.
               </p>
               <div className="mt-8 space-y-3">
-                {["Founded in Coimbatore, Tamil Nadu", "Turnkey industrial robotics & automation", "High-precision 3D printing & fiber laser cutting", "1000+ students & innovators mentored across India"].map(pt => (
+                {[
+                  "Headquartered in Coimbatore, Tamil Nadu",
+                  "Turnkey PCB Fabrication & Assembly (1–4 layer FR-4)",
+                  "Precision 3D Printing (FDM & SLA; PLA, ABS, PETG, TPU)",
+                  "Fiber Laser Cutting for Stainless Steel (SS 304 & SS 316 only)",
+                  "Pan-India Dispatch with In-House Bench Testing"
+                ].map(pt => (
                   <div key={pt} className="flex items-center gap-3 text-text-secondary">
                     <CheckCircle className="w-5 h-5 text-accent shrink-0" />
                     <span className="text-sm font-semibold">{pt}</span>
@@ -128,9 +133,10 @@ export default function AboutPage() {
 
               <div className="mt-8 p-6 bg-accent/5 border border-accent/20 rounded-2xl">
                 <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-accent text-white tracking-widest inline-block mb-3">
-                  Learn. Build. Innovate.
+                  Made in Tamil Nadu
                 </span>
-                <h4 className="font-bold text-text-primary text-base tracking-wide uppercase mb-1">TAMIZHTECH ROBOTICS COMPANY</h4>
+                <h4 className="font-bold text-text-primary text-base tracking-wide uppercase mb-1">TAMIZH TECH PRIVATE LIMITED</h4>
+                <p className="text-xs font-mono font-bold text-text-secondary mb-1">CIN: U28299TZ2026PTC041878</p>
                 <p className="text-xs text-accent font-bold mb-4">Engineering Today. Innovating Tomorrow.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-text-secondary">
                   <div>
@@ -142,15 +148,16 @@ export default function AboutPage() {
                     Coimbatore, Tamil Nadu
                   </div>
                   <div className="sm:col-span-2">
-                    <span className="text-text-muted text-xs block">Focus</span>
-                    Industrial Automation, Robotics, Precision Prototyping & STEM Innovation.
+                    <span className="text-text-muted text-xs block">Manufacturing Mandate</span>
+                    PCB Assembly, Precision 3D Printing, SS Laser Cutting & Robotics Hardware.
                   </div>
                 </div>
               </div>
             </AnimatedSection>
+
             <AnimatedSection direction="right" delay={0.1}>
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-lg border border-border">
-                <Image src="/office.png" alt="TamizhTech Robotics Workspace & Engineering Facility" fill className="object-cover" priority />
+                <Image src="/office.png" alt="TamizhTech Robotics Workspace & Engineering Facility in Coimbatore" fill className="object-cover" priority />
               </div>
             </AnimatedSection>
           </div>
@@ -166,7 +173,7 @@ export default function AboutPage() {
               Mission & Vision
             </h2>
             <p className="text-sm text-text-muted mt-3">
-              Guiding our engineering commitments, product development, and industrial partnerships.
+              Guiding our manufacturing commitments, product development, and customer partnerships.
             </p>
           </AnimatedSection>
 
@@ -196,7 +203,7 @@ export default function AboutPage() {
           <AnimatedSection className="mb-10 text-center">
             <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-1">Principles</span>
             <h3 className="text-2xl md:text-3xl font-heading font-black text-text-primary uppercase tracking-tight">
-              Our Core Values
+              Our Manufacturing Principles
             </h3>
           </AnimatedSection>
 
@@ -216,14 +223,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="section bg-white text-text-primary py-24 border-t border-border/30">
+      {/* Timeline (Moved from Homepage) */}
+      <section id="journey" className="section bg-white text-text-primary py-24 border-t border-border/30 scroll-mt-24">
         <div className="container px-6">
           <AnimatedSection className="mb-16">
-            <SectionHeader tag="Our Journey" title="The" highlight="TamizhTech story" />
+            <SectionHeader 
+              tag="Our Journey" 
+              title="From Club to" 
+              highlight="TAMIZH TECH PRIVATE LIMITED" 
+              subtitle="The evolution of TAMIZH TECH PRIVATE LIMITED over the years."
+            />
           </AnimatedSection>
           <div className="relative max-w-3xl mx-auto">
-            {/* Center line with gradient glow (pushed to left on mobile) */}
+            {/* Center line with gradient glow */}
             <div className="absolute left-4 md:left-1/2 -translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent via-accent/50 to-zinc-200" />
             
             {timeline.map((item, i) => (
@@ -240,7 +252,7 @@ export default function AboutPage() {
                     <p className="text-text-muted text-xs leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
-                {/* Pulsing indicator (pushed to left on mobile) */}
+                {/* Pulsing indicator */}
                 <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 w-5 h-5 rounded-full bg-white border-4 border-accent shadow-md z-10 flex items-center justify-center">
                   <span className="absolute w-2 h-2 rounded-full bg-accent animate-ping" />
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -252,49 +264,55 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Achievements */}
-      <section className="section bg-subtle py-24 border-y border-border/30">
+      {/* Facility & Lab Gallery (Moved from Homepage) */}
+      <section id="gallery" className="section bg-subtle py-24 border-t border-border/30 scroll-mt-24">
         <div className="container px-6">
-          <AnimatedSection className="mb-16">
+          <AnimatedSection className="mb-12">
             <SectionHeader
-              tag="Achievements"
-              title="Numbers That Define"
-              highlight="Our Journey"
-              subtitle="A summary of our impact, wins, and community engagement over the years."
+              tag="Facility & Life"
+              title="Inside Our"
+              highlight="Manufacturing Unit"
+              subtitle="PCB bring-up, 3D printing farm, laser cutting, and custom robot builds in Coimbatore."
             />
           </AnimatedSection>
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { val: "200+", label: "Robotics Events Participated" },
-              { val: "40+", label: "State-Level Events" },
-              { val: "100+", label: "National-Level Events" },
-              { val: "15+", label: "International Events" },
-              { val: "180+", label: "Winning Positions" },
-              { val: "₹8 Lakhs+", label: "Prize Money Won" },
-              { val: "20+", label: "Robotics Events Organized" },
-              { val: "200+", label: "Active Club Members" },
-              { val: "1000+", label: "Students Mentored" },
-            ].map((ach, idx) => (
-              <StaggerItem key={idx}>
-                <Card className="flex flex-col items-center text-center p-8 bg-white border border-border/60 hover:border-accent/40 shadow-sm hover:shadow-md transition-all duration-300">
-                  <span className="text-3xl font-extrabold text-accent mb-2 font-mono">{ach.val}</span>
-                  <span className="text-sm font-bold text-text-secondary tracking-wide">{ach.label}</span>
-                </Card>
-              </StaggerItem>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {galleryImages.map((src, idx) => (
+              <div
+                key={idx}
+                className="relative overflow-hidden rounded-xl aspect-square border border-border bg-white shadow-xs group"
+              >
+                <Image
+                  src={src}
+                  alt={`TamizhTech facility and robotics manufacturing image ${idx + 1}`}
+                  fill
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  loading="lazy"
+                />
+              </div>
             ))}
-          </StaggerContainer>
+          </div>
+
+          <AnimatedSection className="mt-10 text-center">
+            <Link href="/gallery">
+              <Button variant="outline" className="font-bold">
+                View Complete Gallery <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
+            </Link>
+          </AnimatedSection>
         </div>
       </section>
 
-      {/* Robotics Competition Excellence */}
-      <section className="section bg-white py-24 border-b border-border/30">
+      {/* Robotics Platforms Manufactured In-House */}
+      <section className="section bg-white py-24 border-t border-border/30">
         <div className="container px-6">
           <AnimatedSection className="mb-16">
             <SectionHeader
-              tag="Competition Excellence"
-              title="Robotics Competition"
-              highlight="Excellence"
-              subtitle="Our team designs, builds, and competes with world-class robotics systems. All 10 categories of competition platforms are engineered in-house and are commercially available in our company for colleges, schools, and teams."
+              tag="Proprietary Hardware"
+              title="Robotics Platforms"
+              highlight="Manufactured In-House"
+              subtitle="Our team designs and fabricates competition-grade and autonomous robotic hardware in Coimbatore."
             />
           </AnimatedSection>
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -309,7 +327,7 @@ export default function AboutPage() {
                     <p className="text-xs text-text-muted leading-relaxed">{comp.desc}</p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-border/50 text-[10px] font-bold text-accent tracking-wider uppercase">
-                    In-House Available
+                    In-House Manufactured
                   </div>
                 </Card>
               </StaggerItem>
@@ -319,14 +337,14 @@ export default function AboutPage() {
       </section>
 
       {/* Team Showcase */}
-      <section className="section bg-subtle py-24 border-b border-border/30">
+      <section className="section bg-subtle py-24 border-t border-border/30">
         <div className="container px-6">
           <AnimatedSection className="mb-12">
             <SectionHeader
               tag="Our People"
               title="Leadership & Engineering"
               highlight="Team"
-              subtitle="Meet the core minds steering technology, embedded systems, and R&D at TamizhTech Robotics."
+              subtitle="Meet the core minds steering hardware design, embedded systems, and manufacturing at TamizhTech."
             />
           </AnimatedSection>
           <div className="bg-white border border-border/60 rounded-3xl p-6 sm:p-10 shadow-xs">
@@ -335,28 +353,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA - Clean Orange + White Brand Theme */}
+      {/* CTA - Final Manufacturing Pitch */}
       <section className="bg-white py-24 text-text-primary border-t border-border/40 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,106,0,0.06)_0%,transparent_70%)] pointer-events-none" />
         <div className="container relative z-10 px-6 max-w-4xl mx-auto text-center">
           <AnimatedSection>
             <h2 className="text-3xl md:text-4xl font-black font-heading tracking-tight mb-4 text-text-primary uppercase">
-              Join the TamizhTech movement
+              Have a design? <span className="text-accent">Let&apos;s manufacture it.</span>
             </h2>
             <p className="text-text-secondary mb-10 max-w-md mx-auto leading-relaxed font-sans text-sm">
-              Collaborate with us on cutting-edge projects or start your engineering journey today.
+              Send your Gerber files, 3D CAD models, or DXF drawings for an immediate factory quotation from our Coimbatore facility.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/contact" className="w-full sm:w-auto">
                 <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold text-white !bg-[#FF6A00] hover:!bg-[#E05300] px-8 py-3.5 rounded-lg border-none shadow-lg shadow-orange-500/25 transition-all">
-                  Contact Us <ArrowRight className="w-4 h-4 ml-1.5" />
+                  Get a Manufacturing Quote <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>
-              <Link href="/courses" className="w-full sm:w-auto">
+              <a 
+                href="https://wa.me/918148045030?text=Hi%20TamizhTech,%20I%20have%20design%20files%20ready%20for%20manufacturing%20review.%20Please%20share%20quotation%20details." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-full sm:w-auto"
+              >
                 <Button variant="outline" size="lg" className="w-full justify-center text-sm font-bold text-text-primary border-border hover:bg-subtle px-8 py-3 rounded-lg">
-                  Browse Courses
+                  WhatsApp Engineering Team
                 </Button>
-              </Link>
+              </a>
             </div>
           </AnimatedSection>
         </div>

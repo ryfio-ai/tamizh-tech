@@ -19,7 +19,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   solutionsMegaMenu, 
   servicesMegaMenu, 
-  learnDropdown, 
   companyDropdown 
 } from "@/data/navigation";
 import { SearchModal } from "@/components/search/SearchModal";
@@ -93,11 +92,9 @@ export function Navbar() {
   // Active link check
   const isNavActive = (key: string) => {
     if (key === "Home" && pathname === "/") return true;
-    if (key === "Solutions" && (pathname.startsWith("/solutions") || pathname.startsWith("/schools") || pathname.startsWith("/colleges") || pathname.startsWith("/industries"))) return true;
-    if (key === "Products" && pathname.startsWith("/products")) return true;
     if (key === "Services" && (pathname.startsWith("/services") || pathname.startsWith("/industrial-automation-coimbatore"))) return true;
-    if (key === "Learn" && (pathname.startsWith("/courses") || pathname.startsWith("/blog") || pathname.startsWith("/events"))) return true;
-    if (key === "Projects" && pathname.startsWith("/projects")) return true;
+    if (key === "Robotics" && pathname.startsWith("/robotics")) return true;
+    if (key === "Industries" && (pathname.startsWith("/industries") || pathname.startsWith("/solutions"))) return true;
     if (key === "Company" && (pathname.startsWith("/about") || pathname.startsWith("/team") || pathname.startsWith("/careers") || pathname.startsWith("/contact") || pathname.startsWith("/robotics-club"))) return true;
     return false;
   };
@@ -125,11 +122,11 @@ export function Navbar() {
           <Link 
             href="/" 
             className="flex items-center gap-2.5 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-full"
-            aria-label="Tamizh Tech Robotics Company Home"
+            aria-label="TAMIZH TECH PRIVATE LIMITED Home"
           >
             <Image
               src="/logo/TTRC LOGO.png"
-              alt="Tamizh Tech Robotics Company Logo"
+              alt="TAMIZH TECH PRIVATE LIMITED Logo"
               width={36}
               height={36}
               className="object-contain"
@@ -140,7 +137,7 @@ export function Navbar() {
                 TAMIZH<span className="text-[#FF6B00]">TECH</span>
               </span>
               <span className="text-[7.5px] font-bold uppercase tracking-[0.14em] text-slate-500 mt-0.5">
-                Robotics Company
+                Private Limited
               </span>
             </div>
           </Link>
@@ -162,100 +159,7 @@ export function Navbar() {
               Home
             </Link>
 
-            {/* Solutions ▾ (Customer/Audience Mega Menu) */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setActiveMenu("Solutions")}
-              onMouseLeave={() => setActiveMenu(null)}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveMenu(activeMenu === "Solutions" ? null : "Solutions")}
-                aria-expanded={activeMenu === "Solutions"}
-                aria-controls="solutions-mega-menu"
-                className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
-                  isNavActive("Solutions") || activeMenu === "Solutions"
-                    ? "text-[#FF6B00] bg-orange-50"
-                    : "text-[#111111] hover:text-[#FF6B00] hover:bg-slate-50"
-                }`}
-              >
-                <span>Solutions</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeMenu === "Solutions" ? "rotate-180" : ""}`} />
-              </button>
-
-              <AnimatePresence>
-                {activeMenu === "Solutions" && (
-                  <motion.div
-                    id="solutions-mega-menu"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.15 }}
-                    className="fixed left-1/2 -translate-x-1/2 top-18 md:top-22 w-[min(1060px,calc(100vw-32px))] z-50 pointer-events-auto"
-                  >
-                    <div className="bg-white border border-slate-200/90 rounded-3xl shadow-2xl p-6">
-                      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
-                        <div>
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B00]">Customer Solutions</span>
-                          <p className="text-[11px] text-slate-500 mt-0.5">Tailored robotics, engineering, and automation programs across customer segments</p>
-                        </div>
-                        <Link
-                          href="/solutions"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF6B00] hover:text-[#e05e00] transition-colors"
-                        >
-                          <span>Explore All Solutions</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-
-                      <div className="grid grid-cols-5 gap-4">
-                        {solutionsMegaMenu.map((col) => (
-                          <div key={col.audience} className="space-y-2.5">
-                            <div>
-                              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">{col.audience}</h3>
-                              <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">{col.tagline}</p>
-                            </div>
-                            <ul className="space-y-1">
-                              {col.items.map((item) => (
-                                <li key={item.label}>
-                                  <Link
-                                    href={item.href}
-                                    className="block p-1.5 -mx-1 rounded-lg hover:bg-slate-50 transition-colors group"
-                                  >
-                                    <div className="text-xs font-semibold text-slate-800 group-hover:text-[#FF6B00] transition-colors">
-                                      {item.label}
-                                    </div>
-                                    {item.desc && (
-                                      <div className="text-[10px] text-slate-400 line-clamp-1">{item.desc}</div>
-                                    )}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Store (Official TTRC Store Direct Link) */}
-            <a
-              href="https://www.ttrc.store/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full text-[#111111] hover:text-[#FF6B00] hover:bg-slate-50 transition-colors"
-            >
-              <span>Store</span>
-              <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 bg-orange-100 text-[#FF6B00] rounded-full leading-none">
-                TTRC
-              </span>
-              <ExternalLink className="w-3 h-3 text-[#FF6B00]" />
-            </a>
-
-            {/* Services ▾ (Strategic Highlight: 3D Printing, Laser Cutting, PCB) */}
+            {/* 1. Services ▾ (Strategic Highlight: 3D Printing, Laser Cutting, PCB) */}
             <div 
               className="relative"
               onMouseEnter={() => setActiveMenu("Services")}
@@ -290,7 +194,7 @@ export function Navbar() {
                       <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
                         <div>
                           <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B00]">Engineering & Prototyping Capabilities</span>
-                          <p className="text-[11px] text-slate-500 mt-0.5">Comprehensive hardware design, additive manufacturing, fabrication, and automation</p>
+                          <p className="text-[11px] text-slate-500 mt-0.5">Turnkey PCB Assembly, 3D Printing & Precision SS Laser Cutting in Coimbatore</p>
                         </div>
                         <Link
                           href={servicesMegaMenu.viewAllHref}
@@ -340,71 +244,31 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Learn ▾ */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setActiveMenu("Learn")}
-              onMouseLeave={() => setActiveMenu(null)}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveMenu(activeMenu === "Learn" ? null : "Learn")}
-                aria-expanded={activeMenu === "Learn"}
-                aria-controls="learn-menu"
-                className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
-                  isNavActive("Learn") || activeMenu === "Learn"
-                    ? "text-[#FF6B00] bg-orange-50"
-                    : "text-[#111111] hover:text-[#FF6B00] hover:bg-slate-50"
-                }`}
-              >
-                <span>Learn</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeMenu === "Learn" ? "rotate-180" : ""}`} />
-              </button>
-
-              <AnimatePresence>
-                {activeMenu === "Learn" && (
-                  <motion.div
-                    id="learn-menu"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[min(340px,calc(100vw-32px))] z-50 pointer-events-auto"
-                  >
-                    <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xl p-3 space-y-1">
-                      {learnDropdown.items.map((item) => (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          className="block p-2.5 rounded-xl hover:bg-slate-50 transition-colors group"
-                        >
-                          <span className="text-xs font-bold text-slate-800 group-hover:text-[#FF6B00] transition-colors block">
-                            {item.label}
-                          </span>
-                          <span className="text-[11px] text-slate-400 line-clamp-1 block mt-0.5">
-                            {item.desc}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Projects (Direct High-Trust Link) */}
+            {/* 2. Robotics */}
             <Link
-              href="/projects"
+              href="/robotics"
               className={`px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
-                isNavActive("Projects") 
+                isNavActive("Robotics") 
                   ? "text-[#FF6B00] bg-orange-50" 
                   : "text-[#111111] hover:text-[#FF6B00] hover:bg-slate-50"
               }`}
             >
-              Projects
+              Robotics
             </Link>
 
-            {/* Company ▾ */}
+            {/* 3. Industries (Sectors & Applications) */}
+            <Link
+              href="/industries"
+              className={`px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
+                isNavActive("Industries") 
+                  ? "text-[#FF6B00] bg-orange-50" 
+                  : "text-[#111111] hover:text-[#FF6B00] hover:bg-slate-50"
+              }`}
+            >
+              Industries
+            </Link>
+
+            {/* 4. Company ▾ */}
             <div 
               className="relative"
               onMouseEnter={() => setActiveMenu("Company")}
@@ -457,7 +321,7 @@ export function Navbar() {
             </div>
           </nav>
 
-          {/* 3. Right: Search Trigger & Primary "GET A QUOTE" CTA */}
+          {/* 3. Right: Search, "Shop at TTRC.STORE" & Primary "GET A QUOTE" CTA */}
           <div className="hidden xl:flex items-center gap-2.5 shrink-0">
             {/* Search Trigger */}
             <button
@@ -470,6 +334,17 @@ export function Navbar() {
               <span>Search</span>
               <kbd className="text-[10px] font-mono text-slate-400 px-1 py-0.5 bg-white rounded-full">⌘K</kbd>
             </button>
+
+            {/* Shop at TTRC.STORE External Button */}
+            <a
+              href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=nav_store_button"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-[#FF6B00] hover:text-white bg-orange-50 hover:bg-[#FF6B00] border border-orange-200 rounded-full shadow-2xs hover:shadow-xs transition-all duration-200 group"
+            >
+              <span>Shop at TTRC.STORE</span>
+              <ExternalLink className="w-3 h-3 text-[#FF6B00] group-hover:text-white transition-colors" />
+            </a>
 
             {/* Primary CTA: GET A QUOTE (Island Button-in-Button) */}
             <button
@@ -576,62 +451,6 @@ export function Navbar() {
                   Home
                 </Link>
 
-                {/* Solutions Accordion */}
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileExpanded(mobileExpanded === "Solutions" ? null : "Solutions")}
-                    className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-semibold text-slate-800 hover:text-[#FF6B00] rounded-xl hover:bg-slate-50"
-                  >
-                    <span>Solutions</span>
-                    <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mobileExpanded === "Solutions" ? "rotate-180" : ""}`} />
-                  </button>
-                  {mobileExpanded === "Solutions" && (
-                    <div className="ml-3 pl-3 border-l border-slate-200 py-1 space-y-3">
-                      {solutionsMegaMenu.map(col => (
-                        <div key={col.audience} className="space-y-1">
-                          <span className="text-[11px] font-bold uppercase text-slate-400 block px-2">{col.audience}</span>
-                          {col.items.map(item => (
-                            <Link
-                              key={item.label}
-                              href={item.href}
-                              onClick={() => setIsOpen(false)}
-                              className="block px-2 py-1 text-xs text-slate-600 hover:text-[#FF6B00]"
-                            >
-                              {item.label}
-                            </Link>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Official Store Card in Mobile Drawer */}
-                <div className="p-3.5 my-2 rounded-2xl bg-orange-50/80 border border-orange-100/90 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-slate-900 uppercase tracking-tight">
-                      Official Tamizh Tech Store
-                    </span>
-                    <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 bg-orange-100 text-[#FF6B00] rounded-full leading-none">
-                      ttrc.store
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
-                    For all robotics kits, components, and controllers, purchase directly on our ecommerce platform.
-                  </p>
-                  <a
-                    href="https://www.ttrc.store/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 bg-[#FF6B00] hover:bg-[#e05e00] text-white text-xs font-bold rounded-xl transition-colors shadow-2xs"
-                  >
-                    <span>Visit TTRC Store</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-
                 {/* Services Accordion */}
                 <div>
                   <button
@@ -645,46 +464,39 @@ export function Navbar() {
                   {mobileExpanded === "Services" && (
                     <div className="ml-3 pl-3 border-l border-slate-200 py-1 space-y-1">
                       <Link
-                        href="/services#3d-printing"
+                        href="/services/pcb-design-fabrication-assembly"
                         onClick={() => setIsOpen(false)}
                         className="block px-2 py-1.5 text-xs font-semibold text-[#FF6B00]"
                       >
-                        3D Printing (Design + Print)
+                        Turnkey PCB Fabrication & Assembly
                       </Link>
                       <Link
-                        href="/services#laser-cutting"
+                        href="/services/3d-printing"
                         onClick={() => setIsOpen(false)}
                         className="block px-2 py-1.5 text-xs font-semibold text-[#FF6B00]"
                       >
-                        Laser Cutting (Design + Cut)
+                        High-Precision 3D Printing
                       </Link>
                       <Link
-                        href="/services#pcb-services"
+                        href="/services/laser-cutting"
                         onClick={() => setIsOpen(false)}
                         className="block px-2 py-1.5 text-xs font-semibold text-[#FF6B00]"
                       >
-                        PCB Services (Design + Assembly)
+                        SS 304/316 Laser Cutting
                       </Link>
                       <Link
-                        href="/services#robotics"
+                        href="/services/robotics-automation"
                         onClick={() => setIsOpen(false)}
                         className="block px-2 py-1.5 text-xs text-slate-600 hover:text-[#FF6B00]"
                       >
                         Robotics & Automation
                       </Link>
                       <Link
-                        href="/industrial-automation-coimbatore"
+                        href="/services/industrial-automation"
                         onClick={() => setIsOpen(false)}
                         className="block px-2 py-1.5 text-xs text-slate-600 hover:text-[#FF6B00]"
                       >
-                        Industrial Automation
-                      </Link>
-                      <Link
-                        href="/solutions/schools"
-                        onClick={() => setIsOpen(false)}
-                        className="block px-2 py-1.5 text-xs text-slate-600 hover:text-[#FF6B00]"
-                      >
-                        STEM Labs
+                        Industrial Automation (PLC/SCADA)
                       </Link>
                       <Link
                         href="/services"
@@ -697,40 +509,50 @@ export function Navbar() {
                   )}
                 </div>
 
-                {/* Learn Accordion */}
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileExpanded(mobileExpanded === "Learn" ? null : "Learn")}
-                    className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-semibold text-slate-800 hover:text-[#FF6B00] rounded-xl hover:bg-slate-50"
-                  >
-                    <span>Learn</span>
-                    <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mobileExpanded === "Learn" ? "rotate-180" : ""}`} />
-                  </button>
-                  {mobileExpanded === "Learn" && (
-                    <div className="ml-3 pl-3 border-l border-slate-200 py-1 space-y-1">
-                      {learnDropdown.items.map(item => (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          onClick={() => setIsOpen(false)}
-                          className="block px-2 py-1.5 text-xs text-slate-600 hover:text-[#FF6B00]"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Projects (Direct) */}
+                {/* Robotics Link */}
                 <Link
-                  href="/projects"
+                  href="/robotics"
                   onClick={() => setIsOpen(false)}
-                  className="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:text-[#FF6B00] rounded-xl hover:bg-slate-50"
+                  className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-semibold text-slate-800 hover:text-[#FF6B00] rounded-xl hover:bg-slate-50"
                 >
-                  Projects
+                  <span>Robotics & R&D</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400" />
                 </Link>
+
+                {/* Industries Link */}
+                <Link
+                  href="/industries"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-semibold text-slate-800 hover:text-[#FF6B00] rounded-xl hover:bg-slate-50"
+                >
+                  <span>Industries We Serve</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400" />
+                </Link>
+
+                {/* Official Store Card in Mobile Drawer */}
+                <div className="p-3.5 my-2 rounded-2xl bg-orange-50/80 border border-orange-100/90 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-black text-slate-900 uppercase tracking-tight">
+                      Official TamizhTech Store
+                    </span>
+                    <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 bg-orange-100 text-[#FF6B00] rounded-full leading-none">
+                      ttrc.store
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                    All TamizhTech robotics and electronics products are available on our official store.
+                  </p>
+                  <a
+                    href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=mobile_nav_store"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 bg-[#FF6B00] hover:bg-[#e05e00] text-white text-xs font-bold rounded-xl transition-colors shadow-2xs"
+                  >
+                    <span>Shop at TTRC.STORE</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
 
                 {/* Company Accordion */}
                 <div>
@@ -769,7 +591,7 @@ export function Navbar() {
                   Get a Quote
                 </button>
                 <div className="text-center text-[10px] text-slate-400">
-                  Tamizh Tech Robotics • Coimbatore
+                  TAMIZH TECH PRIVATE LIMITED • Coimbatore
                 </div>
               </div>
             </motion.div>

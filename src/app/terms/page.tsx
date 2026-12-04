@@ -3,8 +3,8 @@ import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Tamizh Tech Robotics Company",
-  description: "Terms and conditions for using Tamizh Tech's platforms and services.",
+  title: "Terms of Service | TAMIZH TECH PRIVATE LIMITED",
+  description: "Terms and conditions for using TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) platforms and manufacturing services.",
 };
 
 export default function TermsPage() {
@@ -23,7 +23,7 @@ export default function TermsPage() {
 
         <div className="prose prose-sm md:prose-base max-w-none text-text-secondary font-medium">
           <p className="mb-6">
-            Welcome to Tamizh Tech Robotics Company. These Terms of Service govern your use of our website, software platforms, and industrial automation services. By accessing our services, you agree to comply with these terms.
+            Welcome to TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878). These Terms of Service govern your use of our website, hardware manufacturing, and engineering services. By accessing our services, you agree to comply with these terms.
           </p>
 
           <h3 className="text-xl font-black text-text-primary uppercase tracking-tighter mt-12 mb-4">1. Engineering Services & Liability</h3>
@@ -33,7 +33,7 @@ export default function TermsPage() {
 
           <h3 className="text-xl font-black text-text-primary uppercase tracking-tighter mt-12 mb-4">2. Intellectual Property</h3>
           <p className="mb-6">
-            All proprietary software code, AI vision algorithms, mechanical blueprints, and UI/UX designs provided during a project remain the intellectual property of Tamizh Tech Robotics Company unless explicitly transferred in writing.
+            All proprietary software code, AI vision algorithms, mechanical blueprints, and UI/UX designs provided during a project remain the intellectual property of TAMIZH TECH PRIVATE LIMITED unless explicitly transferred in writing.
           </p>
 
           <h3 className="text-xl font-black text-text-primary uppercase tracking-tighter mt-12 mb-4">3. Data Usage & Platform Access</h3>

@@ -1,58 +1,49 @@
-# TamizhTech Robotics Company
+# TAMIZH TECH PRIVATE LIMITED (TamizhTech)
 
-TamizhTech Robotics Company (TamizhTech) is an indigenous robotics engineering, hardware fabrication, and industrial automation company based in Coimbatore, Tamil Nadu, India.
+TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an electronics and robotics hardware startup headquartered in Coimbatore, Tamil Nadu, India. We design, develop, and manufacture electronics, custom robotics hardware, and precision mechanical components under one roof.
 
-Established: 22 October 2024 (LLC). Evolved from Tamizh Robotics Club (est. 2021).
-Founder & Lead Robotics Engineer: Er. K. Tamizharasan.
+Board of Directors:
+- Krishnan Tamizharasan (Managing Director, DIN: 12084525)
+- Sathish Kumar P. (Director, DIN: 12084526)
+
 Headquarters: Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu, India - 641107.
 Contact: info@tamizhtech.in | +91 81480 45030
 Website: https://www.tamizhtech.in
+Official E-Commerce Store: https://www.ttrc.store
 
 ## Brand Tagline
 - **Tamil**: தமிழின் தொழில்நுட்பம், நாளைய உலகிற்காக
-- **English**: Tamizh Technology for Tomorrow’s World
+- **English**: Engineering Today. Innovating Tomorrow.
 
-## Key Metrics (Verified)
-- **Competition Podium Wins**: 180+ Podium Wins in National & State-Level Robotics Tournaments
-- **Students Trained**: 1000+ Students Trained across STEM programs and workshops
-- **Industry & Institutional Partners**: 15+ Industry & School Partners
-- **Events & Projects**: 200+ events and project workshops organized
+## Key Metrics
+- **Industry & OEM Partners**: 15+ Partners
+- **Competitive Podium Wins**: 180+ Podium Wins
 
-## Core Capabilities & Engineering Offerings
+## Core Manufacturing & Engineering Capabilities
 
-### 1. Custom Competition Robotics & Hardware Fabrication
-- National championship-winning robotics kits: TTRC LF 6.0 Line Follower, RC Robo Race, RC Robo Soccer, RC Robo Sumo.
-- Custom combat robot chassis engineering (150g Antweight to 60kg Heavyweight).
-- Precision fiber laser cutting for SS304/SS316 stainless steel and aluminium chassis.
-- High-resolution FDM 3D printing for structural robotics parts.
+### 1. Turnkey PCB Design, Fabrication & Assembly (PCBA)
+- Schematic review, multi-layer PCB layout (1, 2, 4-layer FR-4), BOM component sourcing, SMT/THT assembly, and functional inspection.
 
-### 2. Turnkey PCB Design, Fabrication & SMT Assembly
-- Schematic capture, BOM scrubbing, and multi-layer PCB layout (1, 2, 4-layer FR-4).
-- Design for Manufacturing (DFM) and Design Rule Checks (DRC).
-- Bare board PCB fabrication (Lead-Free HASL, ENIG surface finishes).
-- Surface-mount (SMT) and through-hole (THT) assembly (PCBA) and hardware bring-up.
+### 2. Rapid 3D Printing & Prototyping
+- FDM & SLA additive manufacturing in PLA, ABS, PETG, and TPU for functional prototypes, enclosures, and batch parts.
 
-### 3. Turnkey STEM & AI Tinkering Labs (K-12 & Higher Ed)
-- Complete STEM tinkering lab setups for CBSE, ICSE, and State Board schools.
-- Atal Tinkering Lab (ATL) compliance frameworks under NITI Aayog guidelines.
-- 40-week mapped NEP 2020 robotics curriculum for Grades 1-12.
-- 2-day hands-on teacher onboarding workshops and continuous technical support.
+### 3. Stainless Steel Fiber Laser Cutting (SS 304 & SS 316 Only)
+- Dedicated CNC fiber laser cutting strictly for Stainless Steel (SS 304 & SS 316) — no wood, MDF, acrylic, or aluminum. Engineered for robotics chassis, motor mounts, brackets, and industrial enclosures.
 
-### 4. B2B Industrial Automation & IoT
-- Automated Guided Vehicles (AGVs) & Autonomous Mobile Robots (AMRs).
-- Programmable Logic Controller (PLC) cabinet wiring and ladder logic programming.
-- SCADA telemetry dashboard development and real-time machine monitoring.
-- Computer vision quality inspection systems powered by OpenCV and Edge AI.
+### 4. Robotics, Automation & Hardware Product Development
+- Idea-to-production hardware engineering, custom robotics systems, embedded systems firmware, Industrial IoT telemetry, and machine automation.
 
 ## Key Page Links
 - Homepage: https://www.tamizhtech.in/
-- Services: https://www.tamizhtech.in/services
-- PCB Engineering: https://www.tamizhtech.in/services/pcb-design-fabrication-assembly
-- Custom Robotics: https://www.tamizhtech.in/services/robotics-automation
-- Industrial Automation: https://www.tamizhtech.in/services/industrial-automation
-- School Solutions: https://www.tamizhtech.in/solutions/schools
-- Products Catalog: https://www.tamizhtech.in/products
-- Courses: https://www.tamizhtech.in/courses
-- Engineering Blog: https://www.tamizhtech.in/blog
-- Robotics Club: https://www.tamizhtech.in/robotics-club
-- Contact Us: https://www.tamizhtech.in/contact
+- Services Overview: https://www.tamizhtech.in/services
+- Turnkey PCB Assembly: https://www.tamizhtech.in/services/pcb-design-fabrication-assembly
+- 3D Printing: https://www.tamizhtech.in/services/3d-printing
+- SS Laser Cutting: https://www.tamizhtech.in/services/laser-cutting
+- Hardware Product Development: https://www.tamizhtech.in/services/product-development
+- Robotics Hub: https://www.tamizhtech.in/robotics
+- Industries We Serve: https://www.tamizhtech.in/industries
+- Leadership & Team: https://www.tamizhtech.in/team
+- About Us: https://www.tamizhtech.in/about
+- Careers: https://www.tamizhtech.in/careers
+- Official Hardware Store: https://www.ttrc.store/
+- Contact & RFQ: https://www.tamizhtech.in/contact

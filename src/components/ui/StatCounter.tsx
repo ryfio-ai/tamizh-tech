@@ -24,18 +24,20 @@ export function StatCounter({
   numberClassName = "",
   labelClassName = "",
 }: StatCounterProps) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const shouldReduceMotion = useReducedMotion();
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || hasAnimatedRef.current) return;
     if (shouldReduceMotion) {
       setCount(target);
       return;
     }
 
+    hasAnimatedRef.current = true;
     let start = 0;
     const duration = 1500; // ms
     const startTime = performance.now();

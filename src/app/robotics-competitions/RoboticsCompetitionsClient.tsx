@@ -28,7 +28,7 @@ export default function RoboticsCompetitionsClient() {
       desc: "Speed-tracking championships requiring 7-array sensor calibration, closed-loop PID algorithms, and micro-metal N20 gearmotors on white/black tracks.",
       specs: "150 × 150 mm bounds • Under 250 grams • Fully autonomous",
       guideHref: "/events/competition/line-follower",
-      kitHref: "/robokits/line-follower-robot",
+      kitHref: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competitions_lf",
       icon: Compass
     },
     {
@@ -37,7 +37,7 @@ export default function RoboticsCompetitionsClient() {
       desc: "Timed lap obstacle racing challenging 4WD chassis stability over 30° ramps, rumble strips, gravel pits, and chicanes at top speeds.",
       specs: "300 × 250 mm bounds • 2.0 to 3.5 kg • 2.4GHz radio link",
       guideHref: "/events/competition/robo-race",
-      kitHref: "/robokits/robo-race",
+      kitHref: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competitions_race",
       icon: Zap
     },
     {
@@ -46,7 +46,7 @@ export default function RoboticsCompetitionsClient() {
       desc: "High-intensity wireless team matches requiring 4-motor differential pushing torque, regulation concave ball scoops, and responsive pilot steering.",
       specs: "250 × 250 mm bounds • 3.0 to 5.0 kg • Front ball scoop",
       guideHref: "/events/competition/robo-soccer",
-      kitHref: "/robokits/robo-soccer",
+      kitHref: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competitions_soccer",
       icon: Trophy
     },
     {
@@ -55,7 +55,7 @@ export default function RoboticsCompetitionsClient() {
       desc: "Circular Dohyo ring duels focusing on zero-gap front scraper wedges, high-tack silicone wheel traction, and edge-detecting optical sensors.",
       specs: "Mini Sumo (100mm / 500g) • Standard Sumo (200mm / 3kg)",
       guideHref: "/events/competition/robo-sumo",
-      kitHref: "/robokits/robo-sumo",
+      kitHref: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competitions_sumo",
       icon: Bot
     },
     {
@@ -115,13 +115,15 @@ export default function RoboticsCompetitionsClient() {
               Request Team Hardware Consultation
             </Button>
 
-            <Link
-              href="/robokits"
+            <a
+              href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competitions_hub"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border-2 border-accent/30 text-accent font-bold hover:bg-accent/5 hover:border-accent transition-all text-sm"
             >
-              Explore Competition RoboKits
+              Shop Hardware at TTRC.STORE
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

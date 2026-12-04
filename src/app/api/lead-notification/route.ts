@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const RECIPIENTS = [
+const DEFAULT_RECIPIENTS = [
+  "tamizhtechpvtltd@gmail.com",
+  "sathishpandiyan126@gmail.com",
   "ryfioai@gmail.com",
-  "ttrcstoree@gmail.com",
   "contact@tamizhtech.in",
+  "ttrcstoree@gmail.com",
 ];
+
+const RECIPIENTS = process.env.LEAD_RECIPIENTS
+  ? process.env.LEAD_RECIPIENTS.split(",").map((e) => e.trim()).filter(Boolean)
+  : DEFAULT_RECIPIENTS;
 
 const DEFAULT_SENDER = process.env.RESEND_FROM_EMAIL || "TamizhTech Enquiries <onboarding@resend.dev>";
 
@@ -111,7 +117,7 @@ export async function POST(req: Request) {
             </div>
           </div>
           <div class="footer">
-            TamizhTech Robotics Company — Automated Lead System • Coimbatore, Tamil Nadu
+            TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) — Automated Lead System • Coimbatore, Tamil Nadu
           </div>
         </div>
       </body>
@@ -139,12 +145,24 @@ export async function POST(req: Request) {
     const resend = new Resend(apiKey);
     const emailSubject = `[New Website Lead - ${type}] ${leadName} (${submissionNo || "Ref"})`;
 
-    const emailResponse = await resend.emails.send({
+    const emailOptions: any = {
       from: DEFAULT_SENDER,
       to: RECIPIENTS,
       subject: emailSubject,
       html: htmlContent,
-    });
+      replyTo: leadEmail !== "Not Provided" && leadEmail.includes("@") ? leadEmail : undefined,
+    };
+
+    if (Array.isArray(payload.attachments) && payload.attachments.length > 0) {
+      emailOptions.attachments = payload.attachments
+        .filter((att: any) => att?.filename && att?.content)
+        .map((att: any) => ({
+          filename: String(att.filename),
+          content: Buffer.from(String(att.content), "base64"),
+        }));
+    }
+
+    const emailResponse = await resend.emails.send(emailOptions);
 
     return NextResponse.json({
       success: true,

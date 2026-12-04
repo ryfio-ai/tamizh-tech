@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, CheckCircle2, AlertCircle, Loader2, Send, Wrench, ShieldCheck, ArrowRight, Layers, Cpu, Scissors, Printer, Bot, Factory, FlaskConical, GraduationCap } from "lucide-react";
+import { X, CheckCircle2, AlertCircle, Loader2, ShieldCheck, ArrowRight, Layers, Cpu, Scissors, Printer, Bot, Factory, Wrench, UploadCloud, FileCheck } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { trackMarketingEvent } from "@/lib/analytics";
 import { COMMON_COUNTRY_CODES } from "@/lib/phoneNormalization";
@@ -41,16 +41,17 @@ export interface QuoteModalProps {
 }
 
 const SERVICE_OPTIONS = [
-  { id: "products", label: "Robotics Kits & Products", subtitle: "Competition Bots & Official TTRC Store", icon: Layers },
-  { id: "pcb-services", label: "PCB Services", subtitle: "Design + Fabrication + Assembly (PCBA)", icon: Cpu },
-  { id: "3d-printing", label: "3D Printing", subtitle: "Prototypes, Custom Parts, Miniatures (PLA/PETG/TPU)", icon: Printer },
-  { id: "laser-cutting", label: "Laser Cutting", subtitle: "Stainless Steel SS 304/316 Cutting (Not Wood)", icon: Scissors },
-  { id: "robotics", label: "Robotics & Automation", subtitle: "Custom Autonomous & Manipulator Systems", icon: Bot },
-  { id: "industrial-automation", label: "Industrial Automation", subtitle: "PLC, SCADA & Factory Lines", icon: Factory },
-  { id: "stem-labs", label: "STEM Lab Setup", subtitle: "School & College ATL / Innovation Labs", icon: FlaskConical },
-  { id: "training", label: "Training & Workshops", subtitle: "Hands-on Technical Upskilling", icon: GraduationCap },
-  { id: "custom-engineering", label: "Custom Engineering / R&D", subtitle: "Bespoke Hardware & Prototyping", icon: Wrench },
+  { id: "pcb-services", label: "PCB Fabrication & Assembly", subtitle: "Design + 1-4L Fab + SMT/THT (PCBA)", icon: Cpu },
+  { id: "3d-printing", label: "3D Printing Service", subtitle: "FDM & SLA (PLA, ABS, PETG, TPU)", icon: Printer },
+  { id: "laser-cutting", label: "SS Laser Cutting", subtitle: "Stainless Steel SS 304/316 (Not Wood)", icon: Scissors },
+  { id: "product-development", label: "Hardware Product Development", subtitle: "Concept to PCB, Enclosure & Batch", icon: Layers },
+  { id: "robotics", label: "Robotics & Automation Systems", subtitle: "Custom Autonomous & Kinematic Systems", icon: Bot },
+  { id: "industrial-automation", label: "Industrial Automation", subtitle: "PLC, SCADA & Factory Conveyor Lines", icon: Factory },
+  { id: "custom-engineering", label: "Custom Hardware Engineering", subtitle: "Bespoke Prototyping & R&D", icon: Wrench },
 ];
+
+const MAX_CAD_BYTES = 25 * 1024 * 1024; // 25 MB
+const ALLOWED_CAD_EXTENSIONS = [".zip", ".rar", ".7z", ".gbr", ".gerber", ".step", ".stp", ".stl", ".dxf", ".dwg", ".pdf", ".csv", ".xlsx", ".3mf", ".obj"];
 
 export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement, productContext, projectContext }: QuoteModalProps) {
   const [selectedService, setSelectedService] = useState<string>("3d-printing");
@@ -77,6 +78,40 @@ export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement
   const [errorMessage, setErrorMessage] = useState("");
   const [leadId, setLeadId] = useState("");
   const [idempotencyKey, setIdempotencyKey] = useState<string>("");
+  const [cadFile, setCadFile] = useState<{ name: string; size: number; base64: string } | null>(null);
+  const [fileError, setFileError] = useState("");
+
+  const handleCadFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFileError("");
+    const file = e.target.files?.[0];
+    if (!file) {
+      setCadFile(null);
+      return;
+    }
+    const lowerName = file.name.toLowerCase();
+    const validExt = ALLOWED_CAD_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+    if (!validExt) {
+      setFileError("Unsupported format. Upload Gerber, STEP, STL, DXF, DWG, PDF, BOM (.csv/.xlsx), or ZIP.");
+      setCadFile(null);
+      return;
+    }
+    if (file.size > MAX_CAD_BYTES) {
+      setFileError("File size exceeds 25 MB limit. Please compress into a ZIP under 25 MB.");
+      setCadFile(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const resultStr = String(reader.result || "");
+      const base64Part = resultStr.includes(",") ? resultStr.split(",")[1] : resultStr;
+      setCadFile({ name: file.name, size: file.size, base64: base64Part });
+    };
+    reader.onerror = () => {
+      setFileError("Failed to read selected file. Please try again.");
+      setCadFile(null);
+    };
+    reader.readAsDataURL(file);
+  };
 
   useEffect(() => {
     if (projectContext) {
@@ -89,7 +124,7 @@ export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement
         }));
       }
     } else if (productContext) {
-      setSelectedService(productContext.sourceType === "event" ? "training" : "products");
+      setSelectedService("product-development");
       if (!formData.requirement) {
         const configStr = productContext.configurationName ? ` [Configuration: ${productContext.configurationName}]` : "";
         const isWheel = productContext.productSlug?.includes("wheel");
@@ -178,6 +213,10 @@ export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement
         specificNotes += ` | Quantity: ${formData.quantity} | Schematic Status: ${formData.hasDesign} | Board Spec: ${formData.pcbLayers}`;
       }
 
+      if (cadFile) {
+        specificNotes += ` | Attached CAD/Design File: ${cadFile.name} (${Math.round(cadFile.size / 1024)} KB)`;
+      }
+
       const fullMessage = formData.requirement
         ? `${specificNotes}\n\nCustomer Requirements:\n${formData.requirement}`
         : specificNotes;
@@ -216,10 +255,12 @@ export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement
           quantity: numericQuantity,
           configurationRequirements: productContext?.configurationName || productContext?.productConfiguration || undefined,
         },
+        emailAttachments: cadFile ? [{ filename: cadFile.name, content: cadFile.base64 }] : undefined,
       });
 
       setLeadId(result.submissionNo);
       setStatus("success");
+      setCadFile(null);
       setIdempotencyKey(""); // Reset on genuine success so subsequent requests get a new token
 
       // Dispatch structured GA4 / GTM telemetry for product enquiry submission
@@ -579,6 +620,51 @@ export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement
                     <span className="text-[10px] text-slate-400 mt-0.5 block">
                       Enter 10-digit national mobile number (country code is set separately)
                     </span>
+                  </div>
+                </div>
+
+                <div className="mt-3">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Upload Design / CAD Files <span className="text-slate-400 font-normal">(Optional • Gerber, STEP, STL, DXF, ZIP — Max 25 MB)</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="file"
+                      id="quote-modal-cad-upload"
+                      accept=".zip,.rar,.7z,.gbr,.gerber,.step,.stp,.stl,.dxf,.dwg,.pdf,.csv,.xlsx,.3mf,.obj"
+                      onChange={handleCadFileChange}
+                      className="hidden"
+                    />
+                    {!cadFile ? (
+                      <label
+                        htmlFor="quote-modal-cad-upload"
+                        className="flex items-center justify-between border border-dashed border-slate-300 hover:border-[#FF6B00] rounded-lg px-3.5 py-2.5 cursor-pointer bg-slate-50 hover:bg-orange-50/40 transition-colors"
+                      >
+                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                          <UploadCloud className="w-4 h-4 text-[#FF6B00]" />
+                          <span>Attach Gerber, STEP, STL, DXF or ZIP...</span>
+                        </div>
+                        <span className="text-[10px] font-mono text-slate-400">Max 25 MB</span>
+                      </label>
+                    ) : (
+                      <div className="flex items-center justify-between border border-emerald-300 bg-emerald-50 rounded-lg px-3.5 py-2">
+                        <div className="flex items-center gap-2 overflow-hidden">
+                          <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span className="text-xs font-bold text-slate-800 truncate">{cadFile.name}</span>
+                          <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                            ({Math.round(cadFile.size / 1024)} KB)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setCadFile(null)}
+                          className="text-[11px] font-bold text-red-600 hover:underline ml-2 shrink-0"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    )}
+                    {fileError && <p className="text-[11px] text-red-600 font-semibold mt-1">{fileError}</p>}
                   </div>
                 </div>
 

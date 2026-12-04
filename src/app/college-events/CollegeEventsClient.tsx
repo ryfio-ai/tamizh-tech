@@ -30,11 +30,12 @@ export default function CollegeEventsClient() {
 
   const services = [
     {
-      title: "Robotics Competition Kits & Hardware",
-      desc: "Standardized hardware kits for Line Follower, Robo Race, and Robo Soccer tailored for student participants with guaranteed track compatibility.",
+      title: "Robotics Hardware & Components",
+      desc: "Standardized hardware components tailored for student participants and technical symposiums across India.",
       icon: Trophy,
-      linkText: "Explore RoboKits",
-      linkHref: "/robokits"
+      linkText: "Shop at TTRC.STORE →",
+      linkHref: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=college_events",
+      isExternal: true
     },
     {
       title: "Symposium Track & Obstacle Setup",
@@ -116,13 +117,15 @@ export default function CollegeEventsClient() {
               Request College Event Quote
             </Button>
 
-            <Link
-              href="/robokits"
+            <a
+              href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=college_events"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border-2 border-accent/30 text-accent font-bold hover:bg-accent/5 hover:border-accent transition-all text-sm"
             >
-              Explore Competition RoboKits
+              Shop Hardware at TTRC.STORE
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

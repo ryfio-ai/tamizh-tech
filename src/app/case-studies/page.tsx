@@ -1,10 +1,10 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { CheckCircle2, Layers, MoveRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Engineering & Robotics Deployments | Tamizh Tech Robotics Company",
-  description: "Real-world engineering deployments, tournament robotics platforms, and school STEM lab installations engineered by Tamizh Tech Robotics Company in Coimbatore.",
+  title: "Case Studies | Engineering & Robotics Deployments | TAMIZH TECH PRIVATE LIMITED",
+  description: "Real-world engineering deployments, tournament robotics platforms, and school STEM lab installations engineered by TAMIZH TECH PRIVATE LIMITED in Coimbatore.",
   alternates: {
     canonical: "https://www.tamizhtech.in/case-studies",
   },

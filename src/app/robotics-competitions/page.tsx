@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import RoboticsCompetitionsClient from "./RoboticsCompetitionsClient";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
       "Master tournament guide for collegiate tech fests, arena rulebooks, motor sizing, and competition kit setup in India.",
     url: "https://www.tamizhtech.in/robotics-competitions",
     type: "website",
-    siteName: "Tamizh Tech Robotics Company",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     images: [
       {

@@ -67,6 +67,11 @@ export function validateResumeFileLocally(file: File): { isValid: boolean; error
   return { isValid: true };
 }
 
+export interface EmailAttachmentPayload {
+  filename: string;
+  content: string; // base64 encoded string
+}
+
 /**
  * Submit public form data (RFQ, CONTACT, CAREER, CLUB_REGISTRATION) to the ERP.
  */
@@ -74,9 +79,10 @@ export async function submitPublicForm<T extends SubmissionType>(params: {
   type: T;
   idempotencyKey: string;
   payload: SubmissionPayloadMap[T];
+  emailAttachments?: EmailAttachmentPayload[];
   timeoutMs?: number;
 }): Promise<SubmissionResponse> {
-  const { type, idempotencyKey, payload, timeoutMs = DEFAULT_TIMEOUT_MS } = params;
+  const { type, idempotencyKey, payload, emailAttachments, timeoutMs = DEFAULT_TIMEOUT_MS } = params;
 
   if (!idempotencyKey) {
     throw new ERPApiError("Submission idempotency key is required.", 400);
@@ -122,13 +128,17 @@ export async function submitPublicForm<T extends SubmissionType>(params: {
       // Asynchronously trigger multi-recipient instant email notification (non-blocking)
       try {
         const sourcePage = typeof window !== "undefined" ? window.location.href : "Website Direct";
+        const emailPayload =
+          emailAttachments && emailAttachments.length > 0
+            ? { ...payload, attachments: emailAttachments }
+            : payload;
         fetch("/api/lead-notification", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             type,
             submissionNo: data.submissionNo,
-            payload,
+            payload: emailPayload,
             timestamp: new Date().toISOString(),
             sourcePage,
           }),

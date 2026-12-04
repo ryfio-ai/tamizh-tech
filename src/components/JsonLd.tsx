@@ -5,20 +5,22 @@ export function GlobalSiteGraphSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "Organization"],
         "@id": "https://www.tamizhtech.in/#organization",
-        "name": "Tamizh Tech Robotics Company",
-        "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Robotics"],
+        "name": "TAMIZH TECH PRIVATE LIMITED",
+        "legalName": "TAMIZH TECH PRIVATE LIMITED",
+        "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Private Limited"],
+        "identifier": "U28299TZ2026PTC041878",
         "url": "https://www.tamizhtech.in/",
         "logo": "https://www.tamizhtech.in/logo.png",
         "image": "https://www.tamizhtech.in/hero-robotics.jpg",
-        "description": "Indigenous robotics engineering, competition combat bots, SS 304/316 fiber laser cutting, PCB assembly, and STEM tinkering lab setups in Coimbatore, Tamil Nadu.",
+        "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an electronics and robotics hardware startup in Coimbatore, Tamil Nadu offering turnkey PCB assembly, 3D printing (FDM + SLA), and stainless steel fiber laser cutting (SS 304 & SS 316).",
         "telephone": "+918148045030",
         "email": "info@tamizhtech.in",
-        "founder": {
-          "@type": "Person",
-          "name": "Er. K. Tamizharasan"
-        },
+        "founders": [
+          { "@type": "Person", "name": "Krishnan Tamizharasan", "jobTitle": "Managing Director" },
+          { "@type": "Person", "name": "Sathish Kumar P.", "jobTitle": "Director" }
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
@@ -47,6 +49,7 @@ export function GlobalSiteGraphSchema() {
         ],
         "priceRange": "$$",
         "sameAs": [
+          "https://www.ttrc.store",
           "https://www.instagram.com/tamizhtech",
           "https://www.instagram.com/tamizh_tech_robotics_company",
           "https://www.linkedin.com/company/tamizhtech",
@@ -57,7 +60,7 @@ export function GlobalSiteGraphSchema() {
       {
         "@type": "WebSite",
         "@id": "https://www.tamizhtech.in/#website",
-        "name": "TamizhTech Robotics Company",
+        "name": "TAMIZH TECH PRIVATE LIMITED",
         "url": "https://www.tamizhtech.in",
         "potentialAction": {
           "@type": "SearchAction",
@@ -66,31 +69,95 @@ export function GlobalSiteGraphSchema() {
         }
       },
       {
+        "@type": "Service",
+        "@id": "https://www.tamizhtech.in/#service-pcb",
+        "name": "Turnkey PCB Fabrication & Assembly",
+        "serviceType": "Electronics Manufacturing",
+        "provider": { "@id": "https://www.tamizhtech.in/#organization" },
+        "description": "Full and partial turnkey PCB assembly in Coimbatore. 1, 2, and 4-layer FR-4, SMT/THT assembly, component sourcing, AOI testing, and Pan-India dispatch."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.tamizhtech.in/#service-3d-printing",
+        "name": "3D Printing & Rapid Prototyping",
+        "serviceType": "Additive Manufacturing",
+        "provider": { "@id": "https://www.tamizhtech.in/#organization" },
+        "description": "High-precision FDM and SLA 3D printing in Coimbatore. PLA, ABS, PETG, TPU engineering materials for functional prototypes, enclosures, and batch production."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.tamizhtech.in/#service-laser-cutting",
+        "name": "Stainless Steel Fiber Laser Cutting",
+        "serviceType": "Sheet Metal Fabrication",
+        "provider": { "@id": "https://www.tamizhtech.in/#organization" },
+        "description": "Dedicated CNC fiber laser cutting for SS 304 & SS 316 stainless steel in Coimbatore. Burr-free cuts for robotics chassis, motor mounts, brackets, and enclosures."
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://www.tamizhtech.in/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What robotics engineering services does TamizhTech offer in Coimbatore?",
+            "name": "What is your Minimum Order Quantity (MOQ) for manufacturing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TamizhTech specializes in custom competition combat bots, precision SS 304 and SS 316 fiber laser cutting, PCB design and PCBA fabrication, turnkey STEM tinkering lab setups for schools, and industrial automation solutions across Tamil Nadu."
+              "text": "We have no minimum order quantity for rapid prototypes. You can order as few as 1 single piece for PCB assembly, 3D printing, or stainless steel laser cutting to test and validate your engineering design. For commercial deployments, we scale seamlessly from small pilot batches to volume production runs."
             }
           },
           {
             "@type": "Question",
-            "name": "Does TamizhTech build custom competition robots for national tournaments?",
+            "name": "What is the typical turnaround time for prototypes and production batches?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. TamizhTech designs and manufactures competition-ready platforms including Line Followers (TTRC LF 6.0), RC Robo Race, RC Robo Soccer, and combat bots with over 180+ podium tournament wins."
+              "text": "Rapid prototype orders are dispatched quickly once design files and components are verified, backed by engineering DFM reviews. Production batches depend on component availability and complexity."
             }
           },
           {
             "@type": "Question",
-            "name": "Can TamizhTech set up turnkey STEM and ATL labs for schools in Tamil Nadu?",
+            "name": "What CAD and engineering file formats do you accept?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. TamizhTech delivers end-to-end STEM tinkering lab solutions compliant with NEP 2020 and ATL grants. Packages include ESD workbenches, 3D printers, microcontrollers, modular robotics hardware, and full teacher training programs."
+              "text": "For PCB Assembly: Gerber RS-274X or ODB++ files, Bill of Materials (BOM in .csv or .xlsx), and Pick-and-Place (Centroid) data. For 3D Printing: 3D CAD models in STEP, STL, or 3MF format. For SS Laser Cutting: 2D vector CAD drawings in 1:1 scale DXF or DWG format, or 3D STEP models."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which metals do you cut with your fiber laser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our CNC fiber laser cutting service is dedicated strictly to Stainless Steel (SS 304 and SS 316) sheet and plate. We do NOT cut wood, MDF, acrylic, aluminum, or mild steel on this machine, preventing cross-contamination and delivering burr-free edges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you handle component sourcing, or can we supply our own parts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer both Full Turnkey and Consigned (Kitted) assembly. Under Full Turnkey, we source authentic components directly from authorized distributors. Under Consigned or Partial Turnkey, you supply your custom ICs or proprietary modules, and we procure passives and assemble."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What quality assurance and testing procedures are performed before dispatch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every assembled PCB and fabricated assembly undergoes strict visual inspection and electrical continuity testing before leaving our facility."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you ship manufactured hardware across India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All hardware is securely packaged in electrostatic discharge (ESD) shielding, moisture barriers, and custom foam inserts, then dispatched Pan-India directly from our manufacturing hub in Coimbatore, Tamil Nadu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get a manufacturing quote and what are the payment terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can click 'Get a Quote' on our website to upload your Gerber, STEP, STL, or DXF files, or chat with our engineering team on WhatsApp at +91 81480 45030. We provide detailed line-item quotes with clear lead times."
             }
           }
         ]
@@ -111,8 +178,10 @@ export function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://www.tamizhtech.in/#organization",
-    "name": "Tamizh Tech Robotics Company",
-    "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Robotics"],
+    "name": "TAMIZH TECH PRIVATE LIMITED",
+    "legalName": "TAMIZH TECH PRIVATE LIMITED",
+    "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Private Limited"],
+    "identifier": "U28299TZ2026PTC041878",
     "url": "https://www.tamizhtech.in",
     "logo": {
       "@type": "ImageObject",
@@ -122,8 +191,11 @@ export function OrganizationSchema() {
     },
     "image": "https://www.tamizhtech.in/hero-robotics.jpg",
     "foundingDate": "2024-10-22",
-    "founders": [{ "@type": "Person", "name": "Er. K. Tamizharasan" }],
-    "description": "Indigenous robotics engineering, competition combat bots, SS 304/316 fiber laser cutting, PCB assembly, and STEM tinkering lab setups in Coimbatore, Tamil Nadu.",
+    "founders": [
+      { "@type": "Person", "name": "Krishnan Tamizharasan", "jobTitle": "Managing Director" },
+      { "@type": "Person", "name": "Sathish Kumar P.", "jobTitle": "Director" }
+    ],
+    "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an electronics and robotics hardware startup in Coimbatore, Tamil Nadu specializing in PCB assembly, 3D printing, and SS 304/316 laser cutting.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
@@ -143,6 +215,7 @@ export function OrganizationSchema() {
       { "@type": "Country", "name": "India" }
     ],
     "sameAs": [
+      "https://www.ttrc.store",
       "https://www.instagram.com/tamizhtech",
       "https://www.instagram.com/tamizh_tech_robotics_company",
       "https://www.linkedin.com/company/tamizhtech",
@@ -171,19 +244,21 @@ export function LocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://www.tamizhtech.in/#organization",
-    "name": "Tamizh Tech Robotics Company",
-    "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Robotics"],
+    "name": "TAMIZH TECH PRIVATE LIMITED",
+    "legalName": "TAMIZH TECH PRIVATE LIMITED",
+    "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Private Limited"],
+    "identifier": "U28299TZ2026PTC041878",
     "image": "https://www.tamizhtech.in/hero-robotics.jpg",
     "logo": "https://www.tamizhtech.in/logo.png",
     "telephone": "+918148045030",
     "email": "info@tamizhtech.in",
     "url": "https://www.tamizhtech.in/",
     "priceRange": "$$",
-    "description": "Indigenous robotics engineering, competition combat bots, SS 304/316 fiber laser cutting, PCB assembly, and STEM tinkering lab setups in Coimbatore, Tamil Nadu.",
-    "founder": {
-      "@type": "Person",
-      "name": "Er. K. Tamizharasan"
-    },
+    "description": "Turnkey PCB assembly, 3D printing (FDM + SLA), and stainless steel fiber laser cutting (SS 304 & SS 316) under one roof in Coimbatore, Tamil Nadu.",
+    "founders": [
+      { "@type": "Person", "name": "Krishnan Tamizharasan", "jobTitle": "Managing Director" },
+      { "@type": "Person", "name": "Sathish Kumar P.", "jobTitle": "Director" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
@@ -211,6 +286,7 @@ export function LocalBusinessSchema() {
       { "@type": "Country", "name": "India" }
     ],
     "sameAs": [
+      "https://www.ttrc.store",
       "https://www.instagram.com/tamizhtech",
       "https://www.instagram.com/tamizh_tech_robotics_company",
       "https://www.linkedin.com/company/tamizhtech",
@@ -218,97 +294,6 @@ export function LocalBusinessSchema() {
       "https://youtube.com/@covaiscientist"
     ]
   };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
-export function ProductSchema({ product }: any) {
-  const images = Array.isArray(product.images) && product.images.length > 0
-    ? product.images.map((img: string) => (img.startsWith("http") ? img : `https://www.tamizhtech.in${img}`))
-    : product.image
-      ? [product.image.startsWith("http") ? product.image : `https://www.tamizhtech.in${product.image}`]
-      : [];
-
-  const schema: any = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": product.name,
-    "image": images,
-    "description": product.shortDescription || product.description,
-    "brand": {
-      "@type": "Brand",
-      "name": product.brand || "Tamizh Tech Robotics Company"
-    },
-    ...(product.manufacturer ? {
-      "manufacturer": {
-        "@type": "Organization",
-        "name": product.manufacturer
-      }
-    } : {}),
-    ...(product.sku ? { "sku": product.sku } : {}),
-    "category": product.category,
-    "inLanguage": "en-IN"
-  };
-
-  // Honest published price Offer without fake merchant/stock markup
-  const activeSellingPrice = product.sellingPrice || product.price;
-  if (activeSellingPrice && typeof activeSellingPrice === 'number' && activeSellingPrice > 0) {
-    const offer: any = {
-      "@type": "Offer",
-      "price": activeSellingPrice,
-      "priceCurrency": "INR",
-      "url": `https://www.tamizhtech.in/products/${product.categorySlug}/${product.slug}`,
-      "seller": {
-        "@type": "Organization",
-        "name": "Tamizh Tech Robotics Company"
-      }
-    };
-
-    // Controlled availability field: only add schema availability if factually verified in source data
-    if (product.availability) {
-      const availabilityMap: Record<string, string> = {
-        InStock: "https://schema.org/InStock",
-        in_stock: "https://schema.org/InStock",
-        OutOfStock: "https://schema.org/OutOfStock",
-        out_of_stock: "https://schema.org/OutOfStock",
-        PreOrder: "https://schema.org/PreOrder",
-        preorder: "https://schema.org/PreOrder",
-        BackOrder: "https://schema.org/BackOrder",
-        backorder: "https://schema.org/BackOrder",
-        InStoreOnly: "https://schema.org/InStoreOnly",
-      };
-      const schemaAvailability = availabilityMap[product.availability] || (typeof product.availability === "string" && product.availability.startsWith("http") ? product.availability : undefined);
-      if (schemaAvailability) {
-        offer.availability = schemaAvailability;
-      }
-    }
-
-    // Google-compliant StrikethroughPrice PriceSpecification: only when genuine regularPrice is verified & higher
-    if (
-      typeof product.regularPrice === 'number' &&
-      product.regularPrice > 0 &&
-      product.regularPrice > activeSellingPrice
-    ) {
-      offer.priceSpecification = [
-        {
-          "@type": "UnitPriceSpecification",
-          "price": product.regularPrice,
-          "priceCurrency": "INR",
-          "priceType": "https://schema.org/StrikethroughPrice"
-        }
-      ];
-    }
-
-    if (product.priceValidFrom) offer.validFrom = product.priceValidFrom;
-    if (product.priceValidThrough) offer.validThrough = product.priceValidThrough;
-
-    schema.offers = offer;
-  }
-
   return (
     <script
       type="application/ld+json"
@@ -355,37 +340,6 @@ export function BreadcrumbSchema({ items }: { items: { name: string; url: string
   );
 }
 
-export function CourseSchema({ course }: { course: any }) {
-  const canonicalUrl = course.categorySlug
-    ? `https://www.tamizhtech.in/courses/${course.categorySlug}/${course.slug || course.id}`
-    : `https://www.tamizhtech.in/courses/${course.id}`;
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": course.title,
-    "description": course.desc || course.description,
-    "url": canonicalUrl,
-    "provider": {
-      "@type": "Organization",
-      "name": "ThiranOli Academy (TamizhTech Robotics)",
-      "sameAs": "https://www.tamizhtech.in/courses"
-    },
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": course.mode,
-      "courseWorkload": course.duration,
-      "inLanguage": course.language
-    }
-  };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
 export function ArticleSchema({ post }: { post: any }) {
   const canonicalUrl = post.categorySlug
     ? `https://www.tamizhtech.in/blog/${post.categorySlug}/${post.slug}`
@@ -401,12 +355,12 @@ export function ArticleSchema({ post }: { post: any }) {
     "dateModified": post.updatedAt || post.date || "2026-03-01",
     "author": {
       "@type": "Person",
-      "name": post.author?.name || "Er. K. Tamizharasan",
-      "jobTitle": post.author?.role || "Founder & Robotics Engineer"
+      "name": post.author?.name || "Krishnan Tamizharasan",
+      "jobTitle": post.author?.role || "Managing Director"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Tamizh Tech Robotics Company",
+      "name": "TAMIZH TECH PRIVATE LIMITED",
       "logo": {
         "@type": "ImageObject",
         "url": "https://www.tamizhtech.in/logo/TTRC%20LOGO.png"
@@ -435,12 +389,12 @@ export function CompetitionGuideSchema({ guide }: { guide: any }) {
     "inLanguage": "en-IN",
     "author": {
       "@type": "Organization",
-      "name": "Tamizh Tech Robotics Club & Company",
+      "name": "TAMIZH TECH PRIVATE LIMITED",
       "url": "https://www.tamizhtech.in"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Tamizh Tech Robotics Company",
+      "name": "TAMIZH TECH PRIVATE LIMITED",
       "logo": {
         "@type": "ImageObject",
         "url": "https://www.tamizhtech.in/logo/TTRC%20LOGO.png"
@@ -476,7 +430,7 @@ export function EventSchema({ event }: { event: any }) {
     "eventStatus": "https://schema.org/EventScheduled",
     "location": {
       "@type": "Place",
-      "name": event.location || "Tamizh Tech HQ, Coimbatore",
+      "name": event.location || "TamizhTech HQ, Coimbatore",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
@@ -488,7 +442,7 @@ export function EventSchema({ event }: { event: any }) {
     },
     "organizer": {
       "@type": "Organization",
-      "name": "Tamizh Tech Robotics Company"
+      "name": "TAMIZH TECH PRIVATE LIMITED"
     }
   };
   return (
@@ -503,32 +457,38 @@ export function HowToSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Setup a STEM Tinkering Lab in Indian Schools",
-    "description": "Step-by-step guide for school administrators to establish a standard robotics and tinkering lab under Atal Tinkering Lab guidelines.",
+    "name": "How to Order Custom Hardware Manufacturing from TAMIZH TECH PRIVATE LIMITED",
+    "description": "Step-by-step process for getting custom PCB assembly, 3D printing, or stainless steel laser cutting manufactured in Coimbatore.",
     "step": [
       {
         "@type": "HowToStep",
         "position": 1,
-        "name": "Establish Dedicated Lab Space",
-        "text": "Allocate a room of at least 800-1000 sq ft with electrical layout benches and safety setups."
+        "name": "Export CAD & Production Files",
+        "text": "Generate Gerber RS-274X for PCB, STEP/STL for 3D printing, or DXF/DWG for laser cutting."
       },
       {
         "@type": "HowToStep",
         "position": 2,
-        "name": "Procure Hardware & Kits",
-        "text": "Acquire STEM kits, microcontrollers (Arduino, ESP32), 3D printers, and mechanical chassis kits."
+        "name": "Request a Manufacturing DFM Review",
+        "text": "Submit files via website quote form with file upload or chat with engineering at +91 81480 45030."
       },
       {
         "@type": "HowToStep",
         "position": 3,
-        "name": "Design & Align Curriculum",
-        "text": "Map Grade 1 to 12 STEM curriculum to local board standards (CBSE/ICSE/State Board)."
+        "name": "Approve Quote & Specifications",
+        "text": "Confirm material selections, quantity tiering, and delivery schedules."
       },
       {
         "@type": "HowToStep",
         "position": 4,
-        "name": "Execute Teacher Training",
-        "text": "Conduct structured 3-day training programs for computer science and science faculty."
+        "name": "Precision Fabrication & QA Inspection",
+        "text": "In-house assembly, laser cutting, and visual/electrical verification testing."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "Pan-India Secure Dispatch",
+        "text": "Protective packaging with ESD shielding and foam cushioning, dispatched express Pan-India."
       }
     ]
   };

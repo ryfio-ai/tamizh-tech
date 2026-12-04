@@ -393,22 +393,14 @@ export default function CompetitionGuideClient({ guide }: CompetitionGuideClient
                 Looking to purchase competition-ready line followers, Robo Race drift chassis, Robo Soccer strikers, FlySky transmitters, or high-traction buggy wheels for this tournament? All official Tamizh Tech robotics hardware is sold exclusively through our ecommerce platform.
               </p>
               <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#FF6B00]">
-                <Link
-                  href={
-                    guide.slug === "line-follower"
-                      ? "/robokits/line-follower-robot"
-                      : guide.slug === "robo-race"
-                      ? "/robokits/robo-race"
-                      : guide.slug === "robo-soccer"
-                      ? "/robokits/robo-soccer"
-                      : guide.slug === "robo-sumo"
-                      ? "/robokits/robo-sumo"
-                      : "/robokits"
-                  }
+                <a
+                  href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competition_guide"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:underline flex items-center gap-1"
                 >
-                  View Engineering Specs & Bulk College Quotes →
-                </Link>
+                  Buy Hardware at TTRC.STORE →
+                </a>
               </div>
             </div>
             <a

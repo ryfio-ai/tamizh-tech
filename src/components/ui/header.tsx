@@ -72,7 +72,7 @@ function Header1() {
             <span className="text-lg sm:text-xl font-heading font-black tracking-tighter text-white uppercase">
               TAMIZH <span className="text-[#FB7115]">TECH</span>
             </span>
-            <span className="text-[7px] sm:text-[8px] uppercase tracking-[0.25em] font-black text-[#8A99C0] mt-0.5">Robotics Company</span>
+            <span className="text-[7px] sm:text-[8px] uppercase tracking-[0.25em] font-black text-[#8A99C0] mt-0.5">Private Limited</span>
           </div>
         </Link>
 

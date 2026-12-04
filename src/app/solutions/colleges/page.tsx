@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { b2bSolutions } from "@/data/b2bSolutions";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: solution.seo.title,
     description: solution.seo.description,
     url: solution.seo.canonical,
-    siteName: "Tamizh Tech Robotics Company",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
     images: [
       {
         url: solution.hero.image,

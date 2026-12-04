@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Send,
   CheckCircle2,
@@ -31,7 +31,12 @@ type CareerFormState =
   | "SUCCESS"
   | "ERROR";
 
-export default function CareerApplicationForm() {
+interface CareerApplicationFormProps {
+  selectedRole?: string;
+}
+
+export default function CareerApplicationForm({ selectedRole }: CareerApplicationFormProps) {
+  const DEFAULT_ROLE = "PCB Design Development Intern (6-Month Unpaid)";
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -39,11 +44,17 @@ export default function CareerApplicationForm() {
     institution: "",
     department: "",
     graduationYear: "",
-    areaOfInterest: "Robotics Hardware & Mechanical Design",
+    areaOfInterest: selectedRole || DEFAULT_ROLE,
     linkedin: "",
     message: "",
     honeypot: "",
   });
+
+  useEffect(() => {
+    if (selectedRole) {
+      setFormData((prev) => ({ ...prev, areaOfInterest: selectedRole }));
+    }
+  }, [selectedRole]);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [attachmentMetadata, setAttachmentMetadata] = useState<AttachmentMetadata | null>(null);
@@ -187,7 +198,7 @@ export default function CareerApplicationForm() {
         </h3>
         <p className="text-xs text-text-secondary leading-relaxed max-w-md mx-auto mb-6">
           Thank you, <strong>{formData.name}</strong>. Your application for{" "}
-          <strong>{formData.areaOfInterest}</strong> has been logged into our talent system.
+          <strong>{formData.areaOfInterest}</strong> has been received and dispatched to our engineering team.
         </p>
         {leadId && (
           <div className="inline-block bg-slate-50 border border-slate-200 px-5 py-3 rounded-xl text-center mb-6">
@@ -213,7 +224,7 @@ export default function CareerApplicationForm() {
                 institution: "",
                 department: "",
                 graduationYear: "",
-                areaOfInterest: "Robotics Hardware & Mechanical Design",
+                areaOfInterest: selectedRole || DEFAULT_ROLE,
                 linkedin: "",
                 message: "",
                 honeypot: "",
@@ -385,16 +396,17 @@ export default function CareerApplicationForm() {
             onChange={(e) => setFormData({ ...formData, areaOfInterest: e.target.value })}
             className={`${inputClass} cursor-pointer`}
           >
+            <option>PCB Design Development Intern (6-Month Unpaid)</option>
+            <option>STEM Kit Development Intern (6-Month Unpaid)</option>
+            <option>PCB Design &amp; Hardware Architecture</option>
+            <option>Embedded Systems &amp; Firmware Engineer (STM32 / ESP32)</option>
             <option>Robotics Hardware &amp; Mechanical Design</option>
             <option>IoT &amp; Smart Connected Devices</option>
-            <option>Full Stack Web &amp; Cloud Development</option>
-            <option>Embedded Systems &amp; Firmware Engineer (STM32 / ESP32)</option>
             <option>Industrial Automation &amp; PLC / SCADA</option>
             <option>Artificial Intelligence &amp; Computer Vision</option>
             <option>Autonomous Mobile Robots &amp; ROS (AMR / AGV)</option>
             <option>Drone Technology &amp; UAV Flight Systems</option>
-            <option>PCB Design &amp; Hardware Architecture</option>
-            <option>STEM Educator / Technical Trainer</option>
+            <option>Full Stack Web &amp; Cloud Development</option>
             <option>Sales, Marketing &amp; BD Executive</option>
             <option>Internship / Student Project Trainee</option>
             <option>Other / Open Application</option>

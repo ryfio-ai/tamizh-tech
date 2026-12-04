@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { CommercialServiceDetail } from "@/data/commercialServices";
@@ -69,7 +69,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       "description": service.heroSub,
       "provider": {
         "@type": "LocalBusiness",
-        "name": "Tamizh Tech Robotics Company",
+        "name": "TAMIZH TECH PRIVATE LIMITED",
         "image": `${siteUrl}/logo/TTRC LOGO.png`,
         "telephone": "+91 81480 45030",
         "priceRange": "$$",

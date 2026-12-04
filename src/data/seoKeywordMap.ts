@@ -1,4 +1,4 @@
-export type SearchIntent = 
+﻿export type SearchIntent = 
   | 'COMMERCIAL'
   | 'TRANSACTIONAL'
   | 'INFORMATIONAL'
@@ -51,7 +51,7 @@ export interface SEOKeywordMapping {
 }
 
 /**
- * TAMIZH TECH ROBOTICS COMPANY — 1000-KEYWORD CANONICAL MAP
+ * TAMIZH TECH PRIVATE LIMITED — 1000-KEYWORD CANONICAL MAP
  * 
  * Strict 1-to-1 Mapping Principle:
  * Each canonical URL owns a primary commercial/informational intent.
@@ -60,7 +60,7 @@ export interface SEOKeywordMapping {
 export const seoKeywordMap: SEOKeywordMapping[] = [
   // ── 1. Core Brand & Company Authority ──
   {
-    keyword: "tamizh tech robotics company",
+    keyword: "TAMIZH TECH PRIVATE LIMITED",
     cluster: "Cluster E — Local SEO",
     intent: "NAVIGATIONAL",
     page: "/",

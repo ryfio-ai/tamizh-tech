@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { FaLinkedin, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
 import { Phone, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
@@ -93,9 +93,9 @@ export const Footer7 = ({
     title: "TamizhTech Industrial",
   },
   sections = defaultSections,
-  description = "Tamizh Tech Robotics Company is a world-class B2C + B2B mechatronics platform in Coimbatore. We build high-performance products, design modular tinkering labs, and deploy custom industrial mechatronics nodes.",
+  description = "TAMIZH TECH PRIVATE LIMITED is a world-class B2C + B2B mechatronics platform in Coimbatore. We build high-performance products, design modular tinkering labs, and deploy custom industrial mechatronics nodes.",
   socialLinks = defaultSocialLinks,
-  copyright = `© ${new Date().getFullYear()} Tamizh Tech Robotics Company. All rights reserved.`,
+  copyright = `© ${new Date().getFullYear()} TAMIZH TECH PRIVATE LIMITED. All rights reserved.`,
   legalLinks = defaultLegalLinks,
 }: Footer7Props) => {
   return (

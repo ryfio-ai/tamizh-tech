@@ -1,4 +1,4 @@
-export interface Category {
+﻿export interface Category {
   id: string;
   slug: string;
   name: string;
@@ -16,65 +16,6 @@ export interface Category {
 }
 
 export const categories: Category[] = [
-  // ── Courses Categories ──────────────────────────────────────────────────────
-  {
-    id: 'course-school',
-    slug: 'school',
-    name: 'School STEM & Robotics',
-    contentType: 'courses',
-    description: 'Hands-on robotics, electronics, and coding programs designed for school students (Grades 6–12) to foster scientific creativity and problem-solving.',
-    seoTitle: 'School Robotics & STEM Courses | Tamizh Tech Coimbatore',
-    seoDescription: 'Hands-on STEM and robotics courses for school students in Coimbatore and Tamil Nadu. Learn electronics, Scratch, and robot building.',
-    primaryKeyword: 'robotics training for schools',
-    secondaryKeywords: [
-      'school robotics program India',
-      'STEM basics course Coimbatore',
-      'robotics classes for kids Tamil Nadu',
-      'hands-on science tinkering'
-    ],
-    published: true,
-    createdAt: '2024-03-01T00:00:00.000Z',
-    updatedAt: '2026-03-01T00:00:00.000Z'
-  },
-  {
-    id: 'course-college',
-    slug: 'college',
-    name: 'College Engineering & Advanced Tech',
-    contentType: 'courses',
-    description: 'Deep-dive embedded systems, IoT firmware, AI & machine learning, and UAV drone engineering courses for engineering students.',
-    seoTitle: 'College Engineering Robotics Courses | Tamizh Tech Coimbatore',
-    seoDescription: 'Industry-oriented embedded systems, AI/ML, and drone engineering courses for engineering students in Coimbatore. Hands-on practical mentoring.',
-    primaryKeyword: 'robotics courses for engineering students',
-    secondaryKeywords: [
-      'embedded systems course Coimbatore',
-      'drone engineering training India',
-      'AI machine learning robotics course',
-      'final year engineering project training'
-    ],
-    published: true,
-    createdAt: '2024-03-01T00:00:00.000Z',
-    updatedAt: '2026-03-01T00:00:00.000Z'
-  },
-  {
-    id: 'course-professionals',
-    slug: 'professionals',
-    name: 'Professional Automation & Industry Training',
-    contentType: 'courses',
-    description: 'Industrial-grade PLC, SCADA, HMI, and factory automation training for practicing technicians, plant engineers, and working professionals.',
-    seoTitle: 'Industrial Automation PLC SCADA Courses | Tamizh Tech',
-    seoDescription: 'Professional PLC and SCADA industrial automation courses in Coimbatore. Siemens and Delta hardware wiring, ladder logic, and commissioning.',
-    primaryKeyword: 'PLC automation training Coimbatore',
-    secondaryKeywords: [
-      'industrial automation course Tamil Nadu',
-      'SCADA training for professionals',
-      'Siemens PLC programming classes',
-      'factory automation certification'
-    ],
-    published: true,
-    createdAt: '2024-03-01T00:00:00.000Z',
-    updatedAt: '2026-03-01T00:00:00.000Z'
-  },
-
   // ── Blog Categories ─────────────────────────────────────────────────────────
   {
     id: 'blog-robotics',
@@ -83,7 +24,7 @@ export const categories: Category[] = [
     contentType: 'blog',
     description: 'Practical guides and engineering breakdowns on combat bots, line followers, sensor integration, and competition hardware.',
     seoTitle: 'Robotics Engineering Guides & Tutorials | Tamizh Tech Blog',
-    seoDescription: 'Step-by-step robotics guides, combat robot build tutorials, and hardware tips from the engineering team at Tamizh Tech Robotics Company.',
+    seoDescription: 'Step-by-step robotics guides, combat robot build tutorials, and hardware tips from the engineering team at TAMIZH TECH PRIVATE LIMITED.',
     primaryKeyword: 'robotics engineering tutorials',
     secondaryKeywords: [
       'how to build combat robot India',
@@ -159,7 +100,7 @@ export const categories: Category[] = [
     contentType: 'blog',
     description: 'Practical engineering guides covering PCB design, 2-layer vs 4-layer layout, Gerber files, DFM/DRC rules, SMT/THT assembly, and board size optimization.',
     seoTitle: 'PCB Design, Fabrication & Assembly Guides | Tamizh Tech Blog',
-    seoDescription: 'Authoritative PCB engineering guides from Tamizh Tech Robotics Company in Coimbatore. Learn layout rules, Gerber preparation, PCBA, SMT vs THT, and board dimensions.',
+    seoDescription: 'Authoritative PCB engineering guides from TAMIZH TECH PRIVATE LIMITED in Coimbatore. Learn layout rules, Gerber preparation, PCBA, SMT vs THT, and board dimensions.',
     primaryKeyword: 'PCB design and fabrication guides India',
     secondaryKeywords: [
       'PCB design Coimbatore',

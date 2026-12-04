@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
 import { projects } from "@/data/projects";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Robotics & Automation Projects Platform | Tamizh Tech",
-    description: "Explore engineering concepts and verified robotics systems built by Tamizh Tech Robotics Company.",
+    description: "Explore engineering concepts and verified robotics systems built by TAMIZH TECH PRIVATE LIMITED.",
     url: "https://www.tamizhtech.in/projects",
     type: "website",
   },
