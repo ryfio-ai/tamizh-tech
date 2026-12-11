@@ -1,5 +1,7 @@
 "use client";
 
+import { track as vercelTrack } from "@vercel/analytics";
+
 export interface UTMParams {
   utm_source?: string;
   utm_medium?: string;
@@ -68,6 +70,10 @@ export type MarketingEventName =
   | "category_view"
   | "product_enquiry"
   | "request_quote"
+  | "quote_modal_open"
+  | "quote_submit"
+  | "club_join"
+  | "store_click"
   | "school_demo"
   | "college_enquiry"
   | "industry_enquiry"
@@ -156,7 +162,20 @@ export function trackMarketingEvent(
     (window as any).dataLayer.push(payload);
   }
 
-  // 2. Fallback console logging in development
+  // 2. Vercel Web Analytics custom events
+  try {
+    const vercelData: Record<string, string | number | boolean> = {};
+    for (const [key, val] of Object.entries({ ...safeProperties, ...utm })) {
+      if (typeof val === "string" || typeof val === "number" || typeof val === "boolean") {
+        vercelData[key] = val;
+      }
+    }
+    vercelTrack(eventName, Object.keys(vercelData).length > 0 ? vercelData : undefined);
+  } catch {
+    // Non-blocking analytics failure
+  }
+
+  // 3. Fallback console logging in development
   if (process.env.NODE_ENV === "development") {
     console.log(`[Marketing Analytics] ${eventName}`, payload);
   }

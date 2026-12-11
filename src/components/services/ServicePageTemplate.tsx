@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { CommercialServiceDetail } from "@/data/commercialServices";
@@ -75,16 +75,16 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Coimbatore",
+          "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
-          "postalCode": "641001",
+          "postalCode": "641107",
           "addressCountry": "IN",
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": "11.0168",
-          "longitude": "76.9558"
+          "latitude": "11.1085",
+          "longitude": "77.0152"
         },
         "url": siteUrl,
       },

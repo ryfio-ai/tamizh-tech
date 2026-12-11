@@ -3,6 +3,7 @@
 import React from "react";
 import { Users, Bot, Wrench, Trophy, ArrowRight } from "lucide-react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { trackMarketingEvent } from "@/lib/analytics";
 
 export function RoboticsClubSection() {
   const joinClubUrl =
@@ -55,6 +56,7 @@ export function RoboticsClubSection() {
                   href={joinClubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackMarketingEvent("club_join", { location: "home_club_band" })}
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-white font-extrabold text-sm shadow-lg shadow-accent/25 hover:shadow-accent/40 transition-all hover:scale-105 active:scale-95 group"
                 >
                   <span>Join Tamizh Robotics Club</span>

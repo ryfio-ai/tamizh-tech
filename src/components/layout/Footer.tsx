@@ -169,8 +169,13 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#embedded" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Embedded Systems & Firmware
+                  <Link href="/pcb-assembly-tamil-nadu" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
+                    PCB Assembly Tamil Nadu
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/embedded-systems-coimbatore" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
+                    Embedded Systems Coimbatore
                   </Link>
                 </li>
                 <li className="pt-1">

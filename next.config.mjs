@@ -29,6 +29,38 @@ const nextConfig = {
         destination: 'https://www.tamizhtech.in/:path*',
         permanent: true,
       },
+      // ── Duplicate Entity & Contact Aliases (301) ──
+      {
+        source: '/about-us',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/about-us/:path*',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/contact-us',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/contact-us/:path*',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/contactus',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/contactus/:path*',
+        destination: '/contact',
+        permanent: true,
+      },
+
       // ── Language Alternate Aliases ──
       {
         source: '/en-us',
@@ -96,37 +128,37 @@ const nextConfig = {
       },
       {
         source: '/schools',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
       {
         source: '/schools/:path*',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
       {
         source: '/solutions/schools',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
       {
         source: '/solutions/schools/:path*',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
       {
         source: '/solutions/stem-lab-setup-schools',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
       {
         source: '/solutions/schools-stem-lab',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
       {
         source: '/services/stem-lab-setup',
-        destination: '/industries',
+        destination: 'https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=redirect_schools',
         permanent: true,
       },
 
@@ -151,9 +183,45 @@ const nextConfig = {
         destination: '/blog/artificial-intelligence/opencv-for-beginners',
         permanent: true,
       },
+      // ── Merged Overlapping Articles → Canonical Slugs (301) ──
+      {
+        source: '/blog/pcb-engineering/pcb-board-size-and-area-guide',
+        destination: '/blog/pcb-engineering/pcb-board-dimensions-area-guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/pcb-board-size-and-area-guide',
+        destination: '/blog/pcb-engineering/pcb-board-dimensions-area-guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/pcb-engineering/pcb-design-checklist-before-gerber-files',
+        destination: '/blog/pcb-engineering/pcb-design-requirements-checklist',
+        permanent: true,
+      },
+      {
+        source: '/blog/pcb-design-checklist-before-gerber-files',
+        destination: '/blog/pcb-engineering/pcb-design-requirements-checklist',
+        permanent: true,
+      },
+      {
+        source: '/blog/pcb-engineering/pcb-design-vs-fabrication-vs-assembly-guide',
+        destination: '/blog/pcb-engineering/pcb-fabrication-vs-assembly-pcba',
+        permanent: true,
+      },
+      {
+        source: '/blog/pcb-design-vs-fabrication-vs-assembly-guide',
+        destination: '/blog/pcb-engineering/pcb-fabrication-vs-assembly-pcba',
+        permanent: true,
+      },
+      {
+        source: '/blog/education/stem-tinkering-lab-setup-schools',
+        destination: '/blog/education/how-to-setup-school-stem-robotics-lab-india',
+        permanent: true,
+      },
       {
         source: '/blog/stem-tinkering-lab-setup-schools',
-        destination: '/blog/education/stem-tinkering-lab-setup-schools',
+        destination: '/blog/education/how-to-setup-school-stem-robotics-lab-india',
         permanent: true,
       },
       {

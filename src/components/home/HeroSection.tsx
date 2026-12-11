@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Star, ShieldCheck, Truck, Users, Award, ExternalLink } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { trackMarketingEvent } from "@/lib/analytics";
 
 interface HeroSectionProps {
   onOpenQuote: (service?: string) => void;
@@ -126,10 +127,10 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
           <div className="flex flex-col justify-center text-left py-2 gap-5">
             
             {/* Main Headline */}
-            <h1 className="font-extrabold text-[#002B66] font-heading tracking-[-0.025em] leading-[1.08] text-3xl sm:text-4xl lg:text-[2.95rem] xl:text-[3.25rem] max-w-xl">
-              Electronics &amp; Robotics,{" "}
+            <h1 className="font-extrabold text-[#002B66] font-heading tracking-[-0.025em] leading-[1.1] text-3xl sm:text-4xl lg:text-[2.7rem] xl:text-[2.95rem] max-w-2xl">
+              PCB, 3D Printing, Laser Cutting &amp; Robotics{" "}
               <span className="text-accent">
-                Designed and Built in Tamil Nadu.
+                in Coimbatore, Tamil Nadu.
               </span>
             </h1>
 
@@ -147,7 +148,10 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
             <div className="flex items-center gap-3.5 flex-wrap pt-1">
               <button
                 type="button"
-                onClick={() => onOpenQuote()}
+                onClick={() => {
+                  trackMarketingEvent("quote_modal_open", { location: "hero" });
+                  onOpenQuote();
+                }}
                 className="w-full sm:w-auto inline-flex items-center justify-center pl-6 pr-2 py-3 text-sm font-bold text-white bg-accent hover:bg-accent-hover rounded-full shadow-[0_4px_16px_rgba(255,106,0,0.25)] hover:shadow-[0_8px_24px_rgba(255,106,0,0.35)] active:scale-[0.98] transition-all group"
               >
                 <span>Get a Manufacturing Quote</span>
@@ -160,6 +164,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                 href={whatsappUploadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackMarketingEvent("whatsapp_click", { location: "hero" })}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 rounded-full shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all"
               >
                 <FaWhatsapp className="w-4 h-4 text-emerald-600 shrink-0" />

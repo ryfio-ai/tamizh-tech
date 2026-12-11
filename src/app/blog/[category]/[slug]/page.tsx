@@ -103,15 +103,24 @@ function renderSection(section: BlogSection, idx: number) {
           </table>
         </div>
       );
-    case 'cta':
+    case 'cta': {
+      const targetHref = section.ctaHref || '/';
+      const isExternal = targetHref.startsWith('http');
       return (
         <div key={idx} className="my-8 p-6 bg-accent/5 border border-accent/20 rounded-2xl flex items-center justify-between gap-4 flex-wrap">
           <p className="text-text-primary font-bold text-base">{section.ctaText}</p>
-          <Link href={section.ctaHref || '/'} className="btn-primary py-3 px-6 text-sm font-bold whitespace-nowrap flex items-center gap-2">
-            Go Now <ArrowRight className="w-4 h-4" />
-          </Link>
+          {isExternal ? (
+            <a href={targetHref} target="_blank" rel="noopener noreferrer" className="btn-primary py-3 px-6 text-sm font-bold whitespace-nowrap flex items-center gap-2">
+              Open Link <ArrowRight className="w-4 h-4" />
+            </a>
+          ) : (
+            <Link href={targetHref} className="btn-primary py-3 px-6 text-sm font-bold whitespace-nowrap flex items-center gap-2">
+              Go Now <ArrowRight className="w-4 h-4" />
+            </Link>
+          )}
         </div>
       );
+    }
     default:
       return null;
   }
@@ -190,7 +199,7 @@ export default async function HierarchicalBlogPostPage({ params }: PageProps) {
             >
               {post.category}
             </Link>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight max-w-4xl font-heading uppercase tracking-tight">{post.title}</h1>
+            <h1 style={{ color: "#FFFFFF" }} className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight max-w-4xl font-heading uppercase tracking-tight">{post.title}</h1>
           </div>
         </div>
 
@@ -223,6 +232,25 @@ export default async function HierarchicalBlogPostPage({ params }: PageProps) {
           <article className="prose-custom mb-12">
             {post.content.map((section, idx) => renderSection(section, idx))}
           </article>
+
+          {/* PCB Money-Page Conversion Band */}
+          {post.category === 'PCB Engineering' && (
+            <div className="mb-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#002B66] via-[#0A1F44] to-[#0F1115] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-widest text-accent font-bold mb-1">Coimbatore Turnkey PCB Facility</p>
+                <h2 style={{ color: "#FFFFFF" }} className="text-xl sm:text-2xl font-black font-heading mb-1">Ready for PCB Fabrication or SMT Assembly?</h2>
+                <p style={{ color: "#E2E8F0" }} className="text-xs sm:text-sm">Send your Gerber RS-274X, BOM, and Pick-and-Place files for DFM review and a prototype or batch quote.</p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link href="/services/pcb-design-fabrication-assembly" className="btn-primary py-2.5 px-5 text-xs font-bold whitespace-nowrap flex items-center gap-2">
+                  Turnkey PCB Service <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/contact" className="py-2.5 px-5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold whitespace-nowrap transition-colors">
+                  Upload Gerber Files
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* Author Box */}
           <div className="border border-border rounded-2xl p-6 mb-12 flex gap-4 items-start bg-subtle">
@@ -261,9 +289,15 @@ export default async function HierarchicalBlogPostPage({ params }: PageProps) {
               <p className="text-xs font-black uppercase tracking-wider text-text-primary mb-3">Related Solutions & Programs</p>
               <div className="flex flex-wrap gap-3">
                 {post.internalLinks.map((link, i) => (
-                  <Link key={i} href={link.href} className="text-xs font-bold text-accent hover:underline bg-white px-3 py-1.5 rounded-full border border-border">
-                    {link.text} →
-                  </Link>
+                  link.href.startsWith('http') ? (
+                    <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-accent hover:underline bg-white px-3 py-1.5 rounded-full border border-border">
+                      {link.text} ↗
+                    </a>
+                  ) : (
+                    <Link key={i} href={link.href} className="text-xs font-bold text-accent hover:underline bg-white px-3 py-1.5 rounded-full border border-border">
+                      {link.text} →
+                    </Link>
+                  )
                 ))}
               </div>
             </div>

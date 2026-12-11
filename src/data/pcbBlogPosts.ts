@@ -1,4 +1,4 @@
-﻿import { BlogPost } from "./blogPosts";
+import { BlogPost } from "./blogPosts";
 
 export const pcbBlogPosts: BlogPost[] = [
   // ── Article 1: PCB Design Services in Coimbatore ─────────────────────────────
@@ -349,193 +349,8 @@ export const pcbBlogPosts: BlogPost[] = [
     ],
     internalLinks: [
       { text: "Turnkey PCB Design & Assembly Services", href: "/services/pcb-design-fabrication-assembly" },
-      { text: "PCB Board Size and Area Guidelines", href: "/blog/pcb-engineering/pcb-board-size-and-area-guide" },
+      { text: "PCB Board Dimensions & Area Guide", href: "/blog/pcb-engineering/pcb-board-dimensions-area-guide" },
       { text: "ESP32 & STM32 Hardware Design Guide", href: "/blog/pcb-engineering/pcb-design-esp32-stm32-embedded-hardware" }
-    ]
-  },
-
-  // ── Article 5: PCB Board Size and Area Guide ─────────────────────────────────
-  {
-    slug: "pcb-board-size-and-area-guide",
-    title: "PCB Board Size and Area: How to Decide the Right Dimensions",
-    category: "PCB Engineering",
-    categorySlug: "pcb-engineering",
-    img: "/gallery/16.jpeg",
-    date: "2026-08-10",
-    author: "Er. K. Tamizharasan",
-    authorTitle: "Founder & Lead Robotics Engineer, TAMIZH TECH PRIVATE LIMITED",
-    readTime: "8 min read",
-    summary: "A practical engineering guide to calculating PCB dimensions, board surface area, mechanical clearances, mounting holes, panelization efficiency, and enclosure fit.",
-    metaTitle: "PCB Board Size and Area: How to Decide Dimensions | TamizhTech Guide",
-    metaDescription: "Master PCB board size and area calculations. Learn mechanical enclosure constraints, mounting hole spacing, trace clearances, and panelization with TamizhTech.",
-    content: [
-      {
-        type: "p",
-        text: "Determining the right PCB dimensions (length × width) is not just a cosmetic choice—it establishes the physical envelope for component placement, thermal dissipation, mechanical rigidity, and manufacturing cost. Designing a board too small can create thermal bottlenecks and impossible routing congestion, while designing it unnecessarily large inflates substrate fabrication pricing and demands bulkier enclosures. Here is an engineering guide to sizing your circuit board properly."
-      },
-      {
-        type: "h2",
-        heading: "1. Enclosure Constraints and Mechanical Clearances"
-      },
-      {
-        type: "p",
-        text: "In professional hardware design, mechanical enclosure constraints should dictate the board outline before schematic routing begins. If you are using a standard off-the-shelf plastic enclosure, extruded aluminum case, or 3D printed housing, verify the internal corner fillet radiuses, internal screw boss positions, and wall clearances. Always leave at least 0.5mm to 1.0mm clearance between the outer board edge and internal enclosure walls to accommodate manufacturing tolerances."
-      },
-      {
-        type: "h2",
-        heading: "2. Mounting Holes and Standoff Dimensions"
-      },
-      {
-        type: "p",
-        text: "Standard industrial mounting screws require dedicated keep-out zones for both the drill hole and the screw head or standoff collar:"
-      },
-      {
-        type: "ul",
-        items: [
-          "M2 Screws: Typically require a 2.2mm drill hole and a 4.5mm diameter copper-free keep-out zone.",
-          "M2.5 Screws: Typically require a 2.7mm drill hole and a 5.5mm diameter keep-out zone.",
-          "M3 Screws: The industrial standard for robotics and control panels; requires a 3.2mm drill hole and a 6.5mm diameter keep-out zone.",
-          "Keep-Out Rule: Never place SMD passives, ICs, or delicate signal traces inside the screw head radius, as tightening the screw can crush components or fracture ceramic capacitors."
-        ]
-      },
-      {
-        type: "h2",
-        heading: "3. Component Density vs Board Surface Area"
-      },
-      {
-        type: "p",
-        text: "To estimate the required board surface area, calculate the total footprint area of all major ICs, connectors, transformers, and relays, then multiply by a density factor. For a comfortable 2-layer layout with through-hole connectors and 0805 passives, allocate approximately 2.5× to 3.0× the component footprint area. For high-density 4-layer boards with 0402/0603 packages and QFN microcontrollers, a density multiplier of 1.6× to 2.0× is attainable."
-      },
-      {
-        type: "table",
-        headers: ["Form Factor Example", "Typical Dimensions (mm)", "Common Applications", "Layer Recommendation"],
-        rows: [
-          ["Compact Sensor Node", "25 mm × 35 mm", "Wearable telemetry, BLE beacons, micro-sensors", "4 Layers (dense SMD)"],
-          ["Microcontroller Hub", "50 mm × 70 mm", "ESP32 / STM32 robotics controllers, Wi-Fi gateways", "2 or 4 Layers"],
-          ["Power Motor Driver", "80 mm × 100 mm", "H-Bridge motor drivers, power distribution boards", "2 or 4 Layers (2 oz copper)"],
-          ["Industrial DIN-Rail Module", "90 mm × 105 mm", "PLC breakout boards, relay modules, isolated I/O", "2 Layers (high spacing)"]
-        ]
-      },
-      {
-        type: "h2",
-        heading: "4. Panelization and Edge Keep-Out Zones"
-      },
-      {
-        type: "p",
-        text: "During automated SMT assembly, circuit boards are transported along conveyor rails. A minimum of 3mm to 5mm margin must be maintained along the panel edge, or break-away tooling strips (rails) with fiducial markers must be added. For boards separated by V-scoring, keep copper traces and ground planes at least 0.4mm away from the V-score cut line to avoid exposed copper shorts."
-      },
-      {
-        type: "cta",
-        ctaText: "Get Board Area Review & Fabrication Quotation →",
-        ctaHref: "/services/pcb-design-fabrication-assembly"
-      }
-    ],
-    faq: [
-      {
-        q: "What is the maximum PCB board size Tamizh Tech can fabricate?",
-        a: "We support standard board sizes up to 400mm × 500mm, though most industrial and robotics applications fall within the 50mm × 50mm to 150mm × 200mm range."
-      },
-      {
-        q: "Can you fabricate circular, hexagonal, or irregular PCB outlines?",
-        a: "Yes. Using CNC milling routing during bare-board fabrication, we can produce circular, curved, or complex polygon outlines matching your custom mechanical CAD files (DXF/STEP)."
-      }
-    ],
-    internalLinks: [
-      { text: "Turnkey PCB Design & Assembly Services", href: "/services/pcb-design-fabrication-assembly" },
-      { text: "Custom 3D Printing Enclosures", href: "/services/3d-printing" },
-      { text: "Stainless Steel Laser Cutting Chassis", href: "/services/laser-cutting" }
-    ]
-  },
-
-  // ── Article 6: PCB Design Checklist Before Sending Gerber Files ──────────────
-  {
-    slug: "pcb-design-checklist-before-gerber-files",
-    title: "PCB Design Checklist Before Sending Gerber Files for Manufacturing",
-    category: "PCB Engineering",
-    categorySlug: "pcb-engineering",
-    img: "/service/pcb-services.png",
-    date: "2026-08-12",
-    author: "Er. K. Tamizharasan",
-    authorTitle: "Founder & Lead Robotics Engineer, TAMIZH TECH PRIVATE LIMITED",
-    readTime: "9 min read",
-    summary: "A comprehensive pre-flight engineering checklist to verify DRC rules, netlists, silkscreen polarity, thermal reliefs, and drill files before ordering bare circuit boards.",
-    metaTitle: "PCB Design Checklist Before Sending Gerber Files | TamizhTech Guide",
-    metaDescription: "Essential pre-flight checklist for PCB designers. Prevent fabrication delays by verifying DRC, solder mask expansion, silkscreen legibility, and drill files.",
-    content: [
-      {
-        type: "p",
-        text: "There is nothing more frustrating than ordering a batch of custom circuit boards only to discover a missing drill file, inverted silkscreen polarity markings, or an unintended short-circuit beneath a fine-pitch IC. Running a systematic pre-flight engineering checklist before exporting your RS-274X Gerber files saves weeks of project delays and prevents costly scrap. Here is the exact checklist our engineering team at Tamizh Tech uses before releasing designs for fabrication."
-      },
-      {
-        type: "h2",
-        heading: "1. Schematic and Netlist Synchronization"
-      },
-      {
-        type: "ul",
-        items: [
-          "Check ERC (Electrical Rules Check): Verify zero unconnected input pins, duplicate net names, or conflicting power flags.",
-          "Forward-Annotate Netlist: Ensure the layout board editor is 100% synchronized with the latest schematic revision.",
-          "Inspect Decoupling Capacitors: Verify that 0.1µF ceramic bypass capacitors are placed physically adjacent to every microcontroller VDD pin rather than grouped in a far corner."
-        ]
-      },
-      {
-        type: "h2",
-        heading: "2. Physical Design Rule Checks (DRC)"
-      },
-      {
-        type: "p",
-        text: "Configure your EDA tool's DRC constraints to match real fabrication capabilities. For standard prototype boards: (1) Minimum trace width ≥ 6 mil (0.15mm), (2) Minimum trace clearance ≥ 6 mil (0.15mm), (3) Minimum drill hole diameter ≥ 0.3mm, and (4) Minimum annular ring width ≥ 0.15mm around plated vias."
-      },
-      {
-        type: "h2",
-        heading: "3. Thermal Reliefs and Solid Copper Pours"
-      },
-      {
-        type: "p",
-        text: "Ensure all through-hole pins and SMD component pads connected to large ground or power copper planes use thermal relief spokes (typically 4 spokes at 45° or 90°). Connecting pads directly to massive solid copper pours draws heat away during soldering, resulting in cold solder joints or tombstoning during reflow."
-      },
-      {
-        type: "h2",
-        heading: "4. Silkscreen Legend and Polarity Indicators"
-      },
-      {
-        type: "table",
-        headers: ["Component Type", "Polarity Verification Rule", "Common Failure Mode"],
-        rows: [
-          ["Diodes & LEDs", "Cathode clearly identified with line or bar", "LEDs soldered in reverse, failing to illuminate"],
-          ["Electrolytic Capacitors", "Positive (+) or negative (-) terminal marked", "Capacitor rupture from reverse DC bias"],
-          ["Integrated Circuits (ICs)", "Pin 1 dot or notch visible beyond IC body", "IC rotated 180°, shorting power to ground"],
-          ["Connectors & Headers", "Pin 1, VCC, GND, and signal labels visible", "Cables plugged in backwards during field bring-up"]
-        ]
-      },
-      {
-        type: "h2",
-        heading: "5. Gerber File Pre-Flight Inspection in a Standalone Viewer"
-      },
-      {
-        type: "p",
-        text: "Never send Gerber ZIP files directly from your EDA export folder without first loading them into an independent Gerber viewer (such as Gerbv or KiCad Gerber Viewer). Toggle layers individually to verify: (1) drill holes align with copper pad centers, (2) board outline is present on a dedicated mechanical layer, and (3) no silkscreen text overlaps exposed solder pads."
-      },
-      {
-        type: "cta",
-        ctaText: "Send Your Gerber Files for DFM Review →",
-        ctaHref: "/services/pcb-design-fabrication-assembly"
-      }
-    ],
-    faq: [
-      {
-        q: "Does Tamizh Tech review Gerber files before starting fabrication?",
-        a: "Yes. Every submitted Gerber archive undergoes automated and manual Design for Manufacturing (DFM) verification to detect trace clearance violations, missing drill files, or narrow solder mask slivers."
-      },
-      {
-        q: "What drill file format is required?",
-        a: "We require Excellon NC Drill format (.DRL or .TXT) with both Plated (PTH) and Non-Plated (NPTH) drill coordinates included."
-      }
-    ],
-    internalLinks: [
-      { text: "Turnkey PCB Design & Assembly Services", href: "/services/pcb-design-fabrication-assembly" },
-      { text: "Gerber Files Explained for Manufacturers", href: "/blog/pcb-engineering/gerber-files-explained-what-manufacturers-need" },
-      { text: "Common PCB Design Errors Guide", href: "/blog/pcb-engineering/common-pcb-design-errors-drc-grounding-thermal" }
     ]
   },
 
@@ -612,33 +427,42 @@ export const pcbBlogPosts: BlogPost[] = [
     ],
     internalLinks: [
       { text: "Turnkey PCB Design & Assembly Services", href: "/services/pcb-design-fabrication-assembly" },
-      { text: "Pre-Flight PCB Design Checklist", href: "/blog/pcb-engineering/pcb-design-checklist-before-gerber-files" },
+      { text: "Pre-Flight PCB Design Checklist", href: "/blog/pcb-engineering/pcb-design-requirements-checklist" },
       { text: "How to Prepare a PCB Manufacturing BOM", href: "/blog/pcb-engineering/how-to-prepare-pcb-manufacturing-bom" }
     ]
   },
 
-  // ── Article 8: PCB Fabrication vs PCB Assembly (PCBA) ────────────────────────
+  // ── Article 8: PCB Design vs Fabrication vs PCB Assembly (PCBA) ──────────────
   {
     slug: "pcb-fabrication-vs-assembly-pcba",
-    title: "PCB Fabrication vs PCB Assembly: Understanding PCBA",
+    title: "PCB Design vs PCB Fabrication vs PCB Assembly (PCBA): Complete Guide",
     category: "PCB Engineering",
     categorySlug: "pcb-engineering",
     img: "/gallery/17.jpeg",
     date: "2026-08-18",
-    author: "Er. K. Tamizharasan",
-    authorTitle: "Founder & Lead Robotics Engineer, TAMIZH TECH PRIVATE LIMITED",
-    readTime: "8 min read",
-    summary: "Clear distinction between bare PCB fabrication and printed circuit board assembly (PCBA). Learn how raw FR-4 substrates transform into populated, functional electronics.",
-    metaTitle: "PCB Fabrication vs Assembly (PCBA): Key Differences | TamizhTech",
-    metaDescription: "Understand the difference between bare board PCB fabrication and PCBA assembly. Learn about stenciling, SMT pick-and-place, reflow, and testing with TamizhTech.",
+    updatedAt: "2026-12-11",
+    author: "Krishnan Tamizharasan",
+    authorTitle: "Founder & Managing Director, TAMIZH TECH PRIVATE LIMITED",
+    readTime: "10 min read",
+    summary: "Complete lifecycle comparison between PCB Design, Bare Board Fabrication, and Printed Circuit Board Assembly (PCBA) — covering schematic capture, RS-274X Gerber export, FR-4 etching, SMT pick-and-place, and bench testing.",
+    metaTitle: "PCB Design vs Fabrication vs Assembly (PCBA): Guide | TamizhTech",
+    metaDescription: "Understand PCB Design, Bare Board Fabrication, and PCBA assembly end-to-end. Gerbers, FR-4 etching, HASL/ENIG finish, SMT pick-and-place, reflow, and testing.",
     content: [
       {
         type: "p",
-        text: "In electronics engineering, the terms 'PCB' and 'PCBA' are often used interchangeably by beginners, but they refer to two completely different manufacturing stages. A bare Printed Circuit Board (PCB) is simply an unpopulated green (or black/blue) fiberglass board with etched copper tracks and plated holes. In contrast, a Printed Circuit Board Assembly (PCBA) is a completed, fully functional electronic circuit populated with microcontrollers, resistors, capacitors, and connectors soldered into place. Understanding this distinction is essential when requesting quotes and planning hardware timelines."
+        text: "Understanding the distinction between PCB Design, PCB Fabrication, and Printed Circuit Board Assembly (PCBA) is essential for hardware startups, electronics engineers, and procurement managers. A bare Printed Circuit Board (PCB) is an unpopulated fiberglass substrate with etched copper tracks, whereas a Printed Circuit Board Assembly (PCBA) is the finished, functional circuit populated with microcontrollers, passives, and connectors."
       },
       {
         type: "h2",
-        heading: "Phase 1: Bare Board PCB Fabrication"
+        heading: "Phase 1: PCB Design & Gerber Preparation"
+      },
+      {
+        type: "p",
+        text: "PCB design is the EDA engineering stage where circuit schematics are translated into physical copper trace geometry. Engineers perform component placement, differential and power trace routing, ground plane decoupling, and Design Rule Checks (DRC) before exporting industry-standard RS-274X Gerber files, Excellon NC drill data, and Pick-and-Place centroids."
+      },
+      {
+        type: "h2",
+        heading: "Phase 2: Bare Board PCB Fabrication"
       },
       {
         type: "p",
@@ -658,7 +482,7 @@ export const pcbBlogPosts: BlogPost[] = [
       },
       {
         type: "h2",
-        heading: "Phase 2: PCB Assembly (PCBA)"
+        heading: "Phase 3: PCB Assembly (PCBA)"
       },
       {
         type: "p",
@@ -676,27 +500,30 @@ export const pcbBlogPosts: BlogPost[] = [
       },
       {
         type: "table",
-        headers: ["Parameter", "Bare PCB Fabrication", "Turnkey PCBA Assembly"],
+        headers: ["Stage", "Primary Input", "Deliverable", "Key Quality Indicator"],
         rows: [
-          ["Deliverable", "Unpopulated circuit board", "Populated, operational electronics board"],
-          ["Files Needed", "Gerber files + Drill files", "Gerbers + BOM with MPNs + Centroid (Pick & Place)"],
-          ["Primary Materials", "FR-4 laminate, copper foil, solder mask ink", "Bare PCB + SMD/THT components + solder paste"],
-          ["End State", "Passive mechanical substrate", "Active computing/control hardware"]
+          ["1. PCB Design", "Circuit Schematic & Specs", "Gerber RS-274X, Drill & BOM", "Zero DRC / DFM Violations"],
+          ["2. Bare Fabrication", "Gerber & NC Drill Files", "Unpopulated FR-4 Circuit Board", "Impedance & 100% E-test pass"],
+          ["3. Assembly (PCBA)", "Bare PCB + Components + Stencil", "Populated, Functional Electronics Board", "Zero bridges, cold joints, or tombstoning"]
         ]
       },
       {
         type: "cta",
-        ctaText: "Order Turnkey Bare Boards or Full PCBA →",
+        ctaText: "Order Turnkey Design, Bare Boards, or Full PCBA →",
         ctaHref: "/services/pcb-design-fabrication-assembly"
       }
     ],
     faq: [
       {
-        q: "Can I order just bare PCBs without assembly from Tamizh Tech?",
-        a: "Yes. If your team has in-house soldering facilities, you can order bare fabricated circuit boards. However, for boards with fine-pitch QFN or 0402 packages, our turnkey PCBA service ensures flawless solder joints."
+        q: "Does TAMIZH TECH PRIVATE LIMITED provide complete turnkey PCB design and assembly?",
+        a: "Yes. We handle schematic capture, 1–4 layer PCB layout, bare FR-4 board fabrication, component sourcing, and SMT/THT assembly under one roof in Coimbatore."
       },
       {
-        q: "Do you inspect boards for solder bridging?",
+        q: "Can I order just bare PCBs without assembly?",
+        a: "Yes. If your team has in-house soldering facilities, you can order bare fabricated circuit boards. For boards with fine-pitch QFN or 0402 packages, turnkey PCBA ensures reliable reflow joints."
+      },
+      {
+        q: "Do you inspect assembled boards for solder bridging?",
         a: "Yes. Every assembled PCBA undergoes optical magnification inspection and DC power rail continuity checks before packaging."
       }
     ],
@@ -1112,7 +939,7 @@ export const pcbBlogPosts: BlogPost[] = [
     ],
     internalLinks: [
       { text: "Turnkey PCB Design & Assembly Services", href: "/services/pcb-design-fabrication-assembly" },
-      { text: "Pre-Flight PCB Design Checklist", href: "/blog/pcb-engineering/pcb-design-checklist-before-gerber-files" },
+      { text: "Pre-Flight PCB Design Checklist", href: "/blog/pcb-engineering/pcb-design-requirements-checklist" },
       { text: "Gerber Files Explained for Manufacturers", href: "/blog/pcb-engineering/gerber-files-explained-what-manufacturers-need" }
     ]
   },
@@ -1279,7 +1106,7 @@ export const pcbBlogPosts: BlogPost[] = [
     ],
     internalLinks: [
       { text: "Turnkey PCB Design & Assembly Services", href: "/services/pcb-design-fabrication-assembly" },
-      { text: "Pre-Flight PCB Design Checklist", href: "/blog/pcb-engineering/pcb-design-checklist-before-gerber-files" },
+      { text: "Pre-Flight PCB Design Checklist", href: "/blog/pcb-engineering/pcb-design-requirements-checklist" },
       { text: "PCB Prototype vs Production Guide", href: "/blog/pcb-engineering/pcb-prototype-vs-pcb-production" }
     ]
   }

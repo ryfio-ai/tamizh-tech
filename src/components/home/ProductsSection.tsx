@@ -3,6 +3,7 @@
 import React from "react";
 import { ShoppingBag, ArrowRight, ExternalLink } from "lucide-react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { trackMarketingEvent } from "@/lib/analytics";
 
 export function ProductsSection() {
   const storeUrl = "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=home_store_band";
@@ -37,6 +38,7 @@ export function ProductsSection() {
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackMarketingEvent("store_click", { location: "home_store_band" })}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-accent hover:bg-accent-hover text-white font-black text-sm tracking-wide shadow-xl shadow-accent/25 hover:shadow-accent/40 transition-all hover:scale-105 active:scale-95 group"
               >
                 <span>Shop at TTRC.STORE</span>

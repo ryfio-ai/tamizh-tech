@@ -1,4 +1,4 @@
-﻿export interface ServiceCapability {
+export interface ServiceCapability {
   title: string;
   desc: string;
   tags?: string[];
@@ -751,18 +751,18 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
         readTime: "8 min read"
       },
       {
-        title: "PCB Board Size and Area: How to Decide the Right Dimensions",
-        slug: "pcb-board-size-and-area-guide",
+        title: "PCB Board Dimensions and Area Guide: How to Calculate PCB Size",
+        slug: "pcb-board-dimensions-area-guide",
         categorySlug: "pcb-engineering",
-        desc: "Calculate board surface area, mounting holes, trace clearance, and enclosure fit.",
-        readTime: "8 min read"
+        desc: "Calculate board surface area, M2/M3 mounting holes, trace clearance, and enclosure fit.",
+        readTime: "9 min read"
       },
       {
-        title: "PCB Design Checklist Before Sending Gerber Files for Manufacturing",
-        slug: "pcb-design-checklist-before-gerber-files",
+        title: "PCB Design Requirements Checklist Before Manufacturing",
+        slug: "pcb-design-requirements-checklist",
         categorySlug: "pcb-engineering",
-        desc: "Essential pre-flight checklist: DRC rules, silkscreen polarity, and drill alignment.",
-        readTime: "9 min read"
+        desc: "Complete pre-flight checklist: ERC, DRC rules, thermal reliefs, silkscreen polarity, and Gerber viewer validation.",
+        readTime: "10 min read"
       },
       {
         title: "Gerber Files Explained: What a PCB Manufacturer Needs",
@@ -772,11 +772,11 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
         readTime: "7 min read"
       },
       {
-        title: "PCB Fabrication vs PCB Assembly: Understanding PCBA",
+        title: "PCB Design vs PCB Fabrication vs PCB Assembly (PCBA): Complete Guide",
         slug: "pcb-fabrication-vs-assembly-pcba",
         categorySlug: "pcb-engineering",
-        desc: "Distinct manufacturing stages from raw FR-4 substrates to populated boards.",
-        readTime: "8 min read"
+        desc: "Complete lifecycle stages from schematic capture and Gerber export to bare board etching and PCBA.",
+        readTime: "10 min read"
       },
       {
         title: "SMT vs THT PCB Assembly: When to Use Each Soldering Method",

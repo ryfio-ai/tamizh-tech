@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/button";
 import { COMMON_COUNTRY_CODES } from "@/lib/phoneNormalization";
 import { submitPublicForm, generateIdempotencyKey } from "@/lib/erpApi";
+import { trackMarketingEvent } from "@/lib/analytics";
 
 const MAX_CAD_BYTES = 25 * 1024 * 1024; // 25 MB
 const ALLOWED_CAD_EXTENSIONS = [".zip", ".rar", ".7z", ".gbr", ".gerber", ".step", ".stp", ".stl", ".dxf", ".dwg", ".pdf", ".csv", ".xlsx", ".3mf", ".obj"];
@@ -106,10 +107,16 @@ export default function ContactPage() {
         emailAttachments: cadFile ? [{ filename: cadFile.name, content: cadFile.base64 }] : undefined,
       });
 
+      const hasAttachment = Boolean(cadFile);
       setLeadId(result.submissionNo);
       setIsSuccess(true);
       setCadFile(null);
       setIdempotencyKey(""); // Clear key on success
+      trackMarketingEvent("contact_submit", {
+        purpose: form.purpose,
+        hasAttachment,
+        leadId: result.submissionNo,
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
       if (err.code === "IDEMPOTENCY_KEY_REUSE") {

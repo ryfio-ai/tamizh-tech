@@ -258,10 +258,18 @@ export function QuoteModal({ isOpen, onClose, defaultService, defaultRequirement
         emailAttachments: cadFile ? [{ filename: cadFile.name, content: cadFile.base64 }] : undefined,
       });
 
+      const hasAttachment = Boolean(cadFile);
       setLeadId(result.submissionNo);
       setStatus("success");
       setCadFile(null);
       setIdempotencyKey(""); // Reset on genuine success so subsequent requests get a new token
+
+      trackMarketingEvent("quote_submit", {
+        service: selectedService,
+        quantity: numericQuantity,
+        hasAttachment,
+        leadId: result.submissionNo,
+      });
 
       // Dispatch structured GA4 / GTM telemetry for product enquiry submission
       if (productContext) {

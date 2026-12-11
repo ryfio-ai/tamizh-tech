@@ -204,7 +204,7 @@ export default function TeamPage() {
                       Technology Entrepreneur &amp; Product Builder
                     </p>
                     <p className="text-xs font-bold text-accent uppercase tracking-wider mt-0.5">
-                      Director – Tamizh Tech Private Limited
+                      Director &amp; Co-Founder – Tamizh Tech Private Limited
                     </p>
                     <p className="text-xs italic text-text-secondary mt-2 border-l-2 border-accent pl-2.5">
                       Building products at the intersection of Robotics, AI, Manufacturing and Software.
@@ -215,16 +215,19 @@ export default function TeamPage() {
                 {/* Biography */}
                 <div className="space-y-3 text-sm text-text-secondary leading-relaxed mb-6">
                   <p>
-                    Sathish Kumar P. is a Production Engineering graduate from PSG College of Technology, an entrepreneur, technology enthusiast and product builder working at the intersection of manufacturing, robotics, automation, artificial intelligence and software engineering.
+                    Sathish Kumar P. is a Production Engineering graduate from PSG College of Technology, entrepreneur, and product builder with a strong focus on the intersection of engineering, technology, and business. As Director &amp; Co-founder of <strong className="text-text-primary">TAMIZH TECH PRIVATE LIMITED</strong>, he builds technology-driven products and business initiatives across robotics, automation, software, and engineering.
                   </p>
                   <p>
-                    He is currently serving as a Director at Tamizh Tech Private Limited, where he is involved in building technology-driven products and engineering solutions.
+                    As a <strong className="text-text-primary">first-generation founder</strong>—the first entrepreneur in his family—his journey began with a passion for robotics, coding, and hands-on engineering, evolving into product creation, company operations, and building from the ground up.
                   </p>
                   <p>
-                    His professional journey combines engineering fundamentals, software development, product development, business operations and entrepreneurial execution.
+                    His experience spans AI, robotics, manufacturing, product development, and full-stack software development. At Tamizh Tech, he has contributed across technology, product development, and business operations—including initiatives such as <strong className="text-text-primary">TamizhTech.in</strong>, <strong className="text-text-primary">TTRC Store</strong>, <strong className="text-text-primary">Tamizh Tech ERP</strong>, and <strong className="text-text-primary">Thiranoli</strong>—alongside hands-on exposure to component selection, BOM preparation, supplier coordination, manufacturing feasibility, automation, and digital product engineering.
                   </p>
                   <p>
-                    Rather than limiting himself to one engineering discipline, he explores opportunities across hardware, software and intelligent automation to develop practical products that solve real-world problems.
+                    Driven by the intersection of <strong className="text-text-primary">AI × Manufacturing × Technology</strong>, he focuses on connecting engineering fundamentals with customer needs to create practical, high-value hardware and software products.
+                  </p>
+                  <p className="font-bold text-text-primary pt-1">
+                    First-generation founder. Engineer by education. Product builder by passion. Always learning, always building.
                   </p>
                 </div>
 

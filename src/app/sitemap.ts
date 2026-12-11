@@ -78,6 +78,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2. High-Intent Local & National SEO/GEO Landing Pages (Dedicated Standalone Pages)
   addEntry('/robotics-company-in-coimbatore', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/industrial-automation-coimbatore', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/pcb-assembly-tamil-nadu', '2026-12-11T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/embedded-systems-coimbatore', '2026-12-11T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/college-events', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/robotics-competitions', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/robotics', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
@@ -120,9 +122,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     addEntry(getBlogUrl(catSlug, b.slug), b.updatedAt || b.date, 0.8, 'monthly');
   }
 
-  // 8. Dynamic Projects (from verified projects data)
+  // 8. Dynamic Projects (index verified completed projects only; exclude thin concept topics from sitemap)
   for (const pr of projects) {
-    if (!pr.published) continue;
+    if (!pr.published || pr.projectType !== 'completed') continue;
     addEntry(getProjectUrl(pr.categorySlug, pr.slug), pr.updatedAt || pr.createdAt, 0.8, 'monthly');
   }
 

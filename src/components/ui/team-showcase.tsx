@@ -33,7 +33,7 @@ export const TAMIZHTECH_TEAM: TeamMember[] = [
   {
     id: '2',
     name: 'Sathish Kumar P.',
-    role: 'Director (Promoter) • Technology Entrepreneur & Product Builder • DIN: 12084526',
+    role: 'Director & Co-Founder (Promoter) • Technology Entrepreneur & Product Builder • DIN: 12084526',
     image: '/team/sathish.jpeg',
     din: '12084526',
     social: {

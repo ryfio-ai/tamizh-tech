@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { ArrowRight, MessageCircle, Zap, CheckCircle2, Send } from "lucide-react";
 import { COMMON_COUNTRY_CODES } from "@/lib/phoneNormalization";
 import { submitPublicForm, generateIdempotencyKey } from "@/lib/erpApi";
+import { trackMarketingEvent } from "@/lib/analytics";
 
 export default function JoinClubPage() {
   const [formData, setFormData] = useState({
@@ -91,6 +92,10 @@ export default function JoinClubPage() {
 
       setSubmissionNo(result.submissionNo);
       setIsSuccess(true);
+      trackMarketingEvent("club_join", {
+        applicantStatus: formData.status || "not_specified",
+        submissionNo: result.submissionNo,
+      });
     } catch (err: any) {
       setError(err.message || "Something went wrong. Please try again.");
     } finally {
