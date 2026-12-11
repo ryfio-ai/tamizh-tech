@@ -1,10 +1,21 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useRef, FormEvent } from "react";
 import { ArrowRight, MessageCircle, Zap, CheckCircle2, Send } from "lucide-react";
 import { COMMON_COUNTRY_CODES } from "@/lib/phoneNormalization";
-import { submitPublicForm, generateIdempotencyKey } from "@/lib/erpApi";
+import {
+  submitPublicForm,
+  generateIdempotencyKey,
+  validateDob,
+  buildComplianceSummary,
+  PRIVACY_POLICY_VERSION,
+} from "@/lib/erpApi";
 import { trackMarketingEvent } from "@/lib/analytics";
+import {
+  DataConsentSection,
+  GuardianSection,
+  GuardianFormState,
+} from "@/components/forms/ComplianceFields";
 
 export default function JoinClubPage() {
   const [formData, setFormData] = useState({
@@ -12,6 +23,7 @@ export default function JoinClubPage() {
     countryCode: "+91",
     mobile: "",
     email: "",
+    dob: "",
     status: "",
     // School Details
     standard: "",
@@ -22,83 +34,193 @@ export default function JoinClubPage() {
     yearOfStudy: "",
     collegeName: "",
     collegeLocation: "",
-    // Professional Details
+    // Professional / Other Details
     organizationName: "",
     role: "",
     address: "",
     purpose: "",
   });
 
+  const [guardian, setGuardian] = useState<GuardianFormState>({
+    name: "",
+    relation: "",
+    mobile: "",
+    email: "",
+    consentAccepted: false,
+  });
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submissionNo, setSubmissionNo] = useState("");
   const [idempotencyKey, setIdempotencyKey] = useState("");
   const [error, setError] = useState("");
+  const submittingRef = useRef(false);
+
+  const dobValidation = formData.dob ? validateDob(formData.dob) : null;
+  const age = dobValidation?.isValid ? dobValidation.age : null;
+  const isMinor = formData.status === "school" || (age !== null && age < 18);
+  const todayIso = new Date().toISOString().split("T")[0];
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (submittingRef.current || isSubmitting || isSuccess) return;
+
     setError("");
+
+    const cleanMobile = formData.mobile.replace(/\D/g, "");
+    if (!cleanMobile || cleanMobile.length !== 10) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    const dobCheck = validateDob(formData.dob);
+    if (!dobCheck.isValid || dobCheck.age === null) {
+      setError(dobCheck.error || "Please enter a valid date of birth.");
+      return;
+    }
+
+    const statusLower = (formData.status || "").toLowerCase();
+    const institution =
+      statusLower === "school"
+        ? formData.schoolName.trim()
+        : statusLower === "college"
+          ? formData.collegeName.trim()
+          : formData.organizationName.trim();
+
+    if (!institution || institution.length < 2) {
+      setError("Please enter your school, college, or organization / institution name.");
+      return;
+    }
+
+    const applicantIsMinor = statusLower === "school" || dobCheck.age < 18;
+    let guardianPayload:
+      | {
+          name: string;
+          relation: string;
+          mobile: string;
+          email: string;
+          consentAccepted: true;
+          acceptedAt: string;
+        }
+      | undefined;
+
+    if (applicantIsMinor) {
+      const cleanGuardianMobile = guardian.mobile.replace(/\D/g, "");
+      if (!guardian.name.trim() || guardian.name.trim().length < 2) {
+        setError("Parent / guardian name is required for school students and applicants under 18.");
+        return;
+      }
+      if (!guardian.relation.trim() || guardian.relation.trim().length < 2) {
+        setError("Parent / guardian relationship is required.");
+        return;
+      }
+      if (!cleanGuardianMobile || cleanGuardianMobile.length !== 10) {
+        setError("Please enter a valid 10-digit parent / guardian mobile number.");
+        return;
+      }
+      if (!guardian.email.trim() || !guardian.email.includes("@")) {
+        setError("Please enter a valid parent / guardian email address.");
+        return;
+      }
+      if (!guardian.consentAccepted) {
+        setError("Parent / guardian consent is required for school students and applicants under 18.");
+        return;
+      }
+      guardianPayload = {
+        name: guardian.name.trim(),
+        relation: guardian.relation.trim(),
+        mobile: `+91 ${cleanGuardianMobile}`,
+        email: guardian.email.trim(),
+        consentAccepted: true,
+        acceptedAt: new Date().toISOString(),
+      };
+    }
+
+    if (!consentAccepted) {
+      setError("Please accept the Privacy Policy consent checkbox before submitting.");
+      return;
+    }
 
     const key = idempotencyKey || generateIdempotencyKey();
     if (!idempotencyKey) setIdempotencyKey(key);
 
+    submittingRef.current = true;
+    setIsSubmitting(true);
+
     try {
-      const cleanMobile = formData.mobile.replace(/\D/g, "");
-      if (!cleanMobile || cleanMobile.length !== 10) {
-        setError("Please enter a valid 10-digit mobile number.");
-        setIsSubmitting(false);
-        return;
-      }
+      const department =
+        statusLower === "college"
+          ? formData.department
+          : formData.role || undefined;
 
-      const statusLower = (formData.status || "").toLowerCase();
-      const institution = statusLower === "school" 
-        ? formData.schoolName 
-        : statusLower === "college" 
-          ? formData.collegeName 
-          : formData.organizationName;
+      const year =
+        statusLower === "school"
+          ? formData.standard
+          : statusLower === "college"
+            ? formData.yearOfStudy
+            : undefined;
 
-      const department = statusLower === "college" 
-        ? formData.department 
-        : formData.role || undefined;
+      const city =
+        statusLower === "school"
+          ? formData.schoolLocation
+          : statusLower === "college"
+            ? formData.collegeLocation
+            : formData.address;
 
-      const year = statusLower === "school" 
-        ? formData.standard 
-        : statusLower === "college" 
-          ? formData.yearOfStudy 
-          : undefined;
+      const acceptedAt = new Date().toISOString();
+      const complianceSummary = buildComplianceSummary({
+        dob: formData.dob,
+        isMinor: applicantIsMinor,
+        consentVersion: PRIVACY_POLICY_VERSION,
+        marketingOptIn,
+        language: "en+ta",
+        guardian: guardianPayload || null,
+      });
 
-      const city = statusLower === "school"
-        ? formData.schoolLocation
-        : statusLower === "college"
-          ? formData.collegeLocation
-          : formData.address;
+      const baseMessage = `Applicant Status: ${formData.status || "Not specified"} | Purpose / Notes: ${formData.purpose || "General membership application"}`;
 
       const result = await submitPublicForm({
         type: "CLUB_REGISTRATION",
         idempotencyKey: key,
         payload: {
-          name: formData.name,
+          name: formData.name.trim(),
           mobile: `${formData.countryCode} ${cleanMobile}`,
-          email: formData.email,
-          institution: institution || undefined,
+          email: formData.email.trim(),
+          institution,
           department: department || undefined,
           year: year || undefined,
           city: city || undefined,
           interests: formData.purpose ? [formData.purpose] : undefined,
-          message: `Applicant Status: ${formData.status || "Not specified"} | Purpose / Notes: ${formData.purpose || "General membership application"}`
-        }
+          message: `${baseMessage} | ${complianceSummary}`,
+          dob: formData.dob,
+          isMinor: applicantIsMinor,
+          consent: {
+            accepted: true,
+            version: PRIVACY_POLICY_VERSION,
+            acceptedAt,
+            marketingOptIn,
+            language: "en+ta",
+          },
+          guardian: guardianPayload,
+        },
       });
 
       setSubmissionNo(result.submissionNo);
       setIsSuccess(true);
+      setIdempotencyKey("");
       trackMarketingEvent("club_join", {
         applicantStatus: formData.status || "not_specified",
         submissionNo: result.submissionNo,
       });
     } catch (err: any) {
+      if (err.code === "IDEMPOTENCY_KEY_REUSE") {
+        setIdempotencyKey("");
+      }
       setError(err.message || "Something went wrong. Please try again.");
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -150,13 +272,35 @@ export default function JoinClubPage() {
                   onClick={() => {
                     setIsSuccess(false);
                     setSubmissionNo("");
+                    setError("");
                     setIdempotencyKey(generateIdempotencyKey());
-                    setFormData({ 
-                      name: "", countryCode: "+91", mobile: "", email: "", status: "", 
-                      standard: "", schoolName: "", schoolLocation: "",
-                      department: "", yearOfStudy: "", collegeName: "", collegeLocation: "",
-                      organizationName: "", role: "",
-                      address: "", purpose: "" 
+                    setConsentAccepted(false);
+                    setMarketingOptIn(false);
+                    setGuardian({
+                      name: "",
+                      relation: "",
+                      mobile: "",
+                      email: "",
+                      consentAccepted: false,
+                    });
+                    setFormData({
+                      name: "",
+                      countryCode: "+91",
+                      mobile: "",
+                      email: "",
+                      dob: "",
+                      status: "",
+                      standard: "",
+                      schoolName: "",
+                      schoolLocation: "",
+                      department: "",
+                      yearOfStudy: "",
+                      collegeName: "",
+                      collegeLocation: "",
+                      organizationName: "",
+                      role: "",
+                      address: "",
+                      purpose: "",
                     });
                   }}
                   className="mt-6 text-xs font-black uppercase text-[#FF6B00] hover:text-[#111111] transition-colors underline underline-offset-4 tracking-widest"
@@ -226,19 +370,34 @@ export default function JoinClubPage() {
                   </div>
                 </div>
 
-                {/* Email */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email Address *</label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="form-input"
-                    placeholder="name@email.com"
-                  />
+                {/* Email & Date of Birth */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="email" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email Address *</label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      name="email" 
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="form-input"
+                      placeholder="name@email.com"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="dob" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Date of Birth *</label>
+                    <input
+                      type="date"
+                      id="dob"
+                      name="dob"
+                      required
+                      max={todayIso}
+                      value={formData.dob}
+                      onChange={handleChange}
+                      className="form-input"
+                    />
+                  </div>
                 </div>
 
                 {/* Status Dropdown */}
@@ -300,19 +459,57 @@ export default function JoinClubPage() {
                   </div>
                 )}
 
-                {/* Conditional Fields: Professional */}
-                {formData.status === "professional" && (
+                {/* Conditional Fields: Working Professional or Other */}
+                {(formData.status === "professional" || formData.status === "other") && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in slide-in-from-top-4 duration-300">
                     <div className="flex flex-col gap-2">
-                      <label htmlFor="organizationName" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Organization Name *</label>
-                      <input type="text" id="organizationName" name="organizationName" required value={formData.organizationName} onChange={handleChange} className="form-input" placeholder="e.g. TCS / LMW" />
+                      <label htmlFor="organizationName" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                        Organization / Institution *
+                      </label>
+                      <input
+                        type="text"
+                        id="organizationName"
+                        name="organizationName"
+                        required
+                        value={formData.organizationName}
+                        onChange={handleChange}
+                        className="form-input"
+                        placeholder={
+                          formData.status === "professional"
+                            ? "e.g. TCS / LMW"
+                            : "e.g. Independent Maker / Institution"
+                        }
+                      />
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label htmlFor="role" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Current Role *</label>
-                      <input type="text" id="role" name="role" required value={formData.role} onChange={handleChange} className="form-input" placeholder="e.g. Design Engineer" />
+                      <label htmlFor="role" className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                        {formData.status === "professional" ? "Current Role *" : "Current Role / Focus (Optional)"}
+                      </label>
+                      <input
+                        type="text"
+                        id="role"
+                        name="role"
+                        required={formData.status === "professional"}
+                        value={formData.role}
+                        onChange={handleChange}
+                        className="form-input"
+                        placeholder={formData.status === "professional" ? "e.g. Design Engineer" : "e.g. Hobbyist / Researcher"}
+                      />
                     </div>
                   </div>
                 )}
+
+                {/* Parent / Guardian Section (School Student OR age < 18) */}
+                <GuardianSection
+                  visible={isMinor}
+                  noteText="We will contact the parent/guardian to confirm membership."
+                  consentLabelEn="I am the parent/guardian and I consent to my child joining the Tamizh Robotics Club and to the storage of these details."
+                  consentLabelTa="நான் பெற்றோர் / பாதுகாவலர் ஆவேன்; எனது குழந்தை தமிழ் ரோபாட்டிக்ஸ் கிளப்பில் சேர்வதற்கும், இந்த விவரங்களைச் சேமிப்பதற்கும் நான் சம்மதிக்கிறேன்."
+                  guardian={guardian}
+                  onChange={setGuardian}
+                  inputClassName="form-input"
+                  labelClassName="text-[10px] font-black text-gray-500 uppercase tracking-widest"
+                />
 
                 {/* Address */}
                 <div className="flex flex-col gap-2">
@@ -343,6 +540,15 @@ export default function JoinClubPage() {
                     placeholder="Why do you want to join? (e.g. To build combat bots, learn IoT, compete in college fests...)"
                   />
                 </div>
+
+                {/* Data Consent & Marketing Opt-In */}
+                <DataConsentSection
+                  idPrefix="club"
+                  consentAccepted={consentAccepted}
+                  marketingOptIn={marketingOptIn}
+                  onConsentChange={setConsentAccepted}
+                  onMarketingChange={setMarketingOptIn}
+                />
 
                 {/* Submit Button */}
                 <div className="pt-6 flex flex-col sm:flex-row gap-6 items-center justify-between border-t border-slate-200 mt-2">

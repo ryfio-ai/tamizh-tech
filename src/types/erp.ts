@@ -14,6 +14,23 @@ export interface AttachmentMetadata {
   createdAt?: string;
 }
 
+export interface ConsentMetadata {
+  accepted: true;
+  version: string;
+  acceptedAt: string;
+  marketingOptIn: boolean;
+  language: "en" | "ta" | "en+ta";
+}
+
+export interface GuardianDetails {
+  name: string;
+  relation: string;
+  mobile: string;
+  email: string;
+  consentAccepted: true;
+  acceptedAt: string;
+}
+
 export interface RFQPayload {
   name: string;
   mobile?: string;
@@ -54,6 +71,11 @@ export interface CareerPayload {
   location?: string;
   coverMessage?: string;
   attachmentMetadata?: AttachmentMetadata;
+  dob?: string;
+  isMinor?: boolean;
+  resumeLink?: string;
+  consent?: ConsentMetadata;
+  guardian?: GuardianDetails;
 }
 
 export interface ClubRegistrationPayload {
@@ -67,6 +89,11 @@ export interface ClubRegistrationPayload {
   state?: string;
   interests?: string[];
   message?: string;
+  dob?: string;
+  isMinor?: boolean;
+  resumeLink?: string;
+  consent?: ConsentMetadata;
+  guardian?: GuardianDetails;
 }
 
 export type SubmissionPayloadMap = {
@@ -92,7 +119,8 @@ export interface SubmissionResponse {
 
 export interface UploadResponse {
   success: boolean;
-  storageKey: string;
+  attachment?: AttachmentMetadata;
+  storageKey?: string;
   metadata?: AttachmentMetadata;
   message?: string;
 }

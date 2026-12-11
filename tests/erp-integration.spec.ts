@@ -157,6 +157,7 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
     await page.locator('input[name="name"]').fill('Praveen Kumar');
     await page.locator('input[name="mobile"]').fill('9123456780');
     await page.locator('input[name="email"]').fill('praveen@example.com');
+    await page.locator('input[name="dob"]').fill('2004-06-15');
     await page.locator('select[name="status"]').selectOption('college');
     await page.locator('input[name="collegeName"]').fill('PSG College of Technology');
     await page.locator('input[name="department"]').fill('Robotics and Automation');
@@ -164,6 +165,7 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
     await page.locator('input[name="collegeLocation"]').fill('Coimbatore');
     await page.locator('textarea[name="address"]').fill('123 Cross Cut Road, Gandhipuram, Coimbatore 641012');
     await page.locator('textarea[name="purpose"]').fill('Interested in tournament combat robotics and IoT.');
+    await page.locator('#club-consent-required').check();
 
     const submitBtn = page.locator('button:has-text("Submit Application")');
     await submitBtn.click();
@@ -176,6 +178,11 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
     expect(capturedPayload.source).toBe('WEBSITE');
     expect(capturedPayload.payload.name).toBe('Praveen Kumar');
     expect(capturedPayload.payload.institution).toBe('PSG College of Technology');
+    expect(capturedPayload.payload.dob).toBe('2004-06-15');
+    expect(capturedPayload.payload.isMinor).toBe(false);
+    expect(capturedPayload.payload.consent.accepted).toBe(true);
+    expect(capturedPayload.payload.consent.version).toBe('2026-12-v1');
+    expect(capturedPayload.payload.consent.language).toBe('en+ta');
   });
 
 });

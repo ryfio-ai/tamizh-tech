@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Send,
   CheckCircle2,
@@ -17,10 +17,26 @@ import {
   AlertCircle,
   FileCheck,
   RotateCcw,
+  Link2,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { submitPublicForm, uploadCareerResume, generateIdempotencyKey, validateResumeFileLocally } from "@/lib/erpApi";
+import {
+  submitPublicForm,
+  uploadCareerResume,
+  generateIdempotencyKey,
+  validateResumeFileLocally,
+  validateResumeLink,
+  validateDob,
+  buildComplianceSummary,
+  PRIVACY_POLICY_VERSION,
+} from "@/lib/erpApi";
 import { AttachmentMetadata } from "@/types/erp";
+import {
+  DataConsentSection,
+  GuardianSection,
+  GuardianFormState,
+} from "@/components/forms/ComplianceFields";
 
 type CareerFormState =
   | "IDLE"
@@ -41,14 +57,27 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
     name: "",
     mobile: "",
     email: "",
+    dob: "",
     institution: "",
     department: "",
     graduationYear: "",
     areaOfInterest: selectedRole || DEFAULT_ROLE,
     linkedin: "",
+    resumeLink: "",
     message: "",
     honeypot: "",
   });
+
+  const [guardian, setGuardian] = useState<GuardianFormState>({
+    name: "",
+    relation: "",
+    mobile: "",
+    email: "",
+    consentAccepted: false,
+  });
+
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
 
   useEffect(() => {
     if (selectedRole) {
@@ -58,12 +87,19 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [attachmentMetadata, setAttachmentMetadata] = useState<AttachmentMetadata | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<number>(0);
   const [idempotencyKey, setIdempotencyKey] = useState<string>("");
+  const submittingRef = useRef(false);
 
   const [status, setStatus] = useState<CareerFormState>("IDLE");
   const [leadId, setLeadId] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const [resumeLinkError, setResumeLinkError] = useState("");
+
+  const dobValidation = formData.dob ? validateDob(formData.dob) : null;
+  const isMinor = Boolean(dobValidation?.isValid && dobValidation.age !== null && dobValidation.age < 18);
+  const todayIso = new Date().toISOString().split("T")[0];
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -71,13 +107,15 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
 
     setUploadError("");
     setErrorMsg("");
+    setUploadProgress(0);
 
     const localCheck = validateResumeFileLocally(file);
     if (!localCheck.isValid) {
-      setUploadError(localCheck.error || "Please select a valid PDF, DOC, or DOCX resume.");
+      setUploadError(localCheck.error || "Please select a valid PDF, DOC, or DOCX resume (max 5 MB).");
       setSelectedFile(null);
       setAttachmentMetadata(null);
       setStatus("ERROR");
+      e.target.value = "";
       return;
     }
 
@@ -92,16 +130,20 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
 
     // Automatically perform private upload to ERP
     setStatus("UPLOADING");
+    setUploadProgress(5);
     try {
       const metadata = await uploadCareerResume({
         file,
         idempotencyKey: activeKey,
+        onProgress: (pct) => setUploadProgress(pct),
       });
       setAttachmentMetadata(metadata);
+      setUploadProgress(100);
       setStatus("FILE_READY");
     } catch (err: any) {
       setUploadError(err.message || "We couldn't upload your resume. Please try again.");
       setAttachmentMetadata(null);
+      setUploadProgress(0);
       setStatus("ERROR");
     }
   };
@@ -110,6 +152,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
     if (!selectedFile) return;
     setUploadError("");
     setStatus("UPLOADING");
+    setUploadProgress(5);
 
     const activeKey = idempotencyKey || generateIdempotencyKey();
     if (!idempotencyKey) {
@@ -120,27 +163,113 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
       const metadata = await uploadCareerResume({
         file: selectedFile,
         idempotencyKey: activeKey,
+        onProgress: (pct) => setUploadProgress(pct),
       });
       setAttachmentMetadata(metadata);
+      setUploadProgress(100);
       setStatus("FILE_READY");
     } catch (err: any) {
       setUploadError(err.message || "We couldn't upload your resume. Please try again.");
+      setUploadProgress(0);
       setStatus("ERROR");
+    }
+  };
+
+  const handleClearFile = () => {
+    setSelectedFile(null);
+    setAttachmentMetadata(null);
+    setUploadError("");
+    setUploadProgress(0);
+    if (status === "FILE_READY" || status === "ERROR") {
+      setStatus("IDLE");
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === "SUBMITTING" || status === "UPLOADING") return;
+    if (submittingRef.current || status === "SUBMITTING" || status === "UPLOADING") return;
 
-    // Must have a valid uploaded resume before submitting
-    if (!attachmentMetadata) {
-      setErrorMsg("Please select and upload your resume (PDF/DOC/DOCX, max 5MB) before submitting.");
+    setErrorMsg("");
+    setResumeLinkError("");
+
+    const cleanMobile = formData.mobile.replace(/\D/g, "");
+    if (!cleanMobile || cleanMobile.length !== 10) {
+      setErrorMsg("Please enter a valid 10-digit mobile number.");
       return;
     }
 
+    const dobCheck = validateDob(formData.dob);
+    if (!dobCheck.isValid || dobCheck.age === null) {
+      setErrorMsg(dobCheck.error || "Please enter a valid date of birth.");
+      return;
+    }
+
+    const linkCheck = validateResumeLink(formData.resumeLink);
+    if (!linkCheck.isValid) {
+      setResumeLinkError(linkCheck.error || "Please enter a valid https:// resume link.");
+      setErrorMsg(linkCheck.error || "Please fix the resume link.");
+      return;
+    }
+
+    // Must have either an uploaded resume or a valid fallback https:// resume link
+    if (!attachmentMetadata && !linkCheck.normalized) {
+      setErrorMsg(
+        "Please upload your resume (PDF/DOC/DOCX, max 5MB) or provide a valid https:// resume link before submitting."
+      );
+      return;
+    }
+
+    const applicantIsMinor = dobCheck.age < 18;
+    let guardianPayload:
+      | {
+          name: string;
+          relation: string;
+          mobile: string;
+          email: string;
+          consentAccepted: true;
+          acceptedAt: string;
+        }
+      | undefined;
+
+    if (applicantIsMinor) {
+      const cleanGuardianMobile = guardian.mobile.replace(/\D/g, "");
+      if (!guardian.name.trim() || guardian.name.trim().length < 2) {
+        setErrorMsg("Parent / guardian name is required for applicants under 18.");
+        return;
+      }
+      if (!guardian.relation.trim() || guardian.relation.trim().length < 2) {
+        setErrorMsg("Parent / guardian relationship is required for applicants under 18.");
+        return;
+      }
+      if (!cleanGuardianMobile || cleanGuardianMobile.length !== 10) {
+        setErrorMsg("Please enter a valid 10-digit parent / guardian mobile number.");
+        return;
+      }
+      if (!guardian.email.trim() || !guardian.email.includes("@")) {
+        setErrorMsg("Please enter a valid parent / guardian email address.");
+        return;
+      }
+      if (!guardian.consentAccepted) {
+        setErrorMsg("Parent / guardian consent is required for applicants under 18.");
+        return;
+      }
+      guardianPayload = {
+        name: guardian.name.trim(),
+        relation: guardian.relation.trim(),
+        mobile: `+91 ${cleanGuardianMobile}`,
+        email: guardian.email.trim(),
+        consentAccepted: true,
+        acceptedAt: new Date().toISOString(),
+      };
+    }
+
+    if (!consentAccepted) {
+      setErrorMsg("Please accept the Privacy Policy consent checkbox before submitting.");
+      return;
+    }
+
+    submittingRef.current = true;
     setStatus("SUBMITTING");
-    setErrorMsg("");
 
     try {
       const activeKey = idempotencyKey || generateIdempotencyKey();
@@ -148,16 +277,21 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
         setIdempotencyKey(activeKey);
       }
 
-      const cleanMobile = formData.mobile.replace(/\D/g, "");
-      if (!cleanMobile || cleanMobile.length !== 10) {
-        setErrorMsg("Please enter a valid 10-digit mobile number.");
-        setStatus("IDLE");
-        return;
-      }
+      const acceptedAt = new Date().toISOString();
+      const complianceSummary = buildComplianceSummary({
+        dob: formData.dob,
+        isMinor: applicantIsMinor,
+        consentVersion: PRIVACY_POLICY_VERSION,
+        marketingOptIn,
+        language: "en+ta",
+        guardian: guardianPayload || null,
+        resumeLink: linkCheck.normalized,
+      });
 
       const notesArr = [];
-      if (formData.message) notesArr.push(formData.message);
-      if (formData.linkedin) notesArr.push(`LinkedIn: ${formData.linkedin}`);
+      if (formData.message.trim()) notesArr.push(formData.message.trim());
+      if (formData.linkedin.trim()) notesArr.push(`LinkedIn: ${formData.linkedin.trim()}`);
+      notesArr.push(complianceSummary);
 
       const result = await submitPublicForm({
         type: "CAREER",
@@ -170,8 +304,19 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
           qualification: formData.department || undefined,
           experience: formData.graduationYear ? `Class of ${formData.graduationYear}` : undefined,
           location: formData.institution || undefined,
-          coverMessage: notesArr.length > 0 ? notesArr.join(" | ") : undefined,
-          attachmentMetadata,
+          coverMessage: notesArr.join(" | "),
+          attachmentMetadata: attachmentMetadata || undefined,
+          dob: formData.dob,
+          isMinor: applicantIsMinor,
+          resumeLink: linkCheck.normalized,
+          consent: {
+            accepted: true,
+            version: PRIVACY_POLICY_VERSION,
+            acceptedAt,
+            marketingOptIn,
+            language: "en+ta",
+          },
+          guardian: guardianPayload,
         },
       });
 
@@ -184,6 +329,8 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
       }
       setStatus("ERROR");
       setErrorMsg(err.message || "We couldn't submit your application right now. Please try again.");
+    } finally {
+      submittingRef.current = false;
     }
   };
 
@@ -216,16 +363,31 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
               setLeadId("");
               setSelectedFile(null);
               setAttachmentMetadata(null);
+              setUploadProgress(0);
+              setUploadError("");
+              setResumeLinkError("");
+              setErrorMsg("");
               setIdempotencyKey("");
+              setConsentAccepted(false);
+              setMarketingOptIn(false);
+              setGuardian({
+                name: "",
+                relation: "",
+                mobile: "",
+                email: "",
+                consentAccepted: false,
+              });
               setFormData({
                 name: "",
                 mobile: "",
                 email: "",
+                dob: "",
                 institution: "",
                 department: "",
                 graduationYear: "",
                 areaOfInterest: selectedRole || DEFAULT_ROLE,
                 linkedin: "",
+                resumeLink: "",
                 message: "",
                 honeypot: "",
               });
@@ -310,18 +472,38 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
         </div>
       </div>
 
-      {/* Row 2: Email & LinkedIn */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* Row 2: Email, DOB & LinkedIn */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div>
           <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
             <Mail className="w-3 h-3 text-accent" /> Email Address *
           </label>
           <input
             type="email"
+            name="email"
             required
             placeholder="anand@example.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="career-dob"
+            className="text-[10px] font-bold text-text-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5"
+          >
+            <Calendar className="w-3 h-3 text-accent" /> Date of Birth *
+          </label>
+          <input
+            id="career-dob"
+            type="date"
+            name="dob"
+            required
+            max={todayIso}
+            value={formData.dob}
+            onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
             className={inputClass}
           />
         </div>
@@ -332,6 +514,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
           </label>
           <input
             type="url"
+            name="linkedin"
             placeholder="https://linkedin.com/in/..."
             value={formData.linkedin}
             onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
@@ -339,6 +522,18 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
           />
         </div>
       </div>
+
+      {/* Guardian section (only when age < 18) */}
+      <GuardianSection
+        visible={isMinor}
+        noteText="We will contact the parent/guardian to confirm this application."
+        consentLabelEn="I am the parent/guardian and I consent to my child applying to Tamizh Tech Robotics Company and to the storage of these details."
+        consentLabelTa="நான் பெற்றோர் / பாதுகாவலர் ஆவேன்; எனது குழந்தை தமிழ் டெக் ரோபாட்டிக்ஸ் நிறுவனத்திற்கு விண்ணப்பிப்பதற்கும், இந்த விவரங்களைச் சேமிப்பதற்கும் நான் சம்மதிக்கிறேன்."
+        guardian={guardian}
+        onChange={setGuardian}
+        inputClassName={inputClass}
+        labelClassName="text-[10px] font-bold text-text-muted uppercase tracking-wider block mb-1"
+      />
 
       {/* Row 3: College, Dept & Grad Year */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -419,7 +614,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
             <Upload className="w-3 h-3 text-accent" /> Resume Upload (PDF / DOC / DOCX, max 5MB) *
           </label>
           <span className="text-[9px] text-text-muted block mb-1.5 font-medium">
-            Directly uploaded to our secure private candidate repository.
+            Directly uploaded to our secure private candidate repository (or provide an https:// link below).
           </span>
 
           <div className="relative">
@@ -446,10 +641,21 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
             )}
 
             {status === "UPLOADING" && (
-              <div className="flex items-center gap-3 border border-orange-200 bg-orange-50 rounded-xl px-4 py-3">
-                <Loader2 className="w-4 h-4 text-accent animate-spin shrink-0" />
-                <div className="text-xs font-semibold text-slate-700">
-                  <span>Uploading resume securely...</span>
+              <div className="border border-orange-200 bg-orange-50 rounded-xl px-4 py-3 space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <Loader2 className="w-4 h-4 text-accent animate-spin shrink-0" />
+                    <span>Uploading resume securely...</span>
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-[#FF6A00]">
+                    {uploadProgress}%
+                  </span>
+                </div>
+                <div className="w-full h-1.5 bg-orange-200/70 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#FF6A00] transition-all duration-150"
+                    style={{ width: `${uploadProgress}%` }}
+                  />
                 </div>
               </div>
             )}
@@ -465,23 +671,34 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
                     ({Math.round(attachmentMetadata.size / 1024)} KB)
                   </span>
                 </div>
-                <label
-                  htmlFor="resume-file-input"
-                  className="text-[11px] font-bold text-accent hover:underline cursor-pointer ml-2 shrink-0 flex items-center gap-1"
-                >
-                  <RotateCcw className="w-3 h-3" /> Change
-                </label>
+                <div className="flex items-center gap-2 ml-2 shrink-0">
+                  <label
+                    htmlFor="resume-file-input"
+                    className="text-[11px] font-bold text-accent hover:underline cursor-pointer flex items-center gap-1"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Change
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleClearFile}
+                    className="text-slate-400 hover:text-red-600 cursor-pointer"
+                    aria-label="Remove uploaded resume"
+                    title="Remove uploaded resume"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             )}
 
             {uploadError && (
-              <div className="mt-2 text-[11px] font-bold text-red-600 flex items-center justify-between">
+              <div className="mt-2 text-[11px] font-bold text-red-600 flex items-center justify-between gap-2">
                 <span>{uploadError}</span>
                 {selectedFile && (
                   <button
                     type="button"
                     onClick={handleRetryUpload}
-                    className="underline text-accent hover:text-accent-hover text-[10px] cursor-pointer"
+                    className="underline text-accent hover:text-accent-hover text-[10px] cursor-pointer shrink-0"
                   >
                     Retry Upload
                   </button>
@@ -490,6 +707,37 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
             )}
           </div>
         </div>
+      </div>
+
+      {/* Optional Resume Link Fallback */}
+      <div>
+        <label
+          htmlFor="career-resume-link"
+          className="text-[10px] font-bold text-text-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5"
+        >
+          <Link2 className="w-3 h-3 text-accent" /> Resume Link (Optional Fallback — https:// only)
+        </label>
+        <input
+          id="career-resume-link"
+          type="url"
+          name="resumeLink"
+          placeholder="https://drive.google.com/file/d/... (optional if file uploaded above)"
+          value={formData.resumeLink}
+          onChange={(e) => {
+            const val = e.target.value;
+            setFormData({ ...formData, resumeLink: val });
+            if (val.trim()) {
+              const check = validateResumeLink(val);
+              setResumeLinkError(check.isValid ? "" : check.error || "");
+            } else {
+              setResumeLinkError("");
+            }
+          }}
+          className={inputClass}
+        />
+        {resumeLinkError && (
+          <p className="mt-1.5 text-[11px] font-bold text-red-600">{resumeLinkError}</p>
+        )}
       </div>
 
       {/* Row 5: Key Projects / Skills */}
@@ -505,6 +753,15 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
           className={`${inputClass} resize-none`}
         />
       </div>
+
+      {/* Data Consent & Marketing Opt-In */}
+      <DataConsentSection
+        idPrefix="career"
+        consentAccepted={consentAccepted}
+        marketingOptIn={marketingOptIn}
+        onConsentChange={setConsentAccepted}
+        onMarketingChange={setMarketingOptIn}
+      />
 
       {/* Submit Button */}
       <div className="pt-2">

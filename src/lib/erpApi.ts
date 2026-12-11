@@ -25,6 +25,23 @@ const UPLOADS_ENDPOINT = `${ERP_BASE_URL}/api/public/v1/uploads`;
 const DEFAULT_TIMEOUT_MS = 25000;
 const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
+const ALLOWED_RESUME_MIME_TYPES = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+];
+
+export const PRIVACY_POLICY_VERSION = "2026-12-v1";
+
+function inferMimeTypeFromFileName(fileName: string): string | null {
+  const lower = fileName.toLowerCase();
+  if (lower.endsWith(".pdf")) return "application/pdf";
+  if (lower.endsWith(".doc")) return "application/msword";
+  if (lower.endsWith(".docx")) {
+    return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  }
+  return null;
+}
 
 /**
  * Generate a cryptographically secure UUIDv4 for submission idempotency.
@@ -48,6 +65,10 @@ export function validateResumeFileLocally(file: File): { isValid: boolean; error
     return { isValid: false, error: "Please select a resume file to upload." };
   }
 
+  if (file.size <= 0) {
+    return { isValid: false, error: "Selected file is empty. Please choose a valid PDF, DOC, or DOCX file." };
+  }
+
   if (file.size > MAX_RESUME_SIZE_BYTES) {
     return {
       isValid: false,
@@ -60,11 +81,130 @@ export function validateResumeFileLocally(file: File): { isValid: boolean; error
   if (!hasValidExt) {
     return {
       isValid: false,
-      error: "Invalid file type. Please upload a PDF, DOC, or DOCX document.",
+      error: "Invalid file type. Please upload a PDF, DOC, or DOCX document (max 5 MB).",
+    };
+  }
+
+  if (file.type && file.type !== "application/octet-stream" && !ALLOWED_RESUME_MIME_TYPES.includes(file.type)) {
+    return {
+      isValid: false,
+      error: "Invalid file format detected. Only PDF, DOC, or DOCX documents are allowed.",
     };
   }
 
   return { isValid: true };
+}
+
+/**
+ * Validates an optional fallback resume URL.
+ * Requires https:// and rejects browser-local, extension, or LinkedIn feed/post URLs.
+ */
+export function validateResumeLink(rawUrl: string): { isValid: boolean; normalized?: string; error?: string } {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return { isValid: true, normalized: undefined };
+  }
+
+  const lower = trimmed.toLowerCase();
+  if (lower.startsWith("chrome-extension://") || lower.startsWith("file://")) {
+    return {
+      isValid: false,
+      error: "Browser extension (chrome-extension://) and local (file://) URLs cannot be opened. Please upload your file or paste an https:// link.",
+    };
+  }
+
+  if (!lower.startsWith("https://")) {
+    return {
+      isValid: false,
+      error: "Resume link must start with https://.",
+    };
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    const path = parsed.pathname.toLowerCase();
+    const isLinkedIn = host === "linkedin.com" || host.endsWith(".linkedin.com");
+    if (isLinkedIn && (path.startsWith("/feed") || path.startsWith("/posts") || path.startsWith("/pulse"))) {
+      return {
+        isValid: false,
+        error: "LinkedIn feed or post URLs are not valid resume links. Please upload your resume or paste a direct https:// resume link.",
+      };
+    }
+    return { isValid: true, normalized: parsed.toString() };
+  } catch {
+    return {
+      isValid: false,
+      error: "Please enter a valid https:// resume link.",
+    };
+  }
+}
+
+/**
+ * Calculates age in whole years from an ISO YYYY-MM-DD date string.
+ */
+export function calculateAgeFromDob(dob: string): number | null {
+  if (!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
+  const [yearStr, monthStr, dayStr] = dob.split("-");
+  const year = Number(yearStr);
+  const month = Number(monthStr);
+  const day = Number(dayStr);
+
+  const birthDate = new Date(year, month - 1, day);
+  if (
+    Number.isNaN(birthDate.getTime()) ||
+    birthDate.getFullYear() !== year ||
+    birthDate.getMonth() !== month - 1 ||
+    birthDate.getDate() !== day
+  ) {
+    return null;
+  }
+
+  const today = new Date();
+  if (birthDate > today) return null;
+
+  let age = today.getFullYear() - year;
+  const monthDiff = today.getMonth() - (month - 1);
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < day)) {
+    age--;
+  }
+  return age;
+}
+
+export function validateDob(dob: string): { isValid: boolean; age: number | null; error?: string } {
+  const trimmed = (dob || "").trim();
+  if (!trimmed) {
+    return { isValid: false, age: null, error: "Date of birth is required." };
+  }
+  const age = calculateAgeFromDob(trimmed);
+  if (age === null || age < 4 || age > 110) {
+    return { isValid: false, age: null, error: "Please enter a valid date of birth." };
+  }
+  return { isValid: true, age };
+}
+
+export function buildComplianceSummary(params: {
+  dob: string;
+  isMinor: boolean;
+  consentVersion: string;
+  marketingOptIn: boolean;
+  language: string;
+  guardian?: { name: string; relation: string; mobile: string; email: string } | null;
+  resumeLink?: string;
+}): string {
+  const parts = [
+    `Consent: ${params.consentVersion} (${params.language}, Marketing: ${params.marketingOptIn ? "Yes" : "No"})`,
+    `DOB: ${params.dob} (${params.isMinor ? "Minor" : "Adult"})`,
+  ];
+  if (params.guardian) {
+    parts.push(
+      `Guardian: ${params.guardian.name} (${params.guardian.relation}, ${params.guardian.mobile}, ${params.guardian.email})`
+    );
+  }
+  if (params.resumeLink) {
+    parts.push(`Resume link: ${params.resumeLink}`);
+  }
+  return parts.join(" | ");
 }
 
 export interface EmailAttachmentPayload {
@@ -229,8 +369,9 @@ export async function uploadCareerResume(params: {
   file: File;
   idempotencyKey: string;
   timeoutMs?: number;
+  onProgress?: (percent: number) => void;
 }): Promise<AttachmentMetadata> {
-  const { file, idempotencyKey, timeoutMs = 45000 } = params;
+  const { file, idempotencyKey, timeoutMs = 45000, onProgress } = params;
 
   // Local pre-validation
   const localCheck = validateResumeFileLocally(file);
@@ -238,86 +379,89 @@ export async function uploadCareerResume(params: {
     throw new ERPApiError(localCheck.error || "Invalid file.", 400);
   }
 
+  const inferredMime = inferMimeTypeFromFileName(file.name);
+  const uploadFile =
+    (!file.type || file.type === "application/octet-stream") && inferredMime
+      ? new File([file], file.name, { type: inferredMime })
+      : file;
+
   const formData = new FormData();
-  formData.append("file", file);
+  formData.append("file", uploadFile);
   formData.append("idempotencyKey", idempotencyKey);
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const res = await fetch(UPLOADS_ENDPOINT, {
-      method: "POST",
-      body: formData,
-      signal: controller.signal,
-    });
-
-    clearTimeout(timer);
-
-    let data: UploadResponse | any = null;
-    try {
-      data = await res.json();
-    } catch {
-      // Non-JSON response
+  return new Promise<AttachmentMetadata>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", UPLOADS_ENDPOINT, true);
+    xhr.timeout = timeoutMs;
+    if (idempotencyKey) {
+      xhr.setRequestHeader("x-idempotency-key", idempotencyKey);
     }
 
-    if (res.ok && data?.success) {
-      const metadata = data.metadata || {
-        storageKey: data.storageKey,
-        fileName: file.name,
-        mimeType: file.type || "application/pdf",
-        size: file.size,
-      };
+    xhr.upload.onprogress = (event) => {
+      if (onProgress && event.lengthComputable && event.total > 0) {
+        const percent = Math.min(99, Math.max(1, Math.round((event.loaded / event.total) * 100)));
+        onProgress(percent);
+      }
+    };
 
-      if (!metadata.storageKey) {
-        throw new ERPApiError("Upload succeeded but storage identifier was missing.", 500);
+    xhr.onload = () => {
+      let data: UploadResponse | any = null;
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        // Non-JSON response
       }
 
-      return metadata;
-    }
+      if (xhr.status >= 200 && xhr.status < 300 && data?.success) {
+        const rawAttachment = data.attachment ?? data.metadata;
+        const metadata: AttachmentMetadata = rawAttachment || {
+          storageKey: data.storageKey,
+          fileName: uploadFile.name,
+          mimeType: uploadFile.type || inferredMime || "application/pdf",
+          size: uploadFile.size,
+        };
 
-    if (res.status === 413) {
-      throw new ERPApiError(
-        "Your resume is too large. Please upload a file smaller than 5MB.",
-        413
-      );
-    }
+        if (!metadata?.storageKey) {
+          reject(new ERPApiError("Upload succeeded but storage identifier was missing.", 500));
+          return;
+        }
 
-    if (res.status === 429) {
-      throw new ERPApiError(
-        "Too many upload attempts. Please wait a moment and try again.",
-        429
-      );
-    }
+        if (onProgress) onProgress(100);
+        resolve(metadata);
+        return;
+      }
 
-    if (res.status === 400) {
-      throw new ERPApiError(
-        data?.error || "We couldn't upload your resume. Please check file format and try again.",
-        400
-      );
-    }
+      if (xhr.status === 413) {
+        reject(new ERPApiError("Your resume is too large. Please upload a file smaller than 5MB.", 413));
+        return;
+      }
 
-    throw new ERPApiError(
-      data?.error || "We couldn't upload your resume. Please try again.",
-      res.status
-    );
-  } catch (err: any) {
-    clearTimeout(timer);
+      if (xhr.status === 429) {
+        reject(new ERPApiError("Too many upload attempts. Please wait a moment and try again.", 429));
+        return;
+      }
 
-    if (err instanceof ERPApiError) {
-      throw err;
-    }
+      if (xhr.status === 400) {
+        reject(
+          new ERPApiError(
+            data?.error || "We couldn't upload your resume. Please check file format and try again.",
+            400
+          )
+        );
+        return;
+      }
 
-    if (err.name === "AbortError") {
-      throw new ERPApiError(
-        "Resume upload timed out. Please check your connection and try again.",
-        408
-      );
-    }
+      reject(new ERPApiError(data?.error || "We couldn't upload your resume. Please try again.", xhr.status));
+    };
 
-    throw new ERPApiError(
-      "We couldn't upload your resume. Please try again.",
-      0
-    );
-  }
+    xhr.ontimeout = () => {
+      reject(new ERPApiError("Resume upload timed out. Please check your connection and try again.", 408));
+    };
+
+    xhr.onerror = () => {
+      reject(new ERPApiError("We couldn't upload your resume. Please try again.", 0));
+    };
+
+    xhr.send(formData);
+  });
 }
