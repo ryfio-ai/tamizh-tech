@@ -108,6 +108,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })(window,document,'script','dataLayer','GTM-W4R5BHLW');`}
         </Script>
         {/* End Google Tag Manager */}
+        {/* Ahrefs Web Analytics */}
+        <script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="Pt4/IjwoF3VLv6xyMqg/QQ"
+          async
+        />
         <meta name="theme-color" content="#FFFFFF" />
         <GlobalSiteGraphSchema />
       </head>
