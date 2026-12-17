@@ -42,3 +42,8 @@ build
 test-results/
 playwright-report/
 scratch/
+
+# cloudflare / open-next
+.open-next/
+.wrangler/
+.dev.vars

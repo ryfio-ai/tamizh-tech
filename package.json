@@ -1,11 +1,14 @@
 {
-  "name": "tt",
+  "name": "tamizh-tech",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "next build --webpack && opennextjs-cloudflare build --skipNextBuild",
+    "build:next": "next build --webpack",
     "start": "next start",
+    "preview": "opennextjs-cloudflare build --skipNextBuild && opennextjs-cloudflare preview",
+    "deploy": "next build --webpack && opennextjs-cloudflare build --skipNextBuild && opennextjs-cloudflare deploy",
     "lint": "tsc --noEmit",
     "test:e2e": "playwright test"
   },
@@ -41,6 +44,7 @@
     "tailwind-merge": "^2.3.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.1",
     "@playwright/test": "^1.50.0",
     "@types/lodash": "^4.17.0",
     "@types/matter-js": "^0.19.6",
@@ -52,6 +56,7 @@
     "eslint-config-next": "^16.1.7",
     "postcss": "^8",
     "tailwindcss": "^4.3.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.175.0"
   }
 }
