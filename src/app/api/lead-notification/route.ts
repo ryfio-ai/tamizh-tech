@@ -164,10 +164,23 @@ export async function POST(req: Request) {
 
     const emailResponse = await resend.emails.send(emailOptions);
 
+    if (emailResponse?.error) {
+      console.error("[LEAD_NOTIFICATION_RESEND_ERROR]", emailResponse.error);
+      return NextResponse.json(
+        {
+          success: false,
+          emailSent: false,
+          error: emailResponse.error.message || "Resend rejected email delivery.",
+          details: emailResponse.error,
+        },
+        { status: 502 }
+      );
+    }
+
     return NextResponse.json({
       success: true,
       emailSent: true,
-      data: emailResponse,
+      data: emailResponse?.data || emailResponse,
     });
   } catch (error: any) {
     console.error("[LEAD_NOTIFICATION_ERROR]", error);

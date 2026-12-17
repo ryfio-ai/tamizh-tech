@@ -19,8 +19,8 @@ import {
 export const ERP_BASE_URL =
   process.env.NEXT_PUBLIC_ERP_API_BASE_URL || "https://tamizhtech-erp.vercel.app";
 
-const SUBMISSIONS_ENDPOINT = `${ERP_BASE_URL}/api/public/v1/submissions`;
-const UPLOADS_ENDPOINT = `${ERP_BASE_URL}/api/public/v1/uploads`;
+const SUBMISSIONS_ENDPOINT = "/api/public-submit";
+const UPLOADS_ENDPOINT = "/api/public-upload";
 
 const DEFAULT_TIMEOUT_MS = 25000;
 const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
@@ -265,14 +265,14 @@ export async function submitPublicForm<T extends SubmissionType>(params: {
         );
       }
 
-      // Asynchronously trigger multi-recipient instant email notification (non-blocking)
+      // Trigger multi-recipient email notification (awaited non-fatally so attachments finish sending)
       try {
         const sourcePage = typeof window !== "undefined" ? window.location.href : "Website Direct";
         const emailPayload =
           emailAttachments && emailAttachments.length > 0
             ? { ...payload, attachments: emailAttachments }
             : payload;
-        fetch("/api/lead-notification", {
+        const emailRes = await fetch("/api/lead-notification", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -282,11 +282,12 @@ export async function submitPublicForm<T extends SubmissionType>(params: {
             timestamp: new Date().toISOString(),
             sourcePage,
           }),
-        }).catch((err) => {
-          console.warn("[LEAD_ALERT_DISPATCH_WARNING] Email notification fetch error:", err);
         });
-      } catch (e) {
-        // Non-blocking catch to preserve ERP UI success state
+        if (!emailRes.ok) {
+          console.warn("[LEAD_ALERT_DISPATCH_WARNING] Email notification HTTP error:", emailRes.status);
+        }
+      } catch (err) {
+        console.warn("[LEAD_ALERT_DISPATCH_WARNING] Email notification fetch error:", err);
       }
 
       return {
