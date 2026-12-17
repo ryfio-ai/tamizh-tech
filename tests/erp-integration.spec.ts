@@ -5,28 +5,16 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
   test('1. Newsletter subscription sends CONTACT payload with newsletter intent', async ({ page }) => {
     let capturedPayload: any = null;
 
-    // Intercept ERP submissions endpoint (including browser CORS preflight)
-    await page.route('**/api/public/v1/submissions', async (route) => {
+    // Mock website same-origin proxy & notification endpoints (never hits external/prod ERP)
+    await page.route('**/api/lead-notification', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, mocked: true }) });
+    });
+    await page.route('**/api/public-submit', async (route) => {
       const request = route.request();
-      if (request.method() === 'OPTIONS') {
-        return route.fulfill({
-          status: 204,
-          headers: {
-            'access-control-allow-origin': '*',
-            'access-control-allow-methods': 'POST, GET, OPTIONS',
-            'access-control-allow-headers': '*',
-          },
-        });
-      }
       capturedPayload = JSON.parse(request.postData() || '{}');
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-methods': 'POST, GET, OPTIONS',
-          'access-control-allow-headers': '*',
-        },
         body: JSON.stringify({
           success: true,
           submissionNo: 'CNT-2026-TEST01',
@@ -67,27 +55,15 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
     test.setTimeout(90000);
     let capturedPayload: any = null;
 
-    await page.route('**/api/public/v1/submissions', async (route) => {
+    await page.route('**/api/lead-notification', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, mocked: true }) });
+    });
+    await page.route('**/api/public-submit', async (route) => {
       const request = route.request();
-      if (request.method() === 'OPTIONS') {
-        return route.fulfill({
-          status: 204,
-          headers: {
-            'access-control-allow-origin': '*',
-            'access-control-allow-methods': 'POST, GET, OPTIONS',
-            'access-control-allow-headers': '*',
-          },
-        });
-      }
       capturedPayload = JSON.parse(request.postData() || '{}');
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-methods': 'POST, GET, OPTIONS',
-          'access-control-allow-headers': '*',
-        },
         body: JSON.stringify({
           success: true,
           submissionNo: 'RFQ-2026-TEST02',
@@ -98,22 +74,34 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
 
     await page.goto('/contact');
 
-    const quoteBtn = page.locator('button:has-text("Get a Quote")').first();
+    let quoteBtn = page.locator('button:has-text("Get a Quote"):visible').first();
+    if (!(await quoteBtn.isVisible().catch(() => false))) {
+      const menuBtn = page.getByRole('button', { name: 'Open menu' }).first();
+      if (await menuBtn.isVisible().catch(() => false)) {
+        await menuBtn.click();
+      }
+      quoteBtn = page.locator('button:has-text("Get a Quote"):visible').first();
+    }
     await expect(quoteBtn).toBeVisible();
     await quoteBtn.click();
 
-    // Fill the modal form
-    const nameInput = page.locator('input[placeholder="e.g. Anand R"]').first();
+    // Fill the modal form (scope to the modal container so mobile drawer vs desktop header DOM order never collides with /contact)
+    const modal = page
+      .locator('div')
+      .filter({ has: page.locator('input[placeholder="e.g. Anand R"]') })
+      .filter({ has: page.locator('button:has-text("Submit Quote Request")') })
+      .last();
+    const nameInput = modal.locator('input[placeholder="e.g. Anand R"]').first();
     await expect(nameInput).toBeVisible();
     await nameInput.fill('Dr. K. Raman');
-    await page.locator('input[placeholder="name@email.com"]').first().fill('raman@college.edu');
-    await page.locator('input[placeholder="9876543210"]').first().fill('9876543210');
+    await modal.locator('input[placeholder="name@email.com"]').first().fill('raman@college.edu');
+    await modal.locator('input[placeholder="9876543210"]').first().fill('9876543210');
 
-    const submitRequestBtn = page.locator('button:has-text("Submit Quote Request")').first();
+    const submitRequestBtn = modal.locator('button:has-text("Submit Quote Request")').first();
     await submitRequestBtn.click();
 
-    // Assert intercepted ERP request
-    expect(capturedPayload).not.toBeNull();
+    // Wait for intercepted ERP request
+    await expect.poll(() => capturedPayload, { timeout: 10000 }).not.toBeNull();
     expect(capturedPayload.type).toBe('RFQ');
     expect(capturedPayload.source).toBe('WEBSITE');
     expect(capturedPayload.idempotencyKey).toBeTruthy();
@@ -123,27 +111,15 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
   test('3. Robotics Club Join sends CLUB_REGISTRATION payload', async ({ page }) => {
     let capturedPayload: any = null;
 
-    await page.route('**/api/public/v1/submissions', async (route) => {
+    await page.route('**/api/lead-notification', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, mocked: true }) });
+    });
+    await page.route('**/api/public-submit', async (route) => {
       const request = route.request();
-      if (request.method() === 'OPTIONS') {
-        return route.fulfill({
-          status: 204,
-          headers: {
-            'access-control-allow-origin': '*',
-            'access-control-allow-methods': 'POST, GET, OPTIONS',
-            'access-control-allow-headers': '*',
-          },
-        });
-      }
       capturedPayload = JSON.parse(request.postData() || '{}');
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-methods': 'POST, GET, OPTIONS',
-          'access-control-allow-headers': '*',
-        },
         body: JSON.stringify({
           success: true,
           submissionNo: 'CLB-2026-TEST03',
@@ -183,6 +159,62 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
     expect(capturedPayload.payload.consent.accepted).toBe(true);
     expect(capturedPayload.payload.consent.version).toBe('2026-12-v1');
     expect(capturedPayload.payload.consent.language).toBe('en+ta');
+  });
+
+  test('4. Proxy routes enforce honeypot, size, file type, and rate limits before forwarding', async ({ request }, testInfo) => {
+    const suffix = testInfo.project.name === 'chromium' ? 10 : testInfo.project.name === 'webkit' ? 20 : 30;
+    const testIp = `198.51.100.${suffix}`;
+
+    // Non-JSON content type -> 415
+    const badCt = await request.post('/api/public-submit', {
+      headers: { 'content-type': 'text/plain', 'x-forwarded-for': testIp },
+      data: 'hello',
+    });
+    expect(badCt.status()).toBe(415);
+
+    // Triggered honeypot -> 400
+    const hpRes = await request.post('/api/public-submit', {
+      headers: { 'x-forwarded-for': testIp },
+      data: { type: 'CONTACT', idempotencyKey: 'hp-check-1234', payload: { name: 'Bot', hp: 'http://spam.test' } },
+    });
+    expect(hpRes.status()).toBe(400);
+
+    // Oversized > 1MB JSON body -> 413
+    const bigRes = await request.post('/api/public-submit', {
+      headers: { 'x-forwarded-for': testIp },
+      data: { type: 'CONTACT', idempotencyKey: 'big-check-1234', payload: { pad: 'A'.repeat(1024 * 1024 + 256) } },
+    });
+    expect(bigRes.status()).toBe(413);
+
+    // Upload rejects .exe -> 400
+    const badFile = await request.post('/api/public-upload', {
+      headers: { 'x-forwarded-for': testIp },
+      multipart: {
+        file: { name: 'bad.exe', mimeType: 'application/x-msdownload', buffer: Buffer.from('MZ') },
+      },
+    });
+    expect(badFile.status()).toBe(400);
+
+    // Upload rejects > 5MB PDF -> 400
+    const bigFile = await request.post('/api/public-upload', {
+      headers: { 'x-forwarded-for': testIp },
+      multipart: {
+        file: { name: 'huge.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(5 * 1024 * 1024 + 1024, 65) },
+      },
+    });
+    expect(bigFile.status()).toBe(400);
+
+    // Rate limit enforcement (>10 req/min on distinct synthetic IP) -> 429
+    const rlIp = `198.51.100.${suffix + 100}`;
+    let blocked429 = 0;
+    for (let i = 0; i < 12; i++) {
+      const r = await request.post('/api/public-submit', {
+        headers: { 'x-forwarded-for': rlIp },
+        data: { type: 'CONTACT', idempotencyKey: `rl-check-${i}`, payload: { hp: 'spam' } },
+      });
+      if (r.status() === 429) blocked429++;
+    }
+    expect(blocked429).toBeGreaterThanOrEqual(1);
   });
 
 });

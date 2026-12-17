@@ -7,77 +7,26 @@ async function setupMockErpRoutes(page: Page) {
   let uploadCount = 0;
 
   if (IS_LIVE_ERP) {
-    // Forward browser requests directly to the local ERP server (bypassing browser CSP connect-src http:// restriction)
-    await page.route('**/api/public/v1/**', async (route) => {
-      const req = route.request();
-      const targetUrl = req.url().replace(/^https?:\/\/[^/]+/, 'http://127.0.0.1:3001');
-      if (req.method() === 'OPTIONS') {
-        return route.fulfill({
-          status: 204,
-          headers: {
-            'access-control-allow-origin': '*',
-            'access-control-allow-methods': 'POST, OPTIONS',
-            'access-control-allow-headers': '*',
-          },
-        });
-      }
-      const headers: Record<string, string> = {};
-      for (const [k, v] of Object.entries(req.headers())) {
-        if (!['host', 'origin', 'referer', 'content-length'].includes(k.toLowerCase())) {
-          headers[k] = v;
-        }
-      }
-      if (req.url().includes('/uploads')) uploadCount++;
-      if (req.url().includes('/submissions') && req.postData()) {
-        try {
-          capturedSubmissions.push(JSON.parse(req.postData()!));
-        } catch {}
-      }
-      const res = await fetch(targetUrl, {
-        method: req.method(),
-        headers,
-        body: req.postDataBuffer() ?? undefined,
-      });
-      const bodyBuffer = Buffer.from(await res.arrayBuffer());
-      return route.fulfill({
-        status: res.status,
-        contentType: res.headers.get('content-type') || 'application/json',
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-methods': 'POST, OPTIONS',
-          'access-control-allow-headers': '*',
-        },
-        body: bodyBuffer,
-      });
-    });
-
+    // Let website /api/public-submit and /api/public-upload proxy directly to local ERP (http://localhost:3100)
     return {
       capturedSubmissions,
       getUploadCount: () => uploadCount,
     };
   }
 
-  await page.route('**/api/public/v1/uploads', async (route) => {
-    const req = route.request();
-    if (req.method() === 'OPTIONS') {
-      return route.fulfill({
-        status: 204,
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-methods': 'POST, OPTIONS',
-          'access-control-allow-headers': '*',
-        },
-      });
-    }
+  await page.route('**/api/lead-notification', async (route) => {
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, mocked: true }),
+    });
+  });
+
+  await page.route('**/api/public-upload', async (route) => {
     uploadCount++;
     return route.fulfill({
       status: 201,
       contentType: 'application/json',
-      headers: {
-        'access-control-allow-origin': '*',
-        'access-control-allow-methods': 'POST, OPTIONS',
-        'access-control-allow-headers': '*',
-      },
       body: JSON.stringify({
         success: true,
         attachment: {
@@ -93,18 +42,8 @@ async function setupMockErpRoutes(page: Page) {
     });
   });
 
-  await page.route('**/api/public/v1/submissions', async (route) => {
+  await page.route('**/api/public-submit', async (route) => {
     const req = route.request();
-    if (req.method() === 'OPTIONS') {
-      return route.fulfill({
-        status: 204,
-        headers: {
-          'access-control-allow-origin': '*',
-          'access-control-allow-methods': 'POST, OPTIONS',
-          'access-control-allow-headers': '*',
-        },
-      });
-    }
     const body = JSON.parse(req.postData() || '{}');
     capturedSubmissions.push(body);
     const prefix = body.type === 'CAREER' ? 'TTRC-CAR-2026' : 'TTRC-CLUB-2026';
@@ -113,11 +52,6 @@ async function setupMockErpRoutes(page: Page) {
     return route.fulfill({
       status: 201,
       contentType: 'application/json',
-      headers: {
-        'access-control-allow-origin': '*',
-        'access-control-allow-methods': 'POST, OPTIONS',
-        'access-control-allow-headers': '*',
-      },
       body: JSON.stringify({
         success: true,
         submissionNo: `${prefix}-900${capturedSubmissions.length}`,
@@ -414,7 +348,7 @@ test.describe('Careers, Robotics Club & Privacy Compliance', () => {
     }
 
     // Careers under-18 check
-    await page.goto('/careers');
+    await page.goto('/careers', { waitUntil: 'networkidle' });
     await page.locator('input[name="dob"]').fill('2010-06-01');
     await expect(page.locator('text=We will contact the parent/guardian to confirm this application.')).toBeVisible();
     await expect(page.locator('#guardian-consent')).toBeVisible();

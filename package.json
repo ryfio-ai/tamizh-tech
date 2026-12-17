@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:local": "node -e \"const {execSync}=require('child_process'); const extra=process.argv.slice(1).map(a=>JSON.stringify(a)).join(' '); try { execSync('npx playwright test ' + extra, {stdio:'inherit', env:{...process.env, NEXT_PUBLIC_ERP_API_BASE_URL:'http://localhost:3100', ERP_API_URL:'http://localhost:3100'}}); } catch(e) { process.exit(e.status || 1); }\" --"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
