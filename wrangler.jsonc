@@ -20,6 +20,13 @@
   "images": {
     "binding": "IMAGES"
   },
+  "vars": {
+    "COMPANY_EMAIL": "contact@tamizhtech.in",
+    "LEAD_NOTIFICATION_EMAIL": "contact@tamizhtech.in",
+    "LEAD_RECIPIENTS": "tamizhtechpvtltd@gmail.com,sathishpandiyan126@gmail.com,ryfioai@gmail.com,contact@tamizhtech.in,ttrcstoree@gmail.com",
+    "NEXT_PUBLIC_ERP_API_BASE_URL": "https://tamizhtech-erp.vercel.app",
+    "RESEND_FROM_EMAIL": "TamizhTech Enquiries <contact@tamizhtech.in>"
+  },
   "observability": {
     "enabled": true
   }
