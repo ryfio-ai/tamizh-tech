@@ -5,7 +5,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
   turbopack: {
     root: __dirname,
   },
@@ -411,8 +410,4 @@ const nextConfig = {
 };
 
 export default nextConfig;
-
-if (process.argv.includes('dev')) {
-  import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
-}
 
