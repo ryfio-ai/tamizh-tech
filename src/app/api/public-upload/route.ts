@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import path from "path";
 import { NextResponse } from "next/server";
 
@@ -50,6 +51,26 @@ function getVisitorIp(req: Request): string {
   const realIp = req.headers.get("x-real-ip");
   if (realIp) return realIp.trim();
   return "127.0.0.1";
+}
+
+function buildUpstreamProxyHeaders(visitorIp: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    Origin: "https://www.tamizhtech.in",
+    "x-forwarded-for": visitorIp,
+    "x-real-ip": visitorIp,
+  };
+  const secret = (process.env.PUBLIC_PROXY_SECRET || "").trim();
+  if (secret) {
+    const ts = Date.now().toString();
+    const sig = crypto
+      .createHmac("sha256", secret)
+      .update(`${ts}:${visitorIp}`)
+      .digest("hex");
+    headers["x-tt-client-ip"] = visitorIp;
+    headers["x-tt-proxy-ts"] = ts;
+    headers["x-tt-proxy-sig"] = sig;
+  }
+  return headers;
 }
 
 function checkRateLimit(ip: string): boolean {
@@ -127,11 +148,7 @@ export async function POST(req: Request) {
       upstreamForm.append("idempotencyKey", idempotencyKey);
     }
 
-    const upstreamHeaders: Record<string, string> = {
-      Origin: "https://www.tamizhtech.in",
-      "x-forwarded-for": visitorIp,
-      "x-real-ip": visitorIp,
-    };
+    const upstreamHeaders: Record<string, string> = buildUpstreamProxyHeaders(visitorIp);
     if (idempotencyKey) {
       upstreamHeaders["x-idempotency-key"] = idempotencyKey;
     }

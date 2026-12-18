@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import crypto from 'crypto';
+import http from 'http';
 
 test.describe('TamizhTech Website → ERP Public API Contract Integration', () => {
 
@@ -215,6 +217,75 @@ test.describe('TamizhTech Website → ERP Public API Contract Integration', () =
       if (r.status() === 429) blocked429++;
     }
     expect(blocked429).toBeGreaterThanOrEqual(1);
+  });
+
+  test('5. Proxy routes sign client-IP headers with PUBLIC_PROXY_SECRET when configured', async ({ request }) => {
+    const secret = (process.env.PUBLIC_PROXY_SECRET || '').trim();
+    test.skip(!secret, 'PUBLIC_PROXY_SECRET must be set to verify HMAC signed header forwarding');
+
+    const captured: Array<{ url: string; headers: http.IncomingHttpHeaders }> = [];
+    const mockUpstream = http.createServer((req, res) => {
+      captured.push({ url: req.url || '', headers: req.headers });
+      req.resume();
+      req.on('end', () => {
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            success: true,
+            submissionNo: 'TTRC-CON-2026-MOCK',
+            attachment: { key: 'mock/resume.pdf', size: 12 },
+          })
+        );
+      });
+    });
+
+    const bound = await new Promise<boolean>((resolve) => {
+      mockUpstream.once('error', () => resolve(false));
+      mockUpstream.listen(3100, '127.0.0.1', () => resolve(true));
+    });
+    test.skip(!bound, 'Port 3100 already in use; skipping ephemeral mock upstream check');
+
+    try {
+      const visitorIp = '203.0.113.42';
+
+      const submitRes = await request.post('/api/public-submit', {
+        headers: { 'x-vercel-forwarded-for': `${visitorIp}, 10.0.0.1` },
+        data: {
+          type: 'CONTACT',
+          idempotencyKey: 'proxy-sig-check-0001',
+          payload: { name: 'Proxy Sig Check', email: 'proxysig@example.com', message: 'Check HMAC' },
+        },
+      });
+      expect(submitRes.status()).toBe(201);
+
+      const uploadRes = await request.post('/api/public-upload', {
+        headers: { 'x-vercel-forwarded-for': `${visitorIp}, 10.0.0.1` },
+        multipart: {
+          file: {
+            name: 'cv.pdf',
+            mimeType: 'application/pdf',
+            buffer: Buffer.from('%PDF-1.4\n%EOF\n'),
+          },
+        },
+      });
+      expect(uploadRes.status()).toBe(201);
+
+      expect(captured).toHaveLength(2);
+      for (const reqItem of captured) {
+        const ipHeader = String(reqItem.headers['x-tt-client-ip'] || '');
+        const tsHeader = String(reqItem.headers['x-tt-proxy-ts'] || '');
+        const sigHeader = String(reqItem.headers['x-tt-proxy-sig'] || '');
+        expect(ipHeader).toBe(visitorIp);
+        expect(Number.isFinite(Number(tsHeader))).toBe(true);
+        const expectedSig = crypto
+          .createHmac('sha256', secret)
+          .update(`${tsHeader}:${ipHeader}`)
+          .digest('hex');
+        expect(sigHeader).toBe(expectedSig);
+      }
+    } finally {
+      await new Promise<void>((resolve) => mockUpstream.close(() => resolve()));
+    }
   });
 
 });

@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB (matches ERP /api/public/v1/submissions)
@@ -41,6 +42,27 @@ function getVisitorIp(req: Request): string {
   const realIp = req.headers.get("x-real-ip");
   if (realIp) return realIp.trim();
   return "127.0.0.1";
+}
+
+function buildUpstreamProxyHeaders(visitorIp: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Origin: "https://www.tamizhtech.in",
+    "x-forwarded-for": visitorIp,
+    "x-real-ip": visitorIp,
+  };
+  const secret = (process.env.PUBLIC_PROXY_SECRET || "").trim();
+  if (secret) {
+    const ts = Date.now().toString();
+    const sig = crypto
+      .createHmac("sha256", secret)
+      .update(`${ts}:${visitorIp}`)
+      .digest("hex");
+    headers["x-tt-client-ip"] = visitorIp;
+    headers["x-tt-proxy-ts"] = ts;
+    headers["x-tt-proxy-sig"] = sig;
+  }
+  return headers;
 }
 
 function checkRateLimit(ip: string): boolean {
@@ -128,12 +150,7 @@ export async function POST(req: Request) {
 
     const upstreamRes = await fetch(submissionsEndpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Origin: "https://www.tamizhtech.in",
-        "x-forwarded-for": visitorIp,
-        "x-real-ip": visitorIp,
-      },
+      headers: buildUpstreamProxyHeaders(visitorIp),
       body: bodyText,
     });
 
