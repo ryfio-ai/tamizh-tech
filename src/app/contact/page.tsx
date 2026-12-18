@@ -171,7 +171,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Official Inquiry Email</p>
-                    <a href="mailto:contact@tamizhtech.in" className="text-base font-bold text-slate-900 hover:text-accent transition-colors break-all">contact@tamizhtech.in</a>
+                    <a href="mailto:tamizhtechpvtltd@gmail.com" className="text-base font-bold text-slate-900 hover:text-accent transition-colors break-all">tamizhtechpvtltd@gmail.com</a>
                     <p className="text-xs text-slate-500 mt-0.5">Responses within 24 business hours</p>
                   </div>
                 </div>

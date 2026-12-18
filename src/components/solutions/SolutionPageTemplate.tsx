@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { 
@@ -155,7 +155,7 @@ export function SolutionPageTemplate({ solution }: SolutionPageTemplateProps) {
     "url": "https://www.tamizhtech.in/",
     "logo": "https://www.tamizhtech.in/icon.png",
     "telephone": "+918148045030",
-    "email": "info@tamizhtech.in",
+    "email": "tamizhtechpvtltd@gmail.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Coimbatore",

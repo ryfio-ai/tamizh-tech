@@ -1,4 +1,4 @@
-Contact: mailto:info@tamizhtech.in
+Contact: mailto:tamizhtechpvtltd@gmail.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, ta
 Canonical: https://www.tamizhtech.in/.well-known/security.txt

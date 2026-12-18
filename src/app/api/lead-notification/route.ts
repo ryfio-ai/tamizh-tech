@@ -5,7 +5,6 @@ const DEFAULT_RECIPIENTS = [
   "tamizhtechpvtltd@gmail.com",
   "sathishpandiyan126@gmail.com",
   "ryfioai@gmail.com",
-  "contact@tamizhtech.in",
   "ttrcstoree@gmail.com",
 ];
 

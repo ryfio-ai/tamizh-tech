@@ -80,11 +80,11 @@ export function SolutionCta({
           </a>
           <span className="hidden sm:inline text-neutral-600">•</span>
           <a
-            href="mailto:info@tamizhtech.in"
+            href="mailto:tamizhtechpvtltd@gmail.com"
             className="hover:text-white transition-colors flex items-center gap-1.5"
           >
             <Mail className="w-3.5 h-3.5 text-[#FF6B00]" />
-            <span>info@tamizhtech.in</span>
+            <span>tamizhtechpvtltd@gmail.com</span>
           </a>
           <span className="hidden sm:inline text-neutral-600">•</span>
           <span className="flex items-center gap-1.5">

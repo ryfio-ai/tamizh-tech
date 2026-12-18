@@ -59,7 +59,7 @@ export const careers: CareerJob[] = [
       "College Project Support: Opportunity to align your final-year academic mini/major project with live industry hardware."
     ],
     howToApply: {
-      email: "info@tamizhtech.in",
+      email: "tamizhtechpvtltd@gmail.com",
       subjectFormat: "Application: 6-Month PCB Design Intern – [Your Name] – [College Name]",
       whatsapp: "+91 8148045030"
     },
@@ -102,7 +102,7 @@ export const careers: CareerJob[] = [
       "College Project Support: Opportunity to align your final-year academic mini/major project with live robotics hardware."
     ],
     howToApply: {
-      email: "info@tamizhtech.in",
+      email: "tamizhtechpvtltd@gmail.com",
       subjectFormat: "Application: 6-Month STEM Kit Intern – [Your Name] – [College Name]",
       whatsapp: "+91 8148045030"
     },

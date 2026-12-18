@@ -76,8 +76,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Withdrawing consent &amp; deletion requests:</strong> You (or a parent/guardian for a minor) may withdraw consent, opt out of updates, or request deletion of your application data and resume at any time by emailing{" "}
-                <a href="mailto:info@tamizhtech.in" className="text-accent font-bold underline">
-                  info@tamizhtech.in
+                <a href="mailto:tamizhtechpvtltd@gmail.com" className="text-accent font-bold underline">
+                  tamizhtechpvtltd@gmail.com
                 </a>{" "}
                 with your submission reference number or registered email/mobile.
               </li>

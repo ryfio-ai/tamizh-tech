@@ -16,7 +16,7 @@ export function GlobalSiteGraphSchema() {
         "image": "https://www.tamizhtech.in/hero-robotics.jpg",
         "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an electronics and robotics hardware startup in Coimbatore, Tamil Nadu offering turnkey PCB assembly, 3D printing (FDM + SLA), and stainless steel fiber laser cutting (SS 304 & SS 316).",
         "telephone": "+918148045030",
-        "email": "info@tamizhtech.in",
+        "email": "tamizhtechpvtltd@gmail.com",
         "founders": [
           { "@type": "Person", "name": "Krishnan Tamizharasan", "jobTitle": "Managing Director" },
           { "@type": "Person", "name": "Sathish Kumar P.", "jobTitle": "Director" }
@@ -238,7 +238,7 @@ export function OrganizationSchema() {
       "@type": "ContactPoint",
       "telephone": "+918148045030",
       "contactType": "customer support",
-      "email": "info@tamizhtech.in",
+      "email": "tamizhtechpvtltd@gmail.com",
       "areaServed": "IN",
       "availableLanguage": ["en", "ta"]
     }]
@@ -263,7 +263,7 @@ export function LocalBusinessSchema() {
     "image": "https://www.tamizhtech.in/hero-robotics.jpg",
     "logo": "https://www.tamizhtech.in/logo.png",
     "telephone": "+918148045030",
-    "email": "info@tamizhtech.in",
+    "email": "tamizhtechpvtltd@gmail.com",
     "url": "https://www.tamizhtech.in/",
     "priceRange": "$$",
     "description": "Turnkey PCB assembly, 3D printing (FDM + SLA), and stainless steel fiber laser cutting (SS 304 & SS 316) under one roof in Coimbatore, Tamil Nadu.",

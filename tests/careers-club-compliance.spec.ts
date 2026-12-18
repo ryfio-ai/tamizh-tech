@@ -293,7 +293,7 @@ test.describe('Careers, Robotics Club & Privacy Compliance', () => {
     await page.goto('/privacy');
     await expect(page.locator('text=Policy Version: 2026-12-v1')).toBeVisible();
     await expect(page.locator('text=Last Updated: December 11, 2026')).toBeVisible();
-    await expect(page.locator('main a[href="mailto:info@tamizhtech.in"]')).toBeVisible();
+    await expect(page.locator('main a[href="mailto:tamizhtechpvtltd@gmail.com"]')).toBeVisible();
     const privacyOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 2
     );

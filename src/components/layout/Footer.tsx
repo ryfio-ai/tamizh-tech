@@ -445,7 +445,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                <a href="mailto:info@tamizhtech.in" className="hover:text-[#FF6B00]">info@tamizhtech.in</a>
+                <a href="mailto:tamizhtechpvtltd@gmail.com" className="hover:text-[#FF6B00]">tamizhtechpvtltd@gmail.com</a>
               </div>
             </div>
 

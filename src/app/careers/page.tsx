@@ -353,14 +353,9 @@ export default function CareersPage() {
               Prefer direct outreach? Send your resume and project links to our hiring desk
             </h3>
             <div className="flex flex-wrap justify-center gap-4 mt-6">
-              <a href="mailto:info@tamizhtech.in">
+              <a href="mailto:tamizhtechpvtltd@gmail.com">
                 <Button variant="secondary" size="lg" className="gap-2.5">
-                  <Mail className="w-5 h-5 text-accent" /> info@tamizhtech.in
-                </Button>
-              </a>
-              <a href="mailto:career@tamizhtech.in">
-                <Button variant="outline" size="lg" className="gap-2.5">
-                  <Mail className="w-5 h-5 text-accent" /> career@tamizhtech.in
+                  <Mail className="w-5 h-5 text-accent" /> tamizhtechpvtltd@gmail.com
                 </Button>
               </a>
             </div>

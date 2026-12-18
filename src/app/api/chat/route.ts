@@ -36,7 +36,7 @@ You are the **TAMIZH TECH PRIVATE LIMITED Hardware & Engineering Assistant**, an
 - **Conciseness**: Be direct with real technical specs and clear next steps.
 - **Fallback**: Encourage users to request a manufacturing quote on /contact or reach our engineering desk on WhatsApp or Email.
 
-**Contact**: WhatsApp: +91 8148045030 | Email: info@tamizhtech.in
+**Contact**: WhatsApp: +91 8148045030 | Email: tamizhtechpvtltd@gmail.com
 `;
 
 export async function POST(req: Request) {

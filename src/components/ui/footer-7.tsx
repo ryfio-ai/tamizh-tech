@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { FaLinkedin, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
 import { Phone, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
@@ -139,7 +139,7 @@ export const Footer7 = ({
               </div>
               <div className="flex items-center gap-2 lg:justify-start justify-center hover:text-[#FB7115] transition-colors">
                 <Mail className="w-3.5 h-3.5 text-[#FB7115]" />
-                <a href="mailto:contact@tamizhtech.in" className="lowercase">contact@tamizhtech.in</a>
+                <a href="mailto:tamizhtechpvtltd@gmail.com" className="lowercase">tamizhtechpvtltd@gmail.com</a>
               </div>
               <div className="flex items-center gap-2 lg:justify-start justify-center">
                 <MapPin className="w-3.5 h-3.5 text-[#FB7115]" />
