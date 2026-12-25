@@ -62,6 +62,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
     department: "",
     graduationYear: "",
     areaOfInterest: selectedRole || DEFAULT_ROLE,
+    preferredDuration: "6 Months",
     linkedin: "",
     resumeLink: "",
     message: "",
@@ -289,6 +290,9 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
       });
 
       const notesArr = [];
+      if (formData.preferredDuration) {
+        notesArr.push(`Preferred Duration: ${formData.preferredDuration}`);
+      }
       if (formData.message.trim()) notesArr.push(formData.message.trim());
       if (formData.linkedin.trim()) notesArr.push(`LinkedIn: ${formData.linkedin.trim()}`);
       notesArr.push(complianceSummary);
@@ -386,6 +390,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
                 department: "",
                 graduationYear: "",
                 areaOfInterest: selectedRole || DEFAULT_ROLE,
+                preferredDuration: "6 Months",
                 linkedin: "",
                 resumeLink: "",
                 message: "",
@@ -593,6 +598,12 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
           >
             <option>PCB Design Development Intern (6-Month Unpaid)</option>
             <option>STEM Kit Development Intern (6-Month Unpaid)</option>
+            <option>Marketing Intern (3 / 6 Months)</option>
+            <option>Sales Intern (3 / 6 Months)</option>
+            <option>CAD Designer Intern (3 / 6 Months)</option>
+            <option>ROS Intern (3 / 6 Months)</option>
+            <option>Full Stack Developer Intern (3 / 6 Months)</option>
+            <option>Technical Staff Intern (3 / 6 Months)</option>
             <option>PCB Design &amp; Hardware Architecture</option>
             <option>Embedded Systems &amp; Firmware Engineer (STM32 / ESP32)</option>
             <option>Robotics Hardware &amp; Mechanical Design</option>
@@ -606,6 +617,25 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
             <option>Internship / Student Project Trainee</option>
             <option>Other / Open Application</option>
           </select>
+
+          <div className="mt-4">
+            <label
+              htmlFor="career-duration"
+              className="text-[10px] font-bold text-text-muted uppercase tracking-wider block mb-1.5 flex items-center gap-1.5"
+            >
+              <Calendar className="w-3 h-3 text-accent" /> Preferred Internship Duration
+            </label>
+            <select
+              id="career-duration"
+              value={formData.preferredDuration}
+              onChange={(e) => setFormData({ ...formData, preferredDuration: e.target.value })}
+              className={`${inputClass} cursor-pointer`}
+            >
+              <option value="3 Months">3 Months</option>
+              <option value="6 Months">6 Months</option>
+              <option value="Not Applicable (Full-Time / Open)">Not Applicable (Full-Time / Open)</option>
+            </select>
+          </div>
         </div>
 
         {/* Dedicated Secure Resume Upload */}
@@ -768,7 +798,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
         <button
           type="submit"
           disabled={status === "SUBMITTING" || status === "UPLOADING"}
-          className="w-full py-4 justify-center text-sm font-bold uppercase tracking-wider gap-2 shadow-lg shadow-orange-500/25 cursor-pointer bg-[#FF6A00] hover:bg-[#E05300] text-white rounded-xl inline-flex items-center transition-all disabled:opacity-50"
+          className="w-full py-4 justify-center text-sm font-bold uppercase tracking-wider gap-2 shadow-lg shadow-orange-500/25 cursor-pointer bg-[#C2410C] hover:bg-[#9A3412] text-white rounded-xl inline-flex items-center transition-all disabled:opacity-50"
         >
           {status === "SUBMITTING" ? (
             <>

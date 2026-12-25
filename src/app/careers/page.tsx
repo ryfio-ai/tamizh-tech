@@ -66,7 +66,10 @@ export default function CareersPage() {
 
             <div className="space-y-10">
               {openJobs.map((job) => {
-                const roleSelectLabel = `${job.title} (6-Month Unpaid)`;
+                const roleSelectLabel =
+                  job.duration === "6 Months"
+                    ? `${job.title} (6-Month Unpaid)`
+                    : `${job.title} (3 / 6 Months)`;
                 return (
                   <AnimatedSection key={job.id}>
                     <div className="bg-subtle/60 border-2 border-slate-200 hover:border-accent/40 transition-colors rounded-3xl p-7 sm:p-10 shadow-sm">
@@ -91,7 +94,7 @@ export default function CareersPage() {
                         <button
                           type="button"
                           onClick={() => handleApplyClick(roleSelectLabel)}
-                          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FF6A00] hover:bg-[#E05300] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all hover:scale-105 cursor-pointer shrink-0"
+                          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all hover:scale-105 cursor-pointer shrink-0"
                         >
                           <span>Apply Now</span>
                           <ArrowRight className="w-4 h-4" />
@@ -227,7 +230,7 @@ export default function CareersPage() {
                           <div className="flex flex-wrap items-center gap-3 shrink-0">
                             <a
                               href={`https://wa.me/918148045030?text=${encodeURIComponent(
-                                `Hi TAMIZH TECH PRIVATE LIMITED, I would like to apply for the 6-Month ${job.title} role.`
+                                `Hi TAMIZH TECH PRIVATE LIMITED, I would like to apply for the ${job.duration || "Internship"} ${job.title} role.`
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -240,7 +243,7 @@ export default function CareersPage() {
                             <button
                               type="button"
                               onClick={() => handleApplyClick(roleSelectLabel)}
-                              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FF6A00] hover:bg-[#E05300] text-white text-xs font-black uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
+                              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-black uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
                             >
                               <span>Apply Online</span>
                               <ArrowRight className="w-3.5 h-3.5" />
