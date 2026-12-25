@@ -37,6 +37,7 @@ import {
   GuardianSection,
   GuardianFormState,
 } from "@/components/forms/ComplianceFields";
+import { getOpenCareers, getCareerRoleLabel } from "@/data/careers";
 
 type CareerFormState =
   | "IDLE"
@@ -52,7 +53,13 @@ interface CareerApplicationFormProps {
 }
 
 export default function CareerApplicationForm({ selectedRole }: CareerApplicationFormProps) {
-  const DEFAULT_ROLE = "PCB Design Development Intern (6-Month Unpaid)";
+  const openJobs = getOpenCareers();
+  const roleOptions = openJobs.map((job) => ({
+    id: job.id,
+    label: getCareerRoleLabel(job),
+    duration: job.duration,
+  }));
+  const DEFAULT_ROLE = roleOptions[0]?.label || "PCB Design Development Intern (6-Month Unpaid)";
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -81,8 +88,13 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
   const [marketingOptIn, setMarketingOptIn] = useState(false);
 
   useEffect(() => {
-    if (selectedRole) {
-      setFormData((prev) => ({ ...prev, areaOfInterest: selectedRole }));
+    if (selectedRole && roleOptions.some((r) => r.label === selectedRole)) {
+      const matched = roleOptions.find((r) => r.label === selectedRole);
+      setFormData((prev) => ({
+        ...prev,
+        areaOfInterest: selectedRole,
+        preferredDuration: matched?.duration === "6 Months" ? "6 Months" : prev.preferredDuration,
+      }));
     }
   }, [selectedRole]);
 
@@ -593,29 +605,23 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
           </label>
           <select
             value={formData.areaOfInterest}
-            onChange={(e) => setFormData({ ...formData, areaOfInterest: e.target.value })}
+            onChange={(e) => {
+              const nextRole = e.target.value;
+              const matched = roleOptions.find((r) => r.label === nextRole);
+              setFormData({
+                ...formData,
+                areaOfInterest: nextRole,
+                preferredDuration:
+                  matched?.duration === "6 Months" ? "6 Months" : formData.preferredDuration,
+              });
+            }}
             className={`${inputClass} cursor-pointer`}
           >
-            <option>PCB Design Development Intern (6-Month Unpaid)</option>
-            <option>STEM Kit Development Intern (6-Month Unpaid)</option>
-            <option>Marketing Intern (3 / 6 Months)</option>
-            <option>Sales Intern (3 / 6 Months)</option>
-            <option>CAD Designer Intern (3 / 6 Months)</option>
-            <option>ROS Intern (3 / 6 Months)</option>
-            <option>Full Stack Developer Intern (3 / 6 Months)</option>
-            <option>Technical Staff Intern (3 / 6 Months)</option>
-            <option>PCB Design &amp; Hardware Architecture</option>
-            <option>Embedded Systems &amp; Firmware Engineer (STM32 / ESP32)</option>
-            <option>Robotics Hardware &amp; Mechanical Design</option>
-            <option>IoT &amp; Smart Connected Devices</option>
-            <option>Industrial Automation &amp; PLC / SCADA</option>
-            <option>Artificial Intelligence &amp; Computer Vision</option>
-            <option>Autonomous Mobile Robots &amp; ROS (AMR / AGV)</option>
-            <option>Drone Technology &amp; UAV Flight Systems</option>
-            <option>Full Stack Web &amp; Cloud Development</option>
-            <option>Sales, Marketing &amp; BD Executive</option>
-            <option>Internship / Student Project Trainee</option>
-            <option>Other / Open Application</option>
+            {roleOptions.map((role) => (
+              <option key={role.id} value={role.label}>
+                {role.label}
+              </option>
+            ))}
           </select>
 
           <div className="mt-4">
@@ -631,9 +637,10 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
               onChange={(e) => setFormData({ ...formData, preferredDuration: e.target.value })}
               className={`${inputClass} cursor-pointer`}
             >
-              <option value="3 Months">3 Months</option>
+              {roleOptions.find((r) => r.label === formData.areaOfInterest)?.duration !== "6 Months" && (
+                <option value="3 Months">3 Months</option>
+              )}
               <option value="6 Months">6 Months</option>
-              <option value="Not Applicable (Full-Time / Open)">Not Applicable (Full-Time / Open)</option>
             </select>
           </div>
         </div>

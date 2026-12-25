@@ -381,3 +381,13 @@ export function getCareerByCategoryAndSlug(categorySlug: string, slug: string): 
 export function getCareersByCategory(categorySlug: string): CareerJob[] {
   return careers.filter((c) => c.categorySlug === categorySlug && c.published && c.status === 'open');
 }
+
+export function getOpenCareers(): CareerJob[] {
+  return careers.filter((c) => c.published && c.status === 'open');
+}
+
+export function getCareerRoleLabel(job: CareerJob): string {
+  return job.duration === '6 Months'
+    ? `${job.title} (6-Month Unpaid)`
+    : `${job.title} (3 / 6 Months)`;
+}
