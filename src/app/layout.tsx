@@ -43,17 +43,16 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tamizhtech.in"),
   title: {
-    default: "TamizhTech – PCB, 3D Printing & Laser Cutting | Coimbatore",
-    template: "%s | TamizhTech",
+    default: "Tamizh Tech | Hardware Engineering & Robotics | India",
+    template: "%s | Tamizh Tech",
   },
   description:
-    "PCB assembly, 3D printing and SS laser cutting under one roof in Coimbatore. Prototype to production, Pan-India delivery. Get a quote today.",
+    "Tamizh Tech is a Coimbatore robotics and hardware engineering company offering PCB manufacturing, embedded systems, prototyping and product development.",
   icons: {
     icon: [
-      { url: "/logo/TTRC LOGO.png", type: "image/png" },
-      { url: "/favicon.ico" },
+      { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: "/logo/TTRC LOGO.png",
+    apple: "/logo/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
   authors: [{ name: "TAMIZH TECH PRIVATE LIMITED" }],
@@ -64,15 +63,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://www.tamizhtech.in",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
-    title: "TamizhTech – PCB, 3D Printing & Laser Cutting | Coimbatore",
+    title: "Tamizh Tech | Hardware Engineering & Robotics | India",
     description:
-      "PCB assembly, 3D printing and SS laser cutting under one roof in Coimbatore. Prototype to production, Pan-India delivery. Get a quote today.",
-    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "TAMIZH TECH PRIVATE LIMITED Logo" }],
+      "Tamizh Tech is a Coimbatore-based robotics and hardware engineering company providing PCB manufacturing, embedded systems, rapid prototyping and custom product development.",
+    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Tamizh Tech — Engineering What's Next." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TamizhTech – PCB, 3D Printing & Laser Cutting | Coimbatore",
-    description: "PCB Assembly · 3D Printing · SS Laser Cutting · Robotics Manufacturing",
+    title: "Tamizh Tech | Hardware Engineering & Robotics | India",
+    description: "Engineering What's Next. Robotics, Hardware Engineering & Advanced Manufacturing.",
     images: ["/logo/banner.png"],
   },
   robots: { index: true, follow: true },

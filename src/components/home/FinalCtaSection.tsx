@@ -4,6 +4,7 @@ import React from "react";
 import { ShieldCheck, Truck, Clock, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { trackMarketingEvent } from "@/lib/analytics";
 
 interface FinalCtaSectionProps {
   onOpenQuote?: () => void;
@@ -35,7 +36,7 @@ export function FinalCtaSection({ onOpenQuote }: FinalCtaSectionProps) {
 
           <h2 style={{ color: "#FFFFFF" }} className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight font-heading leading-tight mb-6 max-w-4xl mx-auto">
             Have a design?{" "}
-            <span className="text-accent underline decoration-4 decoration-accent/40 underline-offset-4">
+            <span style={{ color: "#FF9238" }} className="underline decoration-4 decoration-[#FF9238]/40 underline-offset-4">
               Let&apos;s manufacture it.
             </span>
           </h2>
@@ -47,11 +48,14 @@ export function FinalCtaSection({ onOpenQuote }: FinalCtaSectionProps) {
           {/* Dual CTAs: Get Quote / Upload CAD (Modal) + WhatsApp Text Chat */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto mb-12">
             <button
-              onClick={onOpenQuote}
+              onClick={() => {
+                trackMarketingEvent("quote_modal_open", { location: "final_cta" });
+                onOpenQuote?.();
+              }}
               type="button"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-accent hover:bg-accent-hover text-white font-black text-sm tracking-wide shadow-xl shadow-accent/25 hover:shadow-accent/40 transition-all hover:scale-105 active:scale-95 group cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-black text-sm tracking-wide shadow-xl transition-all hover:scale-105 active:scale-95 group cursor-pointer"
             >
-              <span>Get a Quote &amp; Upload CAD</span>
+              <span>Request a Quote &amp; Upload CAD</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
 
@@ -59,9 +63,10 @@ export function FinalCtaSection({ onOpenQuote }: FinalCtaSectionProps) {
               href={whatsappChatUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackMarketingEvent("whatsapp_click", { location: "final_cta" })}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm tracking-wide border border-white/20 transition-all hover:scale-105 active:scale-95 group"
             >
-              <FaWhatsapp className="w-4 h-4 text-accent" />
+              <FaWhatsapp className="w-4 h-4 text-[#FF9238]" />
               <span>Chat with us</span>
             </a>
           </div>
@@ -69,7 +74,7 @@ export function FinalCtaSection({ onOpenQuote }: FinalCtaSectionProps) {
           {/* Trust Guarantees */}
           <div className="pt-10 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto text-left">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-accent shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#FF9238] shrink-0">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
@@ -79,7 +84,7 @@ export function FinalCtaSection({ onOpenQuote }: FinalCtaSectionProps) {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-accent shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#FF9238] shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
@@ -89,7 +94,7 @@ export function FinalCtaSection({ onOpenQuote }: FinalCtaSectionProps) {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-accent shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#FF9238] shrink-0">
                 <Truck className="w-5 h-5" />
               </div>
               <div>

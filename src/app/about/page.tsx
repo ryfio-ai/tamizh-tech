@@ -102,8 +102,8 @@ export default function AboutPage() {
     <div>
       {/* Hero */}
       <PageHero
-        title="Engineering Today. Innovating Tomorrow."
-        subtitle="Coimbatore hardware manufacturing company building PCBs, 3D printed and laser-cut parts, and robotics platforms for startups and industry since 2021."
+        title="Engineering What's Next."
+        subtitle="An Indian robotics and hardware engineering company developing its own products and providing end-to-end engineering and manufacturing solutions from Coimbatore, Tamil Nadu."
         breadcrumbActive="About"
       />
 
@@ -137,11 +137,11 @@ export default function AboutPage() {
                 </span>
                 <h4 className="font-bold text-text-primary text-base tracking-wide uppercase mb-1">TAMIZH TECH PRIVATE LIMITED</h4>
                 <p className="text-xs font-mono font-bold text-text-secondary mb-1">CIN: U28299TZ2026PTC041878</p>
-                <p className="text-xs text-accent font-bold mb-4">Engineering Today. Innovating Tomorrow.</p>
+                <p className="text-xs text-accent font-bold mb-4">Engineering What&apos;s Next.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-text-secondary">
                   <div>
-                    <span className="text-text-muted text-xs block">Established</span>
-                    22 October 2024
+                    <span className="text-text-muted text-xs block">Incorporated</span>
+                    2026 (Origins: 2021)
                   </div>
                   <div>
                     <span className="text-text-muted text-xs block">Corporate Working Office</span>

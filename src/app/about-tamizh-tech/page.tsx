@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -79,7 +79,7 @@ export default function AboutTamizhTechPage() {
 
       <PageHero
         title="TAMIZH TECH PRIVATE LIMITED"
-        subtitle="Engineering Today. Innovating Tomorrow. From robotics and embedded systems to AI-driven automation, we turn engineering ideas into real-world solutions."
+        subtitle="Engineering What's Next. From robotics and embedded systems to hardware engineering and advanced manufacturing, we turn engineering concepts into reliable products."
         breadcrumbActive="About Tamizh Tech"
       />
 

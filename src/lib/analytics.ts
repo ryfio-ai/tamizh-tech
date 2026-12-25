@@ -11,6 +11,7 @@ export interface UTMParams {
 }
 
 const UTM_STORAGE_KEY = "ttrc_utm_attribution";
+const firedOnceKeys = new Set<string>();
 
 /**
  * Parses query parameters from URL and saves them in sessionStorage.
@@ -66,6 +67,7 @@ export function getStoredUtmParams(): UTMParams {
 
 export type MarketingEventName =
   | "page_view"
+  | "hero_rfq_click"
   | "product_view"
   | "category_view"
   | "product_enquiry"
@@ -125,11 +127,33 @@ export type MarketingEventName =
   | "project_related_service_click"
   | "project_related_product_click"
   | "project_related_course_click"
-  | "product_ad_click";
+  | "product_ad_click"
+  | "deca_section_view"
+  | "deca_product_view"
+  | "deca_pilot_click"
+  | "deca_pilot_form_start"
+  | "deca_pilot_form_submit"
+  | "deca_partner_enquiry";
+
+const PII_KEYS = new Set([
+  "phone",
+  "mobile",
+  "mobileNo",
+  "email",
+  "mail",
+  "mailId",
+  "customerName",
+  "fullName",
+  "name",
+  "farmLocation",
+  "address",
+  "farmName",
+  "companyName",
+]);
 
 /**
  * Dispatches privacy-conscious analytics events without transmitting personally identifiable information.
- * Dispatches to window.dataLayer (Google Analytics 4 / Tag Manager).
+ * Dispatches to window.dataLayer (Google Analytics 4 / Tag Manager) and Vercel Web Analytics.
  */
 export function trackMarketingEvent(
   eventName: MarketingEventName,
@@ -139,16 +163,15 @@ export function trackMarketingEvent(
 
   const utm = getStoredUtmParams();
 
-  // Strict PII Protection Guard: Strip email, phone, mobile, and customer names from analytics
-  const safeProperties = { ...(properties || {}) };
-  delete safeProperties.phone;
-  delete safeProperties.mobile;
-  delete safeProperties.mobileNo;
-  delete safeProperties.email;
-  delete safeProperties.mail;
-  delete safeProperties.mailId;
-  delete safeProperties.customerName;
-  delete safeProperties.name;
+  // Strict PII Protection Guard: Strip personal identifiers before dispatching
+  const safeProperties: Record<string, string | number | boolean | undefined> = {};
+  if (properties) {
+    for (const [key, value] of Object.entries(properties)) {
+      if (!PII_KEYS.has(key)) {
+        safeProperties[key] = value;
+      }
+    }
+  }
 
   const payload = {
     event: eventName,
@@ -179,4 +202,20 @@ export function trackMarketingEvent(
   if (process.env.NODE_ENV === "development") {
     console.log(`[Marketing Analytics] ${eventName}`, payload);
   }
+}
+
+/**
+ * Fires an analytics event at most once per dedupeKey in the current page session.
+ * Prevents duplicate impression/view/form_start events from React StrictMode or re-renders.
+ */
+export function trackMarketingEventOnce(
+  eventName: MarketingEventName,
+  dedupeKey: string,
+  properties?: Record<string, string | number | boolean | undefined>
+) {
+  if (typeof window === "undefined") return;
+  const fullKey = `${eventName}:${dedupeKey}`;
+  if (firedOnceKeys.has(fullKey)) return;
+  firedOnceKeys.add(fullKey);
+  trackMarketingEvent(eventName, properties);
 }

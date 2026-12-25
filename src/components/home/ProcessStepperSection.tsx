@@ -54,7 +54,7 @@ export function ProcessStepperSection() {
     <section className="section bg-white py-24 border-t border-border/30">
       <div className="container px-6 max-w-7xl mx-auto">
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#FF6B00] text-xs font-bold tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#C2410C] text-xs font-bold tracking-wider uppercase mb-3">
             <span>Structured Hardware Lifecycle</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-text-primary uppercase leading-tight">

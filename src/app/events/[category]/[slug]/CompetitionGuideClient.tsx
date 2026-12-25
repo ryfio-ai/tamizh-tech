@@ -66,29 +66,29 @@ const SERVICE_LOOKUP: Record<string, { title: string; desc: string; href: string
 
 const COURSE_LOOKUP: Record<string, { title: string; desc: string; href: string }> = {
   "robotics-for-schools": {
-    title: "Robotics for Schools & Beginners",
-    desc: "Hands-on robotics foundations: electronics, motor drivers, and basic line tracking.",
-    href: "/courses/school/robotics-for-schools"
+    title: "Robotics Engineering & Platforms",
+    desc: "Custom robotics platforms, electronics, motor drivers, and line-tracking systems.",
+    href: "/services/robotics-automation"
   },
   "embedded-systems": {
     title: "Embedded Systems & IoT",
     desc: "Microcontroller architecture, PID loop firmware, PWM motor control, and RTOS.",
-    href: "/courses/college/embedded-systems"
+    href: "/embedded-systems-coimbatore"
   },
   "drone-engineering": {
-    title: "Drone Engineering & Avionics",
-    desc: "UAV frame aerodynamics, flight controller tuning, and RF transmitter calibration.",
-    href: "/courses/college/drone-engineering"
+    title: "Drone & Avionics Prototyping",
+    desc: "UAV frame prototyping, flight controller integration, and custom electronics.",
+    href: "/services/product-development"
   },
   "industrial-automation-plc": {
     title: "Industrial Automation (PLC)",
     desc: "High-torque industrial motors, sensor networks, and robust system wiring.",
-    href: "/courses/professionals/industrial-automation-plc"
+    href: "/services/industrial-automation"
   },
   "ai-machine-learning": {
-    title: "AI & Machine Learning",
-    desc: "Edge computing, vision algorithms, and autonomous navigation.",
-    href: "/courses/college/ai-machine-learning"
+    title: "Edge AI & Machine Vision",
+    desc: "Edge computing, vision algorithms, and autonomous navigation systems.",
+    href: "/services/robotics-automation"
   }
 };
 

@@ -2,17 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { 
-  GraduationCap, 
-  Trophy, 
-  FileText, 
-  ShieldCheck, 
-  CheckCircle, 
-  ArrowRight, 
-  Sparkles, 
-  Wrench, 
-  Layers, 
-  ChevronDown, 
+import {
+  GraduationCap,
+  Trophy,
+  FileText,
+  ShieldCheck,
+  CheckCircle,
+  ArrowRight,
+  Sparkles,
+  Wrench,
+  Layers,
+  ChevronDown,
   MapPin,
   Calendar
 } from "lucide-react";
@@ -48,8 +48,8 @@ export default function CollegeEventsClient() {
       title: "College Workshops & Hands-on Bootcamps",
       desc: "1 to 3 day hands-on technical workshops covering embedded PID control, motor sizing, PCB layout, and sensor calibration led by experienced engineers.",
       icon: GraduationCap,
-      linkText: "View Workshop Formats",
-      linkHref: "/courses"
+      linkText: "Explore Events & Workshops",
+      linkHref: "/events"
     },
     {
       title: "Rapid Prototyping for Student Projects",
@@ -228,9 +228,8 @@ export default function CollegeEventsClient() {
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-accent" : "text-text-muted"
-                      }`}
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-accent" : "text-text-muted"
+                        }`}
                     />
                   </button>
                   {isOpen && (

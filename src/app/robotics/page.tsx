@@ -17,13 +17,20 @@ export const metadata: Metadata = {
     canonical: "https://www.tamizhtech.in/robotics",
   },
   openGraph: {
-    title: "Robotics & Automation Engineering | TAMIZH TECH PRIVATE LIMITED",
+    title: "Robotics & Automation Engineering | Tamizh Tech",
     description:
       "Custom robotics engineering, industrial automation, autonomous platforms, and hardware R&D in Coimbatore.",
     url: "https://www.tamizhtech.in/robotics",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/hero-robotics.jpg", width: 1200, height: 630, alt: "Tamizh Tech Robotics Engineering" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Robotics & Automation Engineering | Tamizh Tech",
+    description: "Custom robotics engineering, industrial automation, and hardware R&D in Coimbatore.",
+    images: ["/hero-robotics.jpg"],
   },
 };
 

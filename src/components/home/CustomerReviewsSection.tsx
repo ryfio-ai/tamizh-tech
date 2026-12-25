@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { Star, ArrowRight, ExternalLink } from "lucide-react";
@@ -116,10 +116,10 @@ export function CustomerReviewsSection() {
             </div>
             <div className="h-4 w-px bg-border" />
             <span className="text-xs font-black text-text-primary tracking-wide">
-              5.0 RATING
+              VERIFIED REVIEWS
             </span>
             <span className="text-xs font-semibold text-text-muted">
-              • Google Reviews (14 Reviews)
+              • Google Business Profile
             </span>
             <ExternalLink className="w-3.5 h-3.5 text-text-muted group-hover:text-accent transition-colors ml-0.5" />
           </a>
@@ -210,17 +210,23 @@ export function CustomerReviewsSection() {
           })}
         </div>
 
-        {/* Carousel Indicators */}
-        <div className="flex items-center justify-center gap-2 mt-8">
+        {/* Carousel Indicators (28px minimum touch targets) */}
+        <div className="flex items-center justify-center gap-1 mt-8">
           {reviews.map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => setActiveIndex(i)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === activeIndex ? "w-8 bg-accent" : "w-2 bg-slate-200 hover:bg-slate-300"
-              }`}
+              className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] cursor-pointer"
               aria-label={`Go to slide ${i + 1}`}
-            />
+              aria-current={i === activeIndex ? "true" : undefined}
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === activeIndex ? "w-6 bg-[#C2410C]" : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

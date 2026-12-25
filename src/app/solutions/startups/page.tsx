@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { b2bSolutions } from "@/data/b2bSolutions";
@@ -9,7 +9,6 @@ const solution = b2bSolutions["startups"];
 export const metadata: Metadata = {
   title: solution.seo.title,
   description: solution.seo.description,
-  keywords: solution.seo.keywords,
   alternates: {
     canonical: solution.seo.canonical,
   },
@@ -28,6 +27,12 @@ export const metadata: Metadata = {
     ],
     locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: solution.seo.title,
+    description: solution.seo.description,
+    images: [solution.hero.image],
   },
 };
 

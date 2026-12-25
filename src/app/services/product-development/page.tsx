@@ -10,20 +10,27 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Hardware Product Development Coimbatore | TAMIZH TECH PRIVATE LIMITED",
+  title: "Hardware Product Development | Coimbatore | Tamizh Tech",
   description:
-    "Turn concepts into manufactured hardware in Coimbatore. Schematic & PCB design, 3D printing enclosures, SS 304/316 chassis laser cutting, testing, and batch production.",
+    "Turn concepts into manufactured hardware in Coimbatore. Schematic and PCB design, 3D printed enclosures, SS304/316 chassis laser cutting, testing, and batches.",
   alternates: {
     canonical: "https://www.tamizhtech.in/services/product-development",
   },
   openGraph: {
-    title: "Hardware Product Development Coimbatore | TAMIZH TECH PRIVATE LIMITED",
+    title: "Hardware Product Development | Coimbatore | Tamizh Tech",
     description:
-      "Idea-to-production electronics and robotics hardware development under one roof in Coimbatore.",
+      "End-to-end electronics and robotics hardware product development in Coimbatore, Tamil Nadu.",
     url: "https://www.tamizhtech.in/services/product-development",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Hardware Product Development Coimbatore" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hardware Product Development | Coimbatore | Tamizh Tech",
+    description: "Concept-to-production robotics and electronics hardware development in Coimbatore.",
+    images: ["/logo/banner.png"],
   },
 };
 

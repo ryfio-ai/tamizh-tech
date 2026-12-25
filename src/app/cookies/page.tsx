@@ -3,8 +3,17 @@ import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | TAMIZH TECH PRIVATE LIMITED",
-  description: "Information about how TAMIZH TECH PRIVATE LIMITED uses cookies on our website.",
+  title: "Cookie Policy | Tamizh Tech",
+  description: "Information about how TAMIZH TECH PRIVATE LIMITED uses cookies and privacy-conscious analytics on tamizhtech.in.",
+  alternates: { canonical: "https://www.tamizhtech.in/cookies" },
+  openGraph: {
+    title: "Cookie Policy | Tamizh Tech",
+    description: "Cookie usage policy for TAMIZH TECH PRIVATE LIMITED.",
+    url: "https://www.tamizhtech.in/cookies",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
+    type: "website",
+  },
+  twitter: { card: "summary", title: "Cookie Policy | Tamizh Tech" },
 };
 
 export default function CookiesPage() {
@@ -12,10 +21,10 @@ export default function CookiesPage() {
     <div className="bg-bg-page pt-32 pb-24 selection:bg-primary-main selection:text-white min-h-screen">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="mb-16 border-l-4 border-primary-main pl-10 py-4">
-          <h1 className="text-[10px] font-black text-primary-main uppercase tracking-[0.6em] mb-6 font-sans">Legal & Compliance</h1>
-          <h2 className="text-4xl md:text-5xl font-black text-text-primary tracking-tighter leading-[0.95] uppercase">
+          <p className="text-[10px] font-black text-primary-main uppercase tracking-[0.6em] mb-6 font-sans">Legal & Compliance</p>
+          <h1 className="text-4xl md:text-5xl font-black text-text-primary tracking-tighter leading-[0.95] uppercase">
             Cookie Policy
-          </h2>
+          </h1>
           <p className="text-sm text-text-secondary leading-relaxed font-bold uppercase tracking-widest mt-6">
             Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
           </p>

@@ -1,20 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/home/HeroSection";
+import { DecaShowcaseSection } from "@/components/deca/DecaShowcaseSection";
+import { ProductsSection } from "@/components/home/ProductsSection";
 import { CoreServicesSection } from "@/components/home/CoreServicesSection";
 import { InHouseCapabilitiesSection } from "@/components/home/InHouseCapabilitiesSection";
-import { ProcessStepperSection } from "@/components/home/ProcessStepperSection";
-import { ProductsSection } from "@/components/home/ProductsSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
-import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
-import { MissionVisionSection } from "@/components/home/MissionVisionSection";
-import { StatsSection } from "@/components/home/StatsSection";
-import { RoboticsClubSection } from "@/components/home/RoboticsClubSection";
+import { ResearchAndDevelopmentBand } from "@/components/home/ResearchAndDevelopmentBand";
+import { ProcessStepperSection } from "@/components/home/ProcessStepperSection";
 import { CustomerReviewsSection } from "@/components/home/CustomerReviewsSection";
+import { EngineeringInsightsSection } from "@/components/home/EngineeringInsightsSection";
 import { ManufacturingFaqSection } from "@/components/home/ManufacturingFaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
-import { QuoteModal } from "@/components/forms/QuoteModal";
+
+const QuoteModal = dynamic(
+  () => import("@/components/forms/QuoteModal").then((m) => m.QuoteModal),
+  { ssr: false }
+);
 
 export default function HomeClient() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
@@ -26,52 +30,48 @@ export default function HomeClient() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-text-primary selection:bg-accent/20 selection:text-accent overflow-x-hidden">
-      {/* 1. Hero Section */}
+    <div className="min-h-screen bg-white text-text-primary selection:bg-accent/20 selection:text-accent overflow-x-hidden">
+      {/* 1. Main Hero */}
       <HeroSection onOpenQuote={handleOpenQuote} />
 
-      {/* 2. Core Manufacturing Services (PCB, 3D Printing, Laser Cutting) */}
-      <CoreServicesSection />
+      {/* 2. DECA R&D Soft Launch */}
+      <DecaShowcaseSection />
 
-      {/* 3. In-House Capabilities (Equipment & Engineering Disciplines) */}
-      <InHouseCapabilitiesSection />
-
-      {/* 4. Prototype-to-Production Stepper */}
-      <ProcessStepperSection />
-
-      {/* 5. Official TTRC.STORE Band */}
+      {/* 3. Product Portfolio (Tamizh Tech R&D + TTRC Store) */}
       <ProductsSection />
 
-      {/* 6. Industries We Serve */}
+      {/* 4. Engineering & Manufacturing Capabilities */}
+      <CoreServicesSection />
+      <InHouseCapabilitiesSection />
+
+      {/* 5. Industries Served */}
       <IndustriesSection />
 
-      {/* 7. The TamizhTech Advantage / Why Choose Us */}
-      <WhyChooseUsSection />
+      {/* 6. Research & Development */}
+      <ResearchAndDevelopmentBand />
 
-      {/* 8. Mission & Vision */}
-      <MissionVisionSection />
+      {/* 7. Manufacturing Process */}
+      <ProcessStepperSection />
 
-      {/* 9. Impact & Manufacturing Metrics */}
-      <StatsSection />
-
-      {/* 10. Tamizh Robotics Club (Community Band) */}
-      <RoboticsClubSection />
-
-      {/* 11. Verified Customer Testimonials */}
+      {/* 9. Genuine Case Studies & Customer Trust Indicators */}
       <CustomerReviewsSection />
 
-      {/* 12. Manufacturing FAQs */}
+      {/* 10. Engineering Insights */}
+      <EngineeringInsightsSection />
+
+      {/* 11. Direct Answer FAQs (matches visible FAQPage JSON-LD) */}
       <ManufacturingFaqSection />
 
-      {/* 13. Final Manufacturing Quote CTA */}
+      {/* 12. Request for Quote */}
       <FinalCtaSection onOpenQuote={() => handleOpenQuote()} />
 
-      {/* Quote Modal for Manufacturing Enquiries */}
-      <QuoteModal
-        isOpen={isQuoteOpen}
-        onClose={() => setIsQuoteOpen(false)}
-        defaultService={quoteService}
-      />
-    </main>
+      {isQuoteOpen && (
+        <QuoteModal
+          isOpen={isQuoteOpen}
+          onClose={() => setIsQuoteOpen(false)}
+          defaultService={quoteService}
+        />
+      )}
+    </div>
   );
 }

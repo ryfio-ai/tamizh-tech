@@ -3,8 +3,17 @@ import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | TAMIZH TECH PRIVATE LIMITED",
-  description: "Terms and conditions for using TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) platforms and manufacturing services.",
+  title: "Terms of Service | Tamizh Tech",
+  description: "Terms and conditions for using TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) platforms and engineering services.",
+  alternates: { canonical: "https://www.tamizhtech.in/terms" },
+  openGraph: {
+    title: "Terms of Service | Tamizh Tech",
+    description: "Terms and conditions for TAMIZH TECH PRIVATE LIMITED.",
+    url: "https://www.tamizhtech.in/terms",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
+    type: "website",
+  },
+  twitter: { card: "summary", title: "Terms of Service | Tamizh Tech" },
 };
 
 export default function TermsPage() {
@@ -12,10 +21,10 @@ export default function TermsPage() {
     <div className="bg-background pt-32 pb-24 selection:bg-accent selection:text-white min-h-screen">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="mb-16 border-l-4 border-accent pl-10 py-4">
-          <h1 className="text-[10px] font-black text-accent uppercase tracking-[0.6em] mb-6 font-sans">Legal & Compliance</h1>
-          <h2 className="text-4xl md:text-5xl font-black text-text-primary tracking-tighter leading-[0.95] uppercase">
+          <p className="text-[10px] font-black text-accent uppercase tracking-[0.6em] mb-6 font-sans">Legal & Compliance</p>
+          <h1 className="text-4xl md:text-5xl font-black text-text-primary tracking-tighter leading-[0.95] uppercase">
             Terms of Service
-          </h2>
+          </h1>
           <p className="text-sm text-text-secondary leading-relaxed font-bold uppercase tracking-widest mt-6">
             Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
           </p>

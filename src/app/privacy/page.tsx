@@ -4,8 +4,17 @@ import { MoveRight } from "lucide-react";
 import { PRIVACY_POLICY_VERSION } from "@/lib/erpApi";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | TAMIZH TECH PRIVATE LIMITED",
+  title: "Privacy Policy | Tamizh Tech",
   description: "How TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) handles and protects your data.",
+  alternates: { canonical: "https://www.tamizhtech.in/privacy" },
+  openGraph: {
+    title: "Privacy Policy | Tamizh Tech",
+    description: "Data protection and privacy policy of TAMIZH TECH PRIVATE LIMITED.",
+    url: "https://www.tamizhtech.in/privacy",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
+    type: "website",
+  },
+  twitter: { card: "summary", title: "Privacy Policy | Tamizh Tech" },
 };
 
 export default function PrivacyPage() {
@@ -13,10 +22,10 @@ export default function PrivacyPage() {
     <div className="bg-background pt-32 pb-24 selection:bg-accent selection:text-white min-h-screen">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="mb-16 border-l-4 border-accent pl-10 py-4">
-          <h1 className="text-[10px] font-black text-accent uppercase tracking-[0.6em] mb-6 font-sans">Legal & Compliance</h1>
-          <h2 className="text-4xl md:text-5xl font-black text-text-primary tracking-tighter leading-[0.95] uppercase">
+          <p className="text-[10px] font-black text-accent uppercase tracking-[0.6em] mb-6 font-sans">Legal & Compliance</p>
+          <h1 className="text-4xl md:text-5xl font-black text-text-primary tracking-tighter leading-[0.95] uppercase">
             Privacy Policy
-          </h2>
+          </h1>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-text-secondary leading-relaxed font-bold uppercase tracking-widest mt-6">
             <span>Last Updated: December 11, 2026</span>
             <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono">

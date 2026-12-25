@@ -84,6 +84,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   addEntry('/robotics-competitions', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/robotics', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
   addEntry('/services/product-development', '2026-03-01T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/industries', '2026-12-24T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/research-and-development', '2026-12-24T00:00:00.000Z', 0.9, 'weekly');
+  addEntry('/research-and-development/deca', '2026-12-24T00:00:00.000Z', 0.9, 'weekly');
 
   // 3. Content Type Hub Pages
   addEntry('/blog', '2026-03-01T00:00:00.000Z', 0.8, 'weekly');

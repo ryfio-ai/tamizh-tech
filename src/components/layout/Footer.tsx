@@ -3,11 +3,16 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, ChevronUp, ChevronDown, ArrowRight, Sparkles, ExternalLink } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Mail, Phone, MapPin, ChevronUp, ChevronDown, ArrowRight, ExternalLink } from "lucide-react";
 import { FaLinkedin, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
-import { QuoteModal } from "@/components/forms/QuoteModal";
+import { trackMarketingEvent } from "@/lib/analytics";
 
-// ── Verified Social Links ───────────────────────────────────────────────────────
+const QuoteModal = dynamic(
+  () => import("@/components/forms/QuoteModal").then((m) => m.QuoteModal),
+  { ssr: false }
+);
+
 const socialLinks = [
   { icon: FaLinkedin, href: "https://www.linkedin.com/company/tamizh-tech-robotics-company", label: "LinkedIn" },
   { icon: FaInstagram, href: "https://www.instagram.com/tamizh_tech_robotics_company", label: "Instagram" },
@@ -19,12 +24,10 @@ export function Footer() {
   const [showTop, setShowTop] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [quoteService, setQuoteService] = useState<string | undefined>(undefined);
-  
-  // Mobile accordion states
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
-    solutions: false,
+    rd: false,
     services: false,
-    products: false,
+    store: false,
     company: false,
   });
 
@@ -39,367 +42,240 @@ export function Footer() {
   }, []);
 
   const openQuote = (serviceId?: string) => {
+    trackMarketingEvent("quote_modal_open", { location: "footer" });
     setQuoteService(serviceId);
     setIsQuoteOpen(true);
   };
 
   return (
     <>
-      {/* Back to Top Floating Trigger */}
       {showTop && (
         <button
+          type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#FF6B00] hover:bg-[#e05e00] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+          className="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-[#002B66] hover:bg-[#FF6A00] text-white flex items-center justify-center shadow-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6A00]"
           aria-label="Back to top"
         >
           <ChevronUp className="w-5 h-5" />
         </button>
       )}
 
-      <footer className="bg-white border-t border-[#E5E5E5] text-[#111111]">
-        {/* ── 1. Main 5-Column Navigation Section ── */}
+      <footer className="bg-white border-t border-slate-200 text-[#002B66]">
+        {/* Main 5-Column Corporate Navigation */}
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-          {/* Desktop 5 Columns */}
           <div className="hidden lg:grid grid-cols-5 gap-8 items-start">
-            {/* Column 1: Brand */}
+            {/* Brand */}
             <div className="space-y-4 pr-2">
-              <Link href="/" className="flex items-center gap-3 group">
+              <Link href="/" className="flex items-center gap-3">
                 <Image
                   src="/logo/TTRC LOGO.png"
                   alt="TAMIZH TECH PRIVATE LIMITED"
-                  width={44}
-                  height={44}
+                  width={42}
+                  height={42}
                   className="object-contain"
                 />
                 <div className="flex flex-col leading-none">
-                  <span className="text-lg font-extrabold tracking-tight text-[#111111]">
-                    TAMIZH<span className="text-[#FF6B00]">TECH</span>
+                  <span className="text-lg font-extrabold tracking-tight text-[#002B66]">
+                    TAMIZH <span className="text-[#9A3412]">TECH</span>
                   </span>
                   <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 mt-0.5">
                     Private Limited
                   </span>
                 </div>
               </Link>
+              <p className="text-xs font-bold text-[#002B66]">Engineering What&apos;s Next.</p>
               <p className="text-xs text-slate-600 leading-relaxed">
-                TamizhTech – a growing electronics & robotics startup from Coimbatore, Tamil Nadu. Electronics design, custom robotics, and precision manufacturing under one roof.
+                An Indian robotics and hardware technology company developing its own products and delivering end-to-end engineering and manufacturing solutions from Coimbatore, Tamil Nadu.
               </p>
-              <div className="pt-2 text-[11px] font-semibold text-slate-500 space-y-1">
-                <div className="flex items-center gap-1.5 text-slate-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                  <span>Turnkey PCB Assembly & 1–4L Fabrication</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-slate-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                  <span>High-Precision 3D Printing (FDM & SLA)</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-slate-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
-                  <span>Stainless Steel (SS 304/316) Laser Cutting</span>
-                </div>
-              </div>
             </div>
 
-            {/* Column 2: Solutions */}
+            {/* Engineering & Manufacturing */}
             <div className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-100 pb-2">
-                Industries Served
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#002B66] border-b border-slate-100 pb-2">
+                Engineering &amp; Mfg
               </h3>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href="/solutions/startups" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Hardware Startups
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/solutions" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Robotics & Automation OEMs
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/solutions" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Automotive & EV
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/solutions/industries" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Industrial Automation
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/solutions/colleges" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    R&D Labs & Competition Teams
-                  </Link>
-                </li>
+              <ul className="space-y-2 text-xs text-slate-600">
+                <li><Link href="/services/pcb-design-fabrication-assembly" className="hover:text-[#FF6A00]">PCB Fabrication &amp; Assembly</Link></li>
+                <li><Link href="/services/3d-printing" className="hover:text-[#FF6A00]">3D Printing &amp; Prototyping</Link></li>
+                <li><Link href="/services/laser-cutting" className="hover:text-[#FF6A00]">SS 304/316 Laser Cutting</Link></li>
+                <li><Link href="/embedded-systems-coimbatore" className="hover:text-[#FF6A00]">Embedded Systems</Link></li>
+                <li><Link href="/services/industrial-automation" className="hover:text-[#FF6A00]">Industrial Automation</Link></li>
+                <li><Link href="/services/product-development" className="hover:text-[#FF6A00]">Product Development</Link></li>
+                <li><Link href="/pcb-assembly-tamil-nadu" className="hover:text-[#FF6A00]">PCB Assembly Tamil Nadu</Link></li>
                 <li className="pt-1">
-                  <Link href="/solutions" className="text-xs font-bold text-[#FF6B00] hover:text-[#e05e00] inline-flex items-center gap-1">
-                    Explore All Solutions <ArrowRight className="w-3 h-3" />
+                  <Link href="/services" className="text-xs font-bold text-[#9A3412] hover:underline inline-flex items-center gap-1">
+                    All Capabilities <ArrowRight className="w-3 h-3" />
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Services */}
+            {/* R&D & Resources */}
             <div className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-100 pb-2">
-                Manufacturing Services
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#002B66] border-b border-slate-100 pb-2">
+                R&amp;D &amp; Resources
               </h3>
-              <ul className="space-y-2 text-xs">
-                <li className="pt-1 pb-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Core Capabilities</span>
-                  <div className="space-y-1.5 pl-2 border-l border-orange-200">
-                    <Link href="/services/pcb-design-fabrication-assembly" className="text-[#FF6B00] font-semibold hover:underline block">
-                      Turnkey PCB Assembly
-                    </Link>
-                    <Link href="/services/3d-printing" className="text-[#FF6B00] font-semibold hover:underline block">
-                      3D Printing (FDM + SLA)
-                    </Link>
-                    <Link href="/services/laser-cutting" className="text-[#FF6B00] font-semibold hover:underline block">
-                      SS Laser Cutting (SS 304/316)
-                    </Link>
-                  </div>
-                </li>
+              <ul className="space-y-2 text-xs text-slate-600">
                 <li>
-                  <Link href="/services/robotics-automation" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Robotics & Automation
+                  <Link href="/research-and-development/deca" className="font-semibold text-[#9A3412] hover:underline">
+                    DECA Poultry Robot (R&amp;D)
                   </Link>
                 </li>
-                <li>
-                  <Link href="/services/industrial-automation" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Industrial Automation (PLC/SCADA)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/pcb-assembly-tamil-nadu" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    PCB Assembly Tamil Nadu
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/embedded-systems-coimbatore" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Embedded Systems Coimbatore
-                  </Link>
-                </li>
-                <li className="pt-1">
-                  <Link href="/services" className="text-xs font-bold text-[#FF6B00] hover:text-[#e05e00] inline-flex items-center gap-1">
-                    View All Services <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </li>
+                <li><Link href="/research-and-development" className="hover:text-[#FF6A00]">Research &amp; Development</Link></li>
+                <li><Link href="/robotics" className="hover:text-[#FF6A00]">Robotics Engineering</Link></li>
+                <li><Link href="/projects" className="hover:text-[#FF6A00]">Engineering Projects</Link></li>
+                <li><Link href="/case-studies" className="hover:text-[#FF6A00]">Case Studies</Link></li>
+                <li><Link href="/blog" className="hover:text-[#FF6A00]">Technical Knowledge Centre</Link></li>
+                <li><Link href="/blog/pcb-engineering" className="hover:text-[#FF6A00]">PCB Engineering Guides</Link></li>
               </ul>
             </div>
 
-            {/* Column 4: Official Store & Products */}
+            {/* TTRC Store */}
             <div className="space-y-3">
               <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Products & Store
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#002B66]">
+                  TTRC Store
                 </h3>
-                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 bg-orange-100 text-[#FF6B00] rounded-full">
+                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 bg-slate-100 text-[#002B66] rounded">
                   ttrc.store
                 </span>
               </div>
-              <div className="p-4 rounded-2xl bg-orange-50/70 border border-orange-100/80 space-y-2.5">
-                <div className="text-xs font-black text-slate-900 uppercase tracking-tight">
-                  Official TamizhTech Store
-                </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div className="text-xs font-bold text-[#002B66]">Product E-Commerce</div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  All TamizhTech robotics and electronics products are available on our official store.
+                  Competition robots, electronics components, spares, and educational STEM kits are sold separately on our official store.
                 </p>
                 <a
                   href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=footer_store_card"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FF6B00] hover:bg-[#e05e00] text-white text-xs font-bold rounded-lg transition-colors shadow-2xs"
+                  onClick={() => trackMarketingEvent("store_click", { location: "footer" })}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002B66] hover:bg-[#FF6A00] text-white text-xs font-bold rounded-lg transition-colors"
                 >
-                  <span>Shop at TTRC.STORE</span>
+                  <span>Visit TTRC Store</span>
                   <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-              <div className="pt-2 text-xs">
-                <a
-                  href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=footer_store_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 hover:text-[#FF6B00] font-semibold flex items-center gap-1 transition-colors"
-                >
-                  <span>Buy our products at TTRC.STORE</span>
-                  <ExternalLink className="w-3 h-3 text-[#FF6B00]" />
                 </a>
               </div>
             </div>
 
-            {/* Column 5: Company & Club */}
+            {/* Company */}
             <div className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-100 pb-2">
-                Company & Club
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#002B66] border-b border-slate-100 pb-2">
+                Company
               </h3>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href="/about" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    About TamizhTech
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about#journey" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Company Journey
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about#gallery" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Facility & Lab Gallery
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/team" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Engineering Team
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/robotics-club/join" className="text-slate-600 hover:text-[#FF6B00] transition-colors block font-semibold text-[#FF6B00]">
-                    Tamizh Robotics Club (TRC)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/careers" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Careers &amp; Internships
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="text-slate-600 hover:text-[#FF6B00] transition-colors block">
-                    Contact Us & Quote Desk
-                  </Link>
-                </li>
+              <ul className="space-y-2 text-xs text-slate-600">
+                <li><Link href="/about" className="hover:text-[#FF6A00]">About Tamizh Tech</Link></li>
+                <li><Link href="/team" className="hover:text-[#FF6A00]">Leadership &amp; Team</Link></li>
+                <li><Link href="/industries" className="hover:text-[#FF6A00]">Industries Served</Link></li>
+                <li><Link href="/careers" className="hover:text-[#FF6A00]">Careers</Link></li>
+                <li><Link href="/robotics-club" className="hover:text-[#FF6A00]">Tamizh Robotics Club</Link></li>
+                <li><Link href="/contact" className="hover:text-[#FF6A00]">Contact &amp; RFQ Desk</Link></li>
               </ul>
             </div>
           </div>
 
-          {/* Mobile Accordion View (< 1024px) */}
-          <div className="lg:hidden space-y-4">
-            {/* Brand on Mobile */}
-            <div className="space-y-3 pb-4 border-b border-slate-100">
+          {/* Mobile Accordions */}
+          <div className="lg:hidden space-y-3">
+            <div className="space-y-2 pb-4 border-b border-slate-100">
               <Link href="/" className="flex items-center gap-3">
-                <Image src="/logo/TTRC LOGO.png" alt="Tamizh Tech" width={38} height={38} />
+                <Image src="/logo/TTRC LOGO.png" alt="Tamizh Tech" width={36} height={36} />
                 <div className="flex flex-col leading-none">
-                  <span className="text-base font-extrabold tracking-tight text-[#111111]">
-                    TAMIZH<span className="text-[#FF6B00]">TECH</span>
+                  <span className="text-base font-extrabold text-[#002B66]">
+                    TAMIZH <span className="text-[#9A3412]">TECH</span>
                   </span>
                   <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-slate-500 mt-0.5">
                     Private Limited
                   </span>
                 </div>
               </Link>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                TamizhTech – a growing electronics & robotics startup from Coimbatore, Tamil Nadu. Electronics design, custom robotics, and precision manufacturing under one roof.
-              </p>
+              <p className="text-xs text-slate-600">Engineering What&apos;s Next. — Coimbatore, Tamil Nadu, India.</p>
             </div>
 
-            {/* Accordion 1: Services */}
-            <div className="border-b border-slate-100 pb-3">
-              <button
-                type="button"
-                onClick={() => toggleAccordion("services")}
-                className="flex items-center justify-between w-full py-2 text-xs font-bold uppercase tracking-wider text-slate-900"
-              >
-                <span>Manufacturing Services</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${openAccordions.services ? "rotate-180" : ""}`} />
-              </button>
-              {openAccordions.services && (
-                <ul className="pt-2 pl-2 space-y-2 text-xs text-slate-600">
-                  <li><Link href="/services/pcb-design-fabrication-assembly" className="text-[#FF6B00] font-semibold">Turnkey PCB Assembly</Link></li>
-                  <li><Link href="/services/3d-printing" className="text-[#FF6B00] font-semibold">3D Printing (FDM + SLA)</Link></li>
-                  <li><Link href="/services/laser-cutting" className="text-[#FF6B00] font-semibold">SS Laser Cutting (SS 304/316)</Link></li>
-                  <li><Link href="/services/robotics-automation" className="hover:text-[#FF6B00]">Robotics & Automation</Link></li>
-                  <li><Link href="/services/industrial-automation" className="hover:text-[#FF6B00]">Industrial Automation</Link></li>
-                  <li><Link href="/services" className="font-bold text-[#FF6B00]">View All Services →</Link></li>
-                </ul>
-              )}
-            </div>
+            {[
+              {
+                key: "services",
+                title: "Engineering & Manufacturing",
+                links: [
+                  { label: "PCB Fabrication & Assembly", href: "/services/pcb-design-fabrication-assembly" },
+                  { label: "3D Printing", href: "/services/3d-printing" },
+                  { label: "SS 304/316 Laser Cutting", href: "/services/laser-cutting" },
+                  { label: "Embedded Systems", href: "/embedded-systems-coimbatore" },
+                  { label: "Industrial Automation", href: "/services/industrial-automation" },
+                  { label: "Product Development", href: "/services/product-development" },
+                ],
+              },
+              {
+                key: "rd",
+                title: "R&D & Resources",
+                links: [
+                  { label: "DECA Poultry Robot (R&D)", href: "/research-and-development/deca" },
+                  { label: "Research & Development", href: "/research-and-development" },
+                  { label: "Technical Knowledge Centre", href: "/blog" },
+                  { label: "Engineering Projects", href: "/projects" },
+                  { label: "Case Studies", href: "/case-studies" },
+                ],
+              },
+              {
+                key: "company",
+                title: "Company",
+                links: [
+                  { label: "About Tamizh Tech", href: "/about" },
+                  { label: "Leadership & Team", href: "/team" },
+                  { label: "Industries Served", href: "/industries" },
+                  { label: "Careers", href: "/careers" },
+                  { label: "Tamizh Robotics Club", href: "/robotics-club" },
+                  { label: "Contact", href: "/contact" },
+                ],
+              },
+            ].map((section) => (
+              <div key={section.key} className="border-b border-slate-100 pb-2">
+                <button
+                  type="button"
+                  onClick={() => toggleAccordion(section.key)}
+                  className="flex items-center justify-between w-full py-2 text-xs font-bold uppercase tracking-wider text-[#002B66]"
+                >
+                  <span>{section.title}</span>
+                  <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${openAccordions[section.key] ? "rotate-180" : ""}`} />
+                </button>
+                {openAccordions[section.key] && (
+                  <ul className="pt-1 pb-2 pl-2 space-y-2 text-xs text-slate-600">
+                    {section.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="hover:text-[#FF6A00]">{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
 
-            {/* Accordion 2: Products & Store */}
-            <div className="border-b border-slate-100 pb-3">
-              <button
-                type="button"
-                onClick={() => toggleAccordion("products")}
-                className="flex items-center justify-between w-full py-2 text-xs font-bold uppercase tracking-wider text-slate-900"
+            <div className="pt-2">
+              <a
+                href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=mobile_footer_store"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackMarketingEvent("store_click", { location: "mobile_footer" })}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#002B66] hover:text-[#FF6A00]"
               >
-                <span>Products & Store</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${openAccordions.products ? "rotate-180" : ""}`} />
-              </button>
-              {openAccordions.products && (
-                <ul className="pt-2 pl-2 space-y-2 text-xs text-slate-600">
-                  <li>
-                    <a
-                      href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=mobile_footer_store"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#FF6B00] font-semibold flex items-center gap-1.5"
-                    >
-                      <span>Buy our products at TTRC.STORE</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </li>
-                </ul>
-              )}
-            </div>
-
-            {/* Accordion 3: Solutions */}
-            <div className="border-b border-slate-100 pb-3">
-              <button
-                type="button"
-                onClick={() => toggleAccordion("solutions")}
-                className="flex items-center justify-between w-full py-2 text-xs font-bold uppercase tracking-wider text-slate-900"
-              >
-                <span>Industries Served</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${openAccordions.solutions ? "rotate-180" : ""}`} />
-              </button>
-              {openAccordions.solutions && (
-                <ul className="pt-2 pl-2 space-y-2 text-xs text-slate-600">
-                  <li><Link href="/solutions/startups" className="hover:text-[#FF6B00]">Hardware Startups</Link></li>
-                  <li><Link href="/solutions" className="hover:text-[#FF6B00]">Robotics & Automation OEMs</Link></li>
-                  <li><Link href="/solutions" className="hover:text-[#FF6B00]">Automotive & EV</Link></li>
-                  <li><Link href="/solutions/industries" className="hover:text-[#FF6B00]">Industrial Automation</Link></li>
-                  <li><Link href="/solutions/colleges" className="hover:text-[#FF6B00]">R&D Labs & Teams</Link></li>
-                </ul>
-              )}
-            </div>
-
-            {/* Accordion 4: Company */}
-            <div className="border-b border-slate-100 pb-3">
-              <button
-                type="button"
-                onClick={() => toggleAccordion("company")}
-                className="flex items-center justify-between w-full py-2 text-xs font-bold uppercase tracking-wider text-slate-900"
-              >
-                <span>Company & Club</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${openAccordions.company ? "rotate-180" : ""}`} />
-              </button>
-              {openAccordions.company && (
-                <ul className="pt-2 pl-2 space-y-2 text-xs text-slate-600">
-                  <li><Link href="/about" className="hover:text-[#FF6B00]">About TamizhTech</Link></li>
-                  <li><Link href="/about#journey" className="hover:text-[#FF6B00]">Company Journey</Link></li>
-                  <li><Link href="/about#gallery" className="hover:text-[#FF6B00]">Facility & Lab Gallery</Link></li>
-                  <li><Link href="/team" className="hover:text-[#FF6B00]">Engineering Team</Link></li>
-                  <li><Link href="/robotics-club/join" className="hover:text-[#FF6B00]">Robotics Club</Link></li>
-                  <li><Link href="/contact" className="hover:text-[#FF6B00]">Contact Us</Link></li>
-                </ul>
-              )}
+                <span>Visit TTRC Store (ttrc.store)</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>
 
-        {/* ── 2. Conversion Strip ("Have a design? Let's manufacture it.") ── */}
-        <div className="bg-slate-50 border-t border-b border-[#E5E5E5] py-8">
+        {/* Request a Quote Band */}
+        <div className="bg-slate-50 border-t border-b border-slate-200 py-8">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left space-y-1">
-              <div className="flex items-center justify-center md:justify-start gap-2">
-                <Sparkles className="w-4 h-4 text-[#FF6B00]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
-                  Hardware Prototyping & Batch Manufacturing
-                </span>
-              </div>
-              <h4 className="text-xl md:text-2xl font-black text-slate-900 font-heading">
-                Have a design? <span className="text-[#FF6B00]">Let&apos;s manufacture it.</span>
-              </h4>
-              <p className="text-xs text-slate-500">
-                Direct factory quotation for Turnkey PCB assembly, 3D printing and stainless steel laser cutting in Coimbatore.
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
+                Engineering &amp; Manufacturing Desk
+              </span>
+              <h2 className="text-xl md:text-2xl font-black text-[#002B66] font-heading">
+                Ready to move from concept to manufactured hardware?
+              </h2>
+              <p className="text-xs text-slate-600">
+                Share Gerber, STEP, STL, or DXF files for a direct engineering review from Coimbatore.
               </p>
             </div>
 
@@ -407,49 +283,60 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => openQuote()}
-                className="px-6 py-3 bg-[#FF6B00] hover:bg-[#e05e00] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                className="px-6 py-3 bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-sm transition-colors cursor-pointer"
               >
-                Get a Quote
+                Request a Quote
               </button>
               <a
-                href="https://wa.me/918148045030?text=Hi%20TamizhTech,%20I%20have%20design%20files%20(CAD%20/%20Gerber%20/%20DXF)%20ready%20for%20manufacturing.%20Please%20share%20quotation%20details."
+                href="https://wa.me/918148045030?text=Hi%20Tamizh%20Tech,%20I%20would%20like%20to%20discuss%20an%20engineering%20or%20manufacturing%20requirement."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-xs rounded-xl shadow-2xs transition-colors"
+                onClick={() => trackMarketingEvent("whatsapp_click", { location: "footer" })}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-100 text-[#002B66] border border-slate-300 font-semibold text-xs rounded-full transition-colors"
               >
                 <FaWhatsapp className="w-4 h-4 text-emerald-600" />
-                <span>Upload via WhatsApp</span>
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* ── 3. Verified Contact Details & Social Profiles ── */}
+        {/* Contact Details & Social */}
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-600">
-            {/* NAP Info */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-y-2 gap-x-6 text-center md:text-left">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                  <span><strong className="text-slate-800">Corporate Working Office:</strong> Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107</span>
+                  <MapPin className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                  <span><strong className="text-[#002B66]">Headquarters:</strong> Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107, India</span>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-slate-500">
                   <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span><strong className="text-slate-600">Registered Address:</strong> DNo 14/34, Kalarpatti, Idappadi, Salem, Tamil Nadu, India, 637101</span>
+                  <span><strong className="text-slate-600">Registered Office:</strong> DNo 14/34, Kalarpatti, Idappadi, Salem, Tamil Nadu 637101, India</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                <a href="tel:+918148045030" className="hover:text-[#FF6B00]">+91 8148045030</a>
+                <Phone className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                <a
+                  href="tel:+918148045030"
+                  onClick={() => trackMarketingEvent("phone_click", { location: "footer" })}
+                  className="hover:text-[#FF6A00]"
+                >
+                  +91 81480 45030
+                </a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                <a href="mailto:tamizhtechpvtltd@gmail.com" className="hover:text-[#FF6B00]">tamizhtechpvtltd@gmail.com</a>
+                <Mail className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                <a
+                  href="mailto:tamizhtechpvtltd@gmail.com"
+                  onClick={() => trackMarketingEvent("email_click", { location: "footer" })}
+                  className="hover:text-[#FF6A00]"
+                >
+                  tamizhtechpvtltd@gmail.com
+                </a>
               </div>
             </div>
 
-            {/* Official Social Icons */}
             <div className="flex items-center gap-3">
               {socialLinks.map((item) => {
                 const Icon = item.icon;
@@ -459,7 +346,12 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-full bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 flex items-center justify-center text-slate-600 hover:text-[#FF6B00] transition-colors"
+                    onClick={
+                      item.label === "WhatsApp"
+                        ? () => trackMarketingEvent("whatsapp_click", { location: "footer_social" })
+                        : undefined
+                    }
+                    className="w-8 h-8 rounded-full bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 flex items-center justify-center text-slate-600 hover:text-[#FF6A00] transition-colors"
                     aria-label={item.label}
                   >
                     <Icon className="w-4 h-4" />
@@ -470,36 +362,27 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ── 4. Legal & Trust Bar ── */}
-        <div className="border-t border-[#E5E5E5] bg-slate-50 py-4 text-[11px] text-slate-500">
+        {/* Legal Bar */}
+        <div className="border-t border-slate-200 bg-slate-50 py-4 text-[11px] text-slate-500">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               © 2026 TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878). All rights reserved.
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/privacy" className="hover:text-[#FF6B00] transition-colors">
-                Privacy Policy
-              </Link>
+              <Link href="/privacy" className="hover:text-[#FF6A00]">Privacy Policy</Link>
               <span className="text-slate-300">•</span>
-              <Link href="/terms" className="hover:text-[#FF6B00] transition-colors">
-                Terms & Conditions
-              </Link>
+              <Link href="/terms" className="hover:text-[#FF6A00]">Terms &amp; Conditions</Link>
               <span className="text-slate-300">•</span>
-              <Link href="/cookies" className="hover:text-[#FF6B00] transition-colors">
-                Cookie Policy
-              </Link>
+              <Link href="/cookies" className="hover:text-[#FF6A00]">Cookie Policy</Link>
               <span className="text-slate-300">•</span>
-              <Link href="/sitemap.xml" className="hover:text-[#FF6B00] transition-colors">
-                Sitemap
-              </Link>
+              <Link href="/sitemap.xml" className="hover:text-[#FF6A00]">Sitemap</Link>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Quote Modal bound to footer CTA */}
-      <QuoteModal isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)} defaultService={quoteService} />
+      {isQuoteOpen && <QuoteModal isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)} defaultService={quoteService} />}
     </>
   );
 }

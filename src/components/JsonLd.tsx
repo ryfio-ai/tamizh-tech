@@ -9,12 +9,13 @@ export function GlobalSiteGraphSchema() {
         "@id": "https://www.tamizhtech.in/#organization",
         "name": "TAMIZH TECH PRIVATE LIMITED",
         "legalName": "TAMIZH TECH PRIVATE LIMITED",
-        "alternateName": ["TamizhTech", "TTRC", "Tamizh Tech Private Limited"],
+        "alternateName": ["Tamizh Tech", "TamizhTech", "TTRC", "Tamizh Tech Private Limited"],
         "identifier": "U28299TZ2026PTC041878",
+        "slogan": "Engineering What's Next.",
         "url": "https://www.tamizhtech.in/",
         "logo": "https://www.tamizhtech.in/logo.png",
-        "image": "https://www.tamizhtech.in/hero-robotics.jpg",
-        "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an electronics and robotics hardware startup in Coimbatore, Tamil Nadu offering turnkey PCB assembly, 3D printing (FDM + SLA), and stainless steel fiber laser cutting (SS 304 & SS 316).",
+        "image": "https://www.tamizhtech.in/hero-combined.jpg",
+        "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an Indian robotics and hardware engineering company headquartered in Kurumbapalayam, Coimbatore, Tamil Nadu, providing PCB fabrication and assembly, 3D printing, SS 304/316 laser cutting, embedded systems, industrial automation, and custom product development.",
         "telephone": "+918148045030",
         "email": "tamizhtechpvtltd@gmail.com",
         "founders": [
@@ -48,14 +49,26 @@ export function GlobalSiteGraphSchema() {
           { "@type": "Country", "name": "India" }
         ],
         "priceRange": "$$",
+        "brand": [
+          { "@type": "Brand", "name": "Tamizh Tech", "url": "https://www.tamizhtech.in/" },
+          { "@type": "Brand", "name": "TTRC", "url": "https://www.ttrc.store/" }
+        ],
+        "owns": {
+          "@id": "https://www.ttrc.store/#store"
+        },
         "sameAs": [
-          "https://www.ttrc.store",
-          "https://www.instagram.com/tamizhtech",
           "https://www.instagram.com/tamizh_tech_robotics_company",
-          "https://www.linkedin.com/company/tamizhtech",
           "https://www.linkedin.com/company/tamizh-tech-robotics-company",
-          "https://youtube.com/@covaiscientist"
+          "https://www.youtube.com/@covaiscientist"
         ]
+      },
+      {
+        "@type": "OnlineStore",
+        "@id": "https://www.ttrc.store/#store",
+        "name": "TTRC Store",
+        "url": "https://www.ttrc.store/",
+        "description": "Official product e-commerce brand of TAMIZH TECH PRIVATE LIMITED for competition robots, robotics components, spares, and educational STEM kits.",
+        "parentOrganization": { "@id": "https://www.tamizhtech.in/#organization" }
       },
       {
         "@type": "WebSite",
@@ -98,18 +111,34 @@ export function GlobalSiteGraphSchema() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is your Minimum Order Quantity (MOQ) for manufacturing?",
+            "name": "What is Tamizh Tech and where is it located?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We have no minimum order quantity for rapid prototypes. You can order as few as 1 single piece for PCB assembly, 3D printing, or stainless steel laser cutting to test and validate your engineering design. For commercial deployments, we scale seamlessly from small pilot batches to volume production runs."
+              "text": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an Indian robotics and hardware engineering company headquartered in Kurumbapalayam, Coimbatore, Tamil Nadu, India. We develop our own robotics products and provide PCB manufacturing, embedded systems, rapid prototyping, industrial automation, and custom product development."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the typical turnaround time for prototypes and production batches?",
+            "name": "What is DECA and is it commercially available?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Rapid prototype orders are dispatched quickly once design files and components are verified, backed by engineering DFM reviews. Production batches depend on component availability and complexity."
+              "text": "DECA is a Smart Broiler Poultry Management Robot currently under research and development by Tamizh Tech. It is designed to assist poultry farm operators with litter management, environmental monitoring (ammonia, CO2, temperature, humidity, and litter moisture), and intelligent alerts. DECA is not commercially available yet; pilot interest is open."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is your Minimum Order Quantity (MOQ) for manufacturing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We have no minimum order quantity for rapid prototyping. You can order as few as 1 single piece for PCB assembly, 3D printing, or stainless steel laser cutting to test and validate your engineering design. For commercial deployments, we scale from small pilot batches to volume production runs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the typical turnaround time for PCB fabrication and prototypes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turnaround time is evaluated per project after reviewing your Gerber, STEP, STL, or DXF files. Bare PCB fabrication typically takes 5 to 8 working days and turnkey PCB assembly takes 8 to 12 working days depending on component availability. Fast-track prototype schedules are evaluated on request."
             }
           },
           {
@@ -125,39 +154,23 @@ export function GlobalSiteGraphSchema() {
             "name": "Which metals do you cut with your fiber laser?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Our CNC fiber laser cutting service is dedicated strictly to Stainless Steel (SS 304 and SS 316) sheet and plate. We do NOT cut wood, MDF, acrylic, aluminum, or mild steel on this machine, preventing cross-contamination and delivering burr-free edges."
+              "text": "Our CNC fiber laser cutting service is dedicated strictly to Stainless Steel (SS 304 and SS 316) sheet and plate. We do NOT cut wood, MDF, acrylic, aluminum, or mild steel on this machine, preventing cross-contamination and delivering clean mechanical tolerances."
             }
           },
           {
             "@type": "Question",
-            "name": "Do you handle component sourcing, or can we supply our own parts?",
+            "name": "Do you provide embedded systems development and custom product engineering?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We offer both Full Turnkey and Consigned (Kitted) assembly. Under Full Turnkey, we source authentic components directly from authorized distributors. Under Consigned or Partial Turnkey, you supply your custom ICs or proprietary modules, and we procure passives and assemble."
+              "text": "Yes. Tamizh Tech provides embedded systems hardware and firmware development around ESP32, STM32, and RP2040, along with IoT telemetry, Edge AI hardware, and end-to-end concept-to-delivery product development in Coimbatore."
             }
           },
           {
             "@type": "Question",
-            "name": "What quality assurance and testing procedures are performed before dispatch?",
+            "name": "How can businesses request engineering or manufacturing services?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every assembled PCB and fabricated assembly undergoes strict visual inspection and electrical continuity testing before leaving our facility."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you ship manufactured hardware across India?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. All hardware is securely packaged in electrostatic discharge (ESD) shielding, moisture barriers, and custom foam inserts, then dispatched Pan-India directly from our manufacturing hub in Coimbatore, Tamil Nadu."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I get a manufacturing quote and what are the payment terms?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can click 'Get a Quote' on our website to upload your Gerber, STEP, STL, or DXF files, or chat with our engineering team on WhatsApp at +91 81480 45030. We provide detailed line-item quotes with clear lead times."
+              "text": "Use the Request a Quote button on our website to share Gerber, STEP, STL, or DXF files, submit an enquiry at tamizhtech.in/contact, email tamizhtechpvtltd@gmail.com, or call/WhatsApp our Coimbatore engineering desk at +91 81480 45030."
             }
           }
         ]
@@ -190,7 +203,7 @@ export function OrganizationSchema() {
       "height": 500
     },
     "image": "https://www.tamizhtech.in/hero-robotics.jpg",
-    "foundingDate": "2024-10-22",
+    "foundingDate": "2026",
     "founders": [
       { "@type": "Person", "name": "Krishnan Tamizharasan", "jobTitle": "Managing Director" },
       { "@type": "Person", "name": "Sathish Kumar P.", "jobTitle": "Director" }
@@ -226,13 +239,14 @@ export function OrganizationSchema() {
       { "@type": "AdministrativeArea", "name": "Tamil Nadu" },
       { "@type": "Country", "name": "India" }
     ],
+    "brand": [
+      { "@type": "Brand", "name": "Tamizh Tech", "url": "https://www.tamizhtech.in/" },
+      { "@type": "Brand", "name": "TTRC", "url": "https://www.ttrc.store/" }
+    ],
     "sameAs": [
-      "https://www.ttrc.store",
-      "https://www.instagram.com/tamizhtech",
       "https://www.instagram.com/tamizh_tech_robotics_company",
-      "https://www.linkedin.com/company/tamizhtech",
       "https://www.linkedin.com/company/tamizh-tech-robotics-company",
-      "https://youtube.com/@covaiscientist"
+      "https://www.youtube.com/@covaiscientist"
     ],
     "contactPoint": [{
       "@type": "ContactPoint",
@@ -297,13 +311,14 @@ export function LocalBusinessSchema() {
       { "@type": "AdministrativeArea", "name": "Tamil Nadu" },
       { "@type": "Country", "name": "India" }
     ],
+    "brand": [
+      { "@type": "Brand", "name": "Tamizh Tech", "url": "https://www.tamizhtech.in/" },
+      { "@type": "Brand", "name": "TTRC", "url": "https://www.ttrc.store/" }
+    ],
     "sameAs": [
-      "https://www.ttrc.store",
-      "https://www.instagram.com/tamizhtech",
       "https://www.instagram.com/tamizh_tech_robotics_company",
-      "https://www.linkedin.com/company/tamizhtech",
       "https://www.linkedin.com/company/tamizh-tech-robotics-company",
-      "https://youtube.com/@covaiscientist"
+      "https://www.youtube.com/@covaiscientist"
     ]
   };
   return (

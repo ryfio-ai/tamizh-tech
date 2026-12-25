@@ -467,11 +467,11 @@ export default function ServicesPage() {
                   Contact Our Team <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>
-              <Link href="/products" className="w-full sm:w-auto">
+              <a href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=services_cta" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" className="w-full justify-center text-sm font-bold text-text-primary border-border hover:bg-subtle px-8 py-3 rounded-lg">
-                  Explore Products
+                  Visit TTRC Store
                 </Button>
-              </Link>
+              </a>
             </div>
           </AnimatedSection>
         </div>

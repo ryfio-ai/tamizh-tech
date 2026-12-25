@@ -2,10 +2,10 @@
 @config "../../tailwind.config.ts";
 
 @theme {
-  --color-accent: #FF6A00;
-  --color-accent-hover: #E05300;
-  --color-accent-soft: rgba(255, 106, 0, 0.06);
-  --color-accent-glow: rgba(255, 106, 0, 0.15);
+  --color-accent: #C2410C;
+  --color-accent-hover: #9A3412;
+  --color-accent-soft: rgba(194, 65, 12, 0.06);
+  --color-accent-glow: rgba(194, 65, 12, 0.15);
 }
 
 @layer base {
@@ -26,18 +26,18 @@
     --text-muted:        #222222; /* Dark Neutral */
     --text-subtle:       #333333;
     --text-contrast:     #FFFFFF;
-    /* ── Accent ───────────────────────────────── */
-    --accent:            #FF6A00;
-    --accent-hover:      #E05300;
-    --accent-soft:       rgba(255, 106, 0, 0.06);
-    --accent-glow:       rgba(255, 106, 0, 0.15);
+    /* ── Accent (WCAG AA 4.5:1+ compliant on white/light surfaces) ── */
+    --accent:            #C2410C;
+    --accent-hover:      #9A3412;
+    --accent-soft:       rgba(194, 65, 12, 0.06);
+    --accent-glow:       rgba(194, 65, 12, 0.15);
     /* Deprecated but kept for code compatibility */
-    --accent-blue:       #FF6A00;
-    --accent-blue-hover: #E05300;
-    --accent-blue-soft:  rgba(255, 106, 0, 0.06);
-    --accent-blue-glow:  rgba(255, 106, 0, 0.15);
-    --accent-teal:       #FF6A00;
-    --accent-teal-soft:  rgba(255, 106, 0, 0.06);
+    --accent-blue:       #C2410C;
+    --accent-blue-hover: #9A3412;
+    --accent-blue-soft:  rgba(194, 65, 12, 0.06);
+    --accent-blue-glow:  rgba(194, 65, 12, 0.15);
+    --accent-teal:       #C2410C;
+    --accent-teal-soft:  rgba(194, 65, 12, 0.06);
     /* ── Borders ──────────────────────────────── */
     --border:            #E5E5E5;
     --border-hover:      #B3B3B3;
@@ -91,7 +91,7 @@
 
   /* Headings — Space Grotesk */
   h1, .font-display {
-    color: #002B66 !important;
+    color: #002B66;
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: var(--tracking-hero);
@@ -99,7 +99,7 @@
   }
 
   h2, h3, h4, h5, h6, .font-heading, .heading-blue {
-    color: #002B66 !important;
+    color: #002B66;
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: var(--tracking-h2);
@@ -127,9 +127,9 @@
     letter-spacing: 0;
   }
 
-  /* 2. All Subheadings / Eyebrows / Subtitles / Badges -> Orange */
+  /* 2. All Subheadings / Eyebrows / Subtitles / Badges -> Accessible Brand Orange */
   .subheading, .sub-heading, .eyebrow, .subtitle, .tag, .text-accent, .text-subheading {
-    color: #FF6A00 !important; /* Orange for Sub Headings */
+    color: #9A3412 !important;
     font-weight: 700;
   }
 
@@ -376,44 +376,44 @@ textarea:-webkit-autofill {
 
 /* ── Custom Utilities for Reliable Coloring ── */
 .text-accent {
-  color: #FF6A00 !important;
+  color: #9A3412 !important;
 }
 .bg-accent {
-  background-color: #FF6A00 !important;
+  background-color: #C2410C !important;
 }
 .hover\:bg-accent-hover:hover {
-  background-color: #E05300 !important;
+  background-color: #9A3412 !important;
 }
 .border-accent {
-  border-color: #FF6A00 !important;
+  border-color: #C2410C !important;
 }
 .decoration-accent {
-  text-decoration-color: #FF6A00 !important;
+  text-decoration-color: #C2410C !important;
 }
 .btn-primary-orange {
-  background-color: #E05300 !important;
+  background-color: #C2410C !important;
   color: #FFFFFF !important;
-  border-color: #E05300 !important;
+  border-color: #C2410C !important;
 }
 .btn-primary-orange:hover {
-  background-color: #C44600 !important;
-  border-color: #C44600 !important;
+  background-color: #9A3412 !important;
+  border-color: #9A3412 !important;
 }
 .btn-outline-orange {
   background-color: transparent !important;
-  color: #FF6A00 !important;
-  border-color: #FF6A00 !important;
+  color: #C2410C !important;
+  border-color: #C2410C !important;
 }
 .btn-outline-orange:hover {
-  background-color: #FF6A00 !important;
+  background-color: #C2410C !important;
   color: #FFFFFF !important;
-  border-color: #FF6A00 !important;
+  border-color: #C2410C !important;
 }
 .text-heading {
   color: #002B66 !important;
 }
 .text-subheading {
-  color: #FF6A00 !important;
+  color: #9A3412 !important;
 }
 .text-text-primary {
   color: #000000 !important;

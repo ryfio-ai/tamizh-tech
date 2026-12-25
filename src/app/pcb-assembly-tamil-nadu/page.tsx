@@ -9,27 +9,28 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "PCB Assembly & Fabrication in Tamil Nadu | TAMIZH TECH PRIVATE LIMITED",
+  title: "PCB Assembly & Fabrication Tamil Nadu | Tamizh Tech",
   description:
-    "Turnkey PCB fabrication and SMT/THT assembly in Tamil Nadu from our Coimbatore facility. 1–4 layer FR-4 boards, HASL/ENIG finish, no prototype MOQ, 5–8 day bare boards & 8–12 day PCBA.",
-  keywords: [
-    "PCB assembly Tamil Nadu",
-    "PCB fabrication Tamil Nadu",
-    "SMT assembly Coimbatore",
-    "turnkey PCBA Chennai Coimbatore Hosur",
-    "FR-4 PCB prototype India",
-  ],
+    "Turnkey 1–4 layer FR-4 PCB fabrication and SMT/THT assembly from Coimbatore for Tamil Nadu. HASL/ENIG finish, no prototype MOQ, and Pan-India dispatch.",
   alternates: {
     canonical: "https://www.tamizhtech.in/pcb-assembly-tamil-nadu",
   },
   openGraph: {
-    title: "PCB Assembly & Fabrication in Tamil Nadu | TAMIZH TECH PRIVATE LIMITED",
+    title: "PCB Assembly & Fabrication Tamil Nadu | Tamizh Tech",
     description:
-      "Turnkey 1–4 layer FR-4 PCB fabrication and SMT/THT assembly from Coimbatore, serving Chennai, Hosur, Madurai, Trichy, Salem, and Erode.",
+      "Turnkey 1–4 layer FR-4 PCB fabrication and SMT/THT assembly from Coimbatore, serving Chennai, Hosur, Salem, Erode, Madurai, and Trichy.",
     url: "https://www.tamizhtech.in/pcb-assembly-tamil-nadu",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/pcb.jpg", width: 1200, height: 630, alt: "PCB Assembly and Fabrication Tamil Nadu" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PCB Assembly & Fabrication Tamil Nadu | Tamizh Tech",
+    description:
+      "1–4 layer FR-4 PCB fabrication, SMT/THT assembly, and prototype PCBA serving Tamil Nadu from Coimbatore.",
+    images: ["/pcb.jpg"],
   },
 };
 

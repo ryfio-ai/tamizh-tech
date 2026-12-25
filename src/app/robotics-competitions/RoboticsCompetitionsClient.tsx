@@ -2,17 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { 
-  Trophy, 
-  ExternalLink, 
-  ArrowRight, 
-  CheckCircle, 
-  ShieldCheck, 
-  Wrench, 
-  Compass, 
-  Zap, 
-  Bot, 
-  ChevronRight 
+import {
+  Trophy,
+  ExternalLink,
+  ArrowRight,
+  CheckCircle,
+  ShieldCheck,
+  Wrench,
+  Compass,
+  Zap,
+  Bot,
+  ChevronRight
 } from "lucide-react";
 import { QuoteModal } from "@/components/forms/QuoteModal";
 import { Card } from "@/components/ui/Card";
@@ -73,7 +73,7 @@ export default function RoboticsCompetitionsClient() {
       desc: "Zero-friction dual-propeller air cushion vehicle maneuvering over land and water surfaces with aerodynamic rudder servo linkages.",
       specs: "Lightweight hull • Central lift fan • 2.4GHz RC yaw rudders",
       guideHref: "/events/competition/general-robotics",
-      kitHref: "/robokits/hovercraft",
+      kitHref: "https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=competitions",
       icon: Bot
     }
   ];

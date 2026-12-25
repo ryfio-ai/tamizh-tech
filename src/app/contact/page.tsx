@@ -160,7 +160,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Direct Line / WhatsApp</p>
-                    <a href="tel:+918148045030" className="text-base font-bold text-slate-900 hover:text-accent transition-colors">+91 81480 45030</a>
+                    <a href="tel:+918148045030" onClick={() => trackMarketingEvent("phone_click", { location: "contact_page" })} className="text-base font-bold text-slate-900 hover:text-accent transition-colors">+91 81480 45030</a>
                     <p className="text-xs text-slate-500 mt-0.5">Mon - Sat, 9:00 AM - 7:00 PM IST</p>
                   </div>
                 </div>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Official Inquiry Email</p>
-                    <a href="mailto:tamizhtechpvtltd@gmail.com" className="text-base font-bold text-slate-900 hover:text-accent transition-colors break-all">tamizhtechpvtltd@gmail.com</a>
+                    <a href="mailto:tamizhtechpvtltd@gmail.com" onClick={() => trackMarketingEvent("email_click", { location: "contact_page" })} className="text-base font-bold text-slate-900 hover:text-accent transition-colors break-all">tamizhtechpvtltd@gmail.com</a>
                     <p className="text-xs text-slate-500 mt-0.5">Responses within 24 business hours</p>
                   </div>
                 </div>

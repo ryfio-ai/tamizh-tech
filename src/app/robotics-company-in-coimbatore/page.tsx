@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -138,11 +138,11 @@ export default function RoboticsCompanyCoimbatorePage() {
                 Choose us to secure local engineering support, direct factory pricing, robust hardware structures, and full compliance with GST invoicing rules.
               </p>
               <div className="flex gap-4">
-                <Link href="/products">
-                  <Button variant="primary">Shop Products</Button>
-                </Link>
+                <a href="https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=website&utm_campaign=cbe_robotics_page" target="_blank" rel="noopener noreferrer">
+                  <Button variant="primary">Visit TTRC Store</Button>
+                </a>
                 <Link href="/contact">
-                  <Button variant="secondary">Book Campus Demo</Button>
+                  <Button variant="secondary">Request a Quote</Button>
                 </Link>
               </div>
             </div>

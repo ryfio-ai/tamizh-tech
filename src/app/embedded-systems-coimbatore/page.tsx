@@ -9,27 +9,28 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "Embedded Systems & IoT Hardware in Coimbatore | TAMIZH TECH PRIVATE LIMITED",
+  title: "Embedded Systems & IoT | Coimbatore | Tamizh Tech",
   description:
-    "Custom embedded systems, ESP32/STM32 hardware design, motor controllers, and IoT controller boards engineered and assembled in Coimbatore, Tamil Nadu.",
-  keywords: [
-    "embedded systems company Coimbatore",
-    "IoT hardware development Tamil Nadu",
-    "ESP32 custom PCB Coimbatore",
-    "STM32 firmware hardware Coimbatore",
-    "custom motor controller PCB India",
-  ],
+    "Custom embedded systems, ESP32/STM32/RP2040 hardware design, firmware development, motor controllers, and IoT hardware built in Coimbatore, India.",
   alternates: {
     canonical: "https://www.tamizhtech.in/embedded-systems-coimbatore",
   },
   openGraph: {
-    title: "Embedded Systems & IoT Hardware in Coimbatore | TAMIZH TECH PRIVATE LIMITED",
+    title: "Embedded Systems & IoT | Coimbatore | Tamizh Tech",
     description:
-      "Schematic design, 1–4 layer PCB layout, STM32/ESP32 firmware bring-up, 3D printed enclosures, and SS 304/316 hardware brackets under one roof in Coimbatore.",
+      "Schematic design, 1–4 layer PCB layout, STM32/ESP32/RP2040 firmware bring-up, 3D printed enclosures, and SS 304/316 hardware brackets in Coimbatore.",
     url: "https://www.tamizhtech.in/embedded-systems-coimbatore",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/pcb.jpg", width: 1200, height: 630, alt: "Embedded Systems Engineering Coimbatore" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Embedded Systems & IoT | Coimbatore | Tamizh Tech",
+    description:
+      "ESP32, STM32, RP2040 embedded hardware, firmware, and IoT product development in Coimbatore.",
+    images: ["/pcb.jpg"],
   },
 };
 

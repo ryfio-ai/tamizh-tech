@@ -1,14 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { 
-  Factory, 
-  Settings, 
-  Layers, 
-  Globe, 
-  ShieldCheck, 
-  Database, 
-  MoveRight, 
+import {
+  Factory,
+  Settings,
+  Layers,
+  Globe,
+  ShieldCheck,
+  Database,
+  MoveRight,
   Send,
   Cpu,
   Monitor,
@@ -24,23 +24,28 @@ import { RoboticsIcon, AIIcon, IoTIcon, EmbeddedIcon, AutomationIcon, MfgIcon } 
 import IndustrialConsultationForm from "@/components/forms/IndustrialConsultationForm";
 
 export const metadata: Metadata = {
-  title: "Industrial Automation & Robotics Solutions | Coimbatore | Tamizh Tech",
-  description: "Specialized B2B industrial engineering solutions including PLC programming, Machine Vision (OpenCV), AGVs/AMRs, and predictive IoT monitoring nodes for factory floors.",
-  keywords: [
-    "industrial automation company coimbatore",
-    "robotics company in tamil nadu",
-    "plc programming coimbatore",
-    "machine vision systems tamil nadu"
-  ],
+  title: "Industrial Automation & Robotics | Coimbatore | Tamizh Tech",
+  description:
+    "Industrial automation, PLC/SCADA engineering, machine vision, AGV/AMR robotics, and IoT monitoring solutions built in Coimbatore, Tamil Nadu.",
   alternates: {
     canonical: "https://www.tamizhtech.in/industries",
   },
   openGraph: {
-    title: "Industrial Automation & Robotics Integration | Tamizh Tech",
-    description: "Empowering factory floors with custom robotics, vision checks, and IoT dashboards. Coimbatore engineering core.",
+    title: "Industrial Automation & Robotics | Coimbatore | Tamizh Tech",
+    description:
+      "Custom industrial automation, PLC/SCADA engineering, machine vision, and robotics solutions from Coimbatore.",
     url: "https://www.tamizhtech.in/industries",
-    type: "website"
-  }
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Tamizh Tech Industrial Automation Solutions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Industrial Automation & Robotics | Coimbatore | Tamizh Tech",
+    description: "PLC/SCADA, machine vision, IoT monitoring, and custom robotics from Coimbatore.",
+    images: ["/logo/banner.png"],
+  },
 };
 
 const solutions = [
@@ -155,23 +160,23 @@ export default function IndustriesPage() {
       />
 
       <div className="container mx-auto px-6 py-16">
-        
+
         {/* Solutions Grid */}
         <div className="space-y-8 mb-24">
           {solutions.map((item) => (
-            <div 
-              key={item.id} 
+            <div
+              key={item.id}
               id={item.id}
               className="bg-white border border-border flex flex-col lg:flex-row items-stretch rounded-2xl overflow-hidden group hover:border-accent/40 hover:shadow-md transition-all duration-300"
             >
               {/* Left Column */}
               <div className="w-full lg:w-1/4 bg-subtle border-r border-border flex flex-col items-center justify-center p-10 text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
                 <div className="w-16 h-16 border border-border flex items-center justify-center rounded-2xl mb-4 bg-white shadow-sm transition-all duration-300">
-                   {item.icon}
+                  {item.icon}
                 </div>
                 <h3 className="text-base font-bold tracking-tight uppercase text-center mt-2 group-hover:text-white text-text-primary transition-colors">{item.title}</h3>
               </div>
-              
+
               {/* Right Column */}
               <div className="flex-grow p-8 md:p-10 flex flex-col justify-between bg-white">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -185,7 +190,7 @@ export default function IndustriesPage() {
                       <p className="text-text-secondary text-xs font-medium leading-relaxed">{item.approach}</p>
                     </div>
                   </div>
-                  
+
                   <div className="bg-subtle p-6 border border-border rounded-xl flex flex-col justify-center">
                     <span className="text-[9px] font-bold text-text-muted uppercase tracking-widest mb-4 block text-center border-b border-border pb-2">Technical Deliverables</span>
                     <div className="space-y-2">
@@ -197,11 +202,11 @@ export default function IndustriesPage() {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="mt-6 pt-6 border-t border-border flex justify-end">
-                   <Link href="#consultation-form" className="text-[10px] font-bold text-accent flex items-center gap-2 hover:text-text-primary transition-colors uppercase tracking-widest pb-1 border-b border-accent">
-                     Schedule Technical Feasibility Discussion <MoveRight className="w-4 h-4" />
-                   </Link>
+                  <Link href="#consultation-form" className="text-[10px] font-bold text-accent flex items-center gap-2 hover:text-text-primary transition-colors uppercase tracking-widest pb-1 border-b border-accent">
+                    Schedule Technical Feasibility Discussion <MoveRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -210,31 +215,31 @@ export default function IndustriesPage() {
 
         {/* Global Strategy / Summary */}
         <div className="bg-subtle border border-border p-10 md:p-16 grid lg:grid-cols-2 gap-12 items-center rounded-3xl mb-24">
-           <div>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6 leading-tight uppercase text-text-primary">Coimbatore Core.<br />Pan-India Scale.</h2>
-              <p className="text-text-secondary leading-relaxed font-bold text-xs uppercase tracking-wider">
-                Headquartered in India&apos;s engineering heartland, we leverage the region&apos;s manufacturing heritage to provide on-ground technical support for global brands and domestic leaders.
-              </p>
-              <div className="flex gap-4 mt-8">
-                 <Link href="/about">
-                   <Button variant="primary">Firm Profile</Button>
-                 </Link>
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6 leading-tight uppercase text-text-primary">Coimbatore Core.<br />Pan-India Scale.</h2>
+            <p className="text-text-secondary leading-relaxed font-bold text-xs uppercase tracking-wider">
+              Headquartered in India&apos;s engineering heartland, we leverage the region&apos;s manufacturing heritage to provide on-ground technical support for global brands and domestic leaders.
+            </p>
+            <div className="flex gap-4 mt-8">
+              <Link href="/about">
+                <Button variant="primary">Firm Profile</Button>
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { label: "Headquarters", val: "Coimbatore" },
+              { label: "Coverage", val: "Pan-India" },
+              { label: "Metal Laser", val: "SS 304/316" },
+              { label: "Turnkey PCB", val: "1–4 Layer" }
+            ].map((stat) => (
+              <div key={stat.label} className="bg-white border border-border p-6 text-center flex flex-col justify-center rounded-xl shadow-sm hover:border-accent transition-colors">
+                <span className="text-3xl font-extrabold text-accent tracking-tighter">{stat.val}</span>
+                <span className="text-[9px] font-bold text-text-muted uppercase tracking-widest mt-2 leading-tight">{stat.label}</span>
               </div>
-           </div>
-           
-           <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: "Deployment Centers", val: "15+" },
-                { label: "Active Deployments", val: "120+" },
-                { label: "Engineering Staff", val: "50+" },
-                { label: "Strategic Partners", val: "10+" }
-              ].map((stat) => (
-                <div key={stat.label} className="bg-white border border-border p-6 text-center flex flex-col justify-center rounded-xl shadow-sm hover:border-accent transition-colors">
-                  <span className="text-3xl font-extrabold text-accent tracking-tighter">{stat.val}</span>
-                  <span className="text-[9px] font-bold text-text-muted uppercase tracking-widest mt-2 leading-tight">{stat.label}</span>
-                </div>
-              ))}
-           </div>
+            ))}
+          </div>
         </div>
 
         {/* Industrial Consultation Form */}
@@ -244,7 +249,7 @@ export default function IndustriesPage() {
             <span className="text-[9px] font-bold text-accent uppercase tracking-widest mb-3 block">B2B Coordination Desk</span>
             <h3 className="text-2xl md:text-3xl font-bold uppercase text-text-primary tracking-tight mb-4">Request Automation Consultation</h3>
             <p className="text-xs text-text-muted font-bold uppercase tracking-wider mb-8">Discuss cycle times, PLC specs, SCADA layouts, or OpenCV checks with our senior R&D engineers. Fill out this audit request loop.</p>
-            
+
             <IndustrialConsultationForm />
           </div>
         </section>

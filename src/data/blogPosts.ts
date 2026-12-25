@@ -62,7 +62,7 @@ const baseBlogPosts: BlogPost[] = [
       { type: 'p', text: 'Use LiPo batteries (3S to 6S, 1300–2200 mAh) for best power-to-weight ratio. Always use a LiPo-safe charging bag and never leave batteries charging unattended.' },
       { type: 'h2', heading: 'Safety and Competition Rules' },
       { type: 'ul', items: ['Always use a hardware safety switch (removable link) that cuts power to the entire robot', 'Weapon activation must require a separate arming step after the drive is enabled', 'Arena walls are typically 100–150mm polycarbonate — design weapons that won\'t breach them', 'Register with official bodies like BotBrawl or college-level tech fests that follow standard rules'] },
-      { type: 'cta', ctaText: 'Explore Competition Robot Kits →', ctaHref: '/products' },
+      { type: 'cta', ctaText: 'Explore Competition Robot Kits at TTRC Store →', ctaHref: 'https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=blog&utm_campaign=combat_robot' },
     ],
     faq: [
       { q: 'How much does it cost to build a combat robot in India?', a: 'A beginner 1 kg combat robot (Beetleweight) typically costs ₹3,000–₹8,000 in components including chassis, motors, ESC, receiver, and LiPo battery. TamizhTech offers complete competition-ready kits on technical enquiry.' },
@@ -71,7 +71,7 @@ const baseBlogPosts: BlogPost[] = [
       { q: 'Are combat robot competitions available for school students in Tamil Nadu?', a: 'Yes. Many college tech fests in Tamil Nadu (including events at PSG Tech, Kumaraguru, and Amrita) have open combat robot categories for school and college teams. TamizhTech\'s Tamil Robotics Club (TRC) also organizes events for beginners.' },
       { q: 'What safety equipment is required for combat robot competitions?', a: 'All competitors must have a removable safety link on their robot. Spectators need eye protection near the arena. Full-body polycarbonate arena walls are standard. Check the specific event\'s rulebook for exact requirements.' },
     ],
-    internalLinks: [{ text: 'Browse Competition Robot Kits', href: '/products' }, { text: 'Join Tamil Robotics Club', href: '/robotics-club' }, { text: 'Robotics Engineering Courses', href: '/courses' }],
+    internalLinks: [{ text: 'Browse Competition Robot Kits (TTRC Store)', href: 'https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=blog&utm_campaign=combat_robot' }, { text: 'Join Tamil Robotics Club', href: '/robotics-club' }, { text: 'Robotics Engineering Services', href: '/services/robotics-automation' }],
   },
   {
     slug: 'plc-vs-scada-difference',
@@ -104,7 +104,7 @@ const baseBlogPosts: BlogPost[] = [
       { q: 'How much does a PLC automation system cost in India?', a: 'A basic PLC automation system for a single machine in India typically costs ₹50,000–₹2,00,000 including hardware, programming, and commissioning. Full plant SCADA implementations range from ₹5,00,000 to ₹50,00,000+ depending on scale.' },
       { q: 'Does TamizhTech offer PLC and SCADA courses?', a: 'Yes. TamizhTech\'s ThiranOli Academy offers PLC/SCADA Industrial Automation courses for engineering students and working professionals in Coimbatore. The course covers Siemens S7, Allen-Bradley, ladder logic programming, and HMI design.' },
     ],
-    internalLinks: [{ text: 'Industrial Automation Services', href: '/services' }, { text: 'PLC/SCADA Course — ThiranOli Academy', href: '/courses' }, { text: 'Request an Automation Project Quote', href: '/contact' }],
+    internalLinks: [{ text: 'Industrial Automation Services', href: '/services/industrial-automation' }, { text: 'Custom Robotics Engineering', href: '/services/robotics-automation' }, { text: 'Request an Automation Project Quote', href: '/contact' }],
   },
   {
     slug: 'best-robotics-kits-engineering-students-india',
@@ -128,7 +128,7 @@ const baseBlogPosts: BlogPost[] = [
       { type: 'ul', items: ['RC Robo Race Platform — High-RPM metal gear motors, drift chassis, 2.4 GHz RC control. Used in college-level robot racing events.', 'Maze Solver Robot — Flood-fill algorithm implementation, encoder motors, OLED display. Excellent for learning embedded software.', 'Quadcopter Drone Kit (F450 frame) — Teaches flight dynamics, ESC calibration, PX4/ArduPilot configuration.'] },
       { type: 'h2', heading: 'Competition Grade (₹20,000+)' },
       { type: 'ul', items: ['Combat Robot (3 kg Featherweight) — Hardened steel chassis, brushless weapon motor, LiPo 4S system. Competition-ready for national events.', 'Autonomous Navigation Robot — ROS2, LiDAR, Raspberry Pi 4, DC encoders. Suitable for autonomous robotics competitions.', 'Agricultural Drone (hexacopter) — Pixhawk Cube Orange, carbon fibre frame, FPV camera, 15-minute flight time. College research-grade.'] },
-      { type: 'cta', ctaText: 'Shop All Robotics Kits →', ctaHref: '/products' },
+      { type: 'cta', ctaText: 'Browse Robotics Kits at TTRC Store →', ctaHref: 'https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=blog&utm_campaign=robotics_kits' },
     ],
     faq: [
       { q: 'Which robotics kit is best for a first-year engineering student in India?', a: 'A Line Follower Robot kit (₹1,500–₹2,500) is ideal for first-year engineering students. It teaches sensor interfacing, basic microcontroller programming, and PID control — foundational skills for robotics. TamizhTech offers complete kits with documentation.' },
@@ -136,7 +136,7 @@ const baseBlogPosts: BlogPost[] = [
       { q: 'What is the best robotics kit under ₹5,000 in India?', a: 'The TamizhTech RC Sumo Robot Kit (1 kg class) or Line Follower Kit are among the best options under ₹5,000. Both include motors, chassis, sensors, and controller — everything needed to participate in a college-level competition.' },
       { q: 'Do robotics kits come with instructions in Tamil?', a: 'Yes. TamizhTech provides documentation and video tutorials in Tamil, English, and Hindi for all its robotics kits, making them accessible to students across Tamil Nadu who prefer learning in their native language.' },
     ],
-    internalLinks: [{ text: 'Browse All Robotics Products', href: '/products' }, { text: 'Robotics Courses for Students', href: '/courses' }, { text: 'Tamil Robotics Club — Join Free', href: '/robotics-club' }],
+    internalLinks: [{ text: 'Browse Robotics Kits (TTRC Store)', href: 'https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=blog&utm_campaign=robotics_kits' }, { text: 'Engineering & Manufacturing Services', href: '/services' }, { text: 'Tamil Robotics Club — Join Free', href: '/robotics-club' }],
   },
   {
     slug: 'what-is-agv-automated-guided-vehicle',
@@ -198,7 +198,7 @@ const baseBlogPosts: BlogPost[] = [
       { q: 'Does TamizhTech conduct robotics workshops at schools and colleges?', a: 'Yes. TamizhTech sends instructors directly to your institution across Tamil Nadu. We handle the entire logistics including kit transportation, setup, and cleanup. Minimum group size is typically 20 students for on-site workshops.' },
       { q: 'How long is a typical robotics workshop?', a: 'Most introductory robotics workshops run for 1 full day (6–7 hours). Intermediate workshops covering Arduino + IoT or drone building are typically 2–3 days. STEM lab setup programs include multi-day teacher training and curriculum alignment sessions.' },
     ],
-    internalLinks: [{ text: 'View Upcoming Events & Workshops', href: '/events' }, { text: 'Robotics Courses — ThiranOli Academy', href: '/courses' }, { text: 'Contact Us for a Workshop Quote', href: '/contact' }],
+    internalLinks: [{ text: 'View Upcoming Events & Workshops', href: '/events' }, { text: 'Engineering & Manufacturing Services', href: '/services' }, { text: 'Contact Us for a Workshop Quote', href: '/contact' }],
   },
   {
     slug: 'opencv-for-beginners',
@@ -222,7 +222,7 @@ const baseBlogPosts: BlogPost[] = [
       { type: 'p', text: 'The classic beginner OpenCV project is tracking a colored ball. The steps are: (1) Capture video from webcam, (2) Convert frame from BGR to HSV color space, (3) Apply a color mask to isolate the target color range, (4) Find contours of the masked region, (5) Draw a circle around the largest contour. This same principle powers the color-following robots seen in college tech fests.' },
       { type: 'h2', heading: 'How to Learn OpenCV in Tamil or English' },
       { type: 'p', text: 'TamizhTech\'s ThiranOli Academy offers a structured OpenCV and Vision AI course taught in Tamil and English. The course covers installation (Python + Pip), image processing fundamentals, object detection with YOLO, and deployment on Raspberry Pi for embedded vision applications.' },
-      { type: 'cta', ctaText: 'Enrol in OpenCV/Vision AI Course →', ctaHref: '/courses' },
+      { type: 'cta', ctaText: 'Explore Industrial Automation & Edge AI Services →', ctaHref: '/services/industrial-automation' },
     ],
     faq: [
       { q: 'What programming language is OpenCV used with?', a: 'OpenCV supports Python, C++, Java, and MATLAB. For beginners, Python (pip install opencv-python) is recommended due to its simpler syntax and the availability of companion libraries like NumPy and Matplotlib for visualization.' },
@@ -231,7 +231,7 @@ const baseBlogPosts: BlogPost[] = [
       { q: 'How long does it take to learn OpenCV?', a: 'A beginner with basic Python knowledge can complete core OpenCV concepts (image loading, color spaces, object detection, contours) in 2–4 weeks of part-time study. TamizhTech\'s structured course covers this in 30 hours of guided classroom + hands-on sessions.' },
       { q: 'What is the difference between OpenCV and a deep learning framework like TensorFlow?', a: 'OpenCV is a classical computer vision library — it uses algorithms like edge detection, color thresholding, and contour finding. TensorFlow and PyTorch are deep learning frameworks used to train neural networks. Modern vision AI systems often use both: OpenCV for image pre-processing and a deep learning model for classification or detection.' },
     ],
-    internalLinks: [{ text: 'Vision AI & OpenCV Course', href: '/courses' }, { text: 'AI & Robotics Projects', href: '/projects' }, { text: 'Industrial Vision AI Services', href: '/services' }],
+    internalLinks: [{ text: 'Industrial Automation & Vision AI Services', href: '/services/industrial-automation' }, { text: 'AI & Robotics Projects', href: '/projects' }, { text: 'Request an Engineering Quote', href: '/contact' }],
   },
   {
     slug: 'robotics-course-tamil-vs-english',
@@ -317,13 +317,13 @@ const baseBlogPosts: BlogPost[] = [
       { type: 'p', text: 'Robo Race competitions focus on raw physical performance over obstacles, ramps, and sharp turns. Teams learn weight distribution, tire compound selection for maximum friction, and high-current motor driver heat dissipation.' },
       { type: 'h2', heading: '3. Robo Soccer: Multi-Robot Tactical Systems' },
       { type: 'p', text: 'Robo Soccer combines high-speed driving agility with ball handling mechanisms. Building an effective soccer bot teaches teams wireless telemetry debugging, active striker mechanisms, and robust chassis armor design.' },
-      { type: 'cta', ctaText: 'View Competition Ready Robot Kits →', ctaHref: '/products' },
+      { type: 'cta', ctaText: 'View Competition Robot Kits at TTRC Store →', ctaHref: 'https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=blog&utm_campaign=comp_comparison' },
     ],
     faq: [
       { q: 'Which robot is best for absolute beginners?', a: 'A Line Follower bot is recommended for beginners as it teaches basic C++ programming, IR sensor calibration, and motor control without complex RF wireless debugging.' },
       { q: 'Does TamizhTech provide ready-to-assemble competition kits?', a: 'Yes, TamizhTech manufactures competition-tested kits including the TTRC LF 6.0 Line Follower, RC Robo Race, and RC Robo Soccer platforms.' },
     ],
-    internalLinks: [{ text: 'Explore Competition Bot Kits', href: '/products' }, { text: 'Join Tamil Robotics Club', href: '/robotics-club' }],
+    internalLinks: [{ text: 'Explore Competition Bot Kits (TTRC Store)', href: 'https://www.ttrc.store/?utm_source=tamizhtech&utm_medium=blog&utm_campaign=comp_comparison' }, { text: 'Join Tamil Robotics Club', href: '/robotics-club' }],
   },
   {
     slug: 'stainless-steel-vs-wood-laser-cutting-combat-robot-chassis',
@@ -349,7 +349,7 @@ const baseBlogPosts: BlogPost[] = [
     ],
     faq: [
       { q: 'Is SS304 or SS316 better for combat robot armor?', a: 'SS316 offers higher tensile strength and yield resistance against sharp impacts, while SS304 provides an economical, readily weldable structural choice for inner frames.' },
-      { q: 'Can TamizhTech laser cut custom metal chassis from CAD files?', a: 'Yes, TamizhTech provides fiber laser cutting in Coimbatore for SS304, SS316, and Aluminium 6061 plates up to 10mm thickness.' },
+      { q: 'Can TamizhTech laser cut custom metal chassis from CAD files?', a: 'Yes, Tamizh Tech provides fiber laser cutting in Coimbatore strictly for Stainless Steel (SS 304 and SS 316) sheet and plate. We do not cut wood, MDF, acrylic, or aluminum.' },
     ],
     internalLinks: [{ text: 'Laser Cutting Services', href: '/services/laser-cutting' }, { text: 'Custom Robotics Solutions', href: '/services/robotics-automation' }],
   },
@@ -399,13 +399,13 @@ const baseBlogPosts: BlogPost[] = [
       { type: 'ol', items: ['Procuring Industrial Arms Without Micro-Robotics Foundations: Buying high-payload 6-axis industrial robots before students understand microcontrollers or motor drivers.', 'Neglecting Continuous Faculty Mentorship: Failing to train internal lab technicians and professors on troubleshooting real-time OS and ROS 2 middleware.', 'Lack of Fabrication Capabilities: Equipping labs with computers but no 3D printers, PCB prototyping tools, or CNC laser cutters for physical build execution.', 'Absence of Industry Project Pipelines: Treating the lab as a demonstration showroom rather than solving real industrial automation problems for regional manufacturing units.', 'Isolated Student Club Integration: Separating the R&D center from student robotics competition teams who generate maximum practical innovations.'] },
       { type: 'h2', heading: 'Building a Sustainable Institutional R&D Roadmap' },
       { type: 'p', text: 'TamizhTech collaborates with engineering institutions across Tamil Nadu to design modular R&D labs that bridge academic coursework with industrial consultancy and competition excellence.' },
-      { type: 'cta', ctaText: 'Consult on College Robotics Lab Infrastructure →', ctaHref: '/colleges' },
+      { type: 'cta', ctaText: 'Consult on College Robotics Lab Infrastructure →', ctaHref: '/solutions/colleges' },
     ],
     faq: [
       { q: 'How can colleges make robotics R&D centers self-sustaining?', a: 'By accepting industrial consultancy projects (PLC automation, PCB layout, computer vision inspection) from local manufacturing firms and conducting student certification workshops.' },
       { q: 'Does TamizhTech partner with colleges for R&D centers?', a: 'Yes, TamizhTech offers institutional MoU partnerships covering lab design, faculty development programs, and industrial project guidance.' },
     ],
-    internalLinks: [{ text: 'College R&D Solutions', href: '/colleges' }, { text: 'Industrial Automation Services', href: '/services/industrial-automation' }],
+    internalLinks: [{ text: 'College R&D Solutions', href: '/solutions/colleges' }, { text: 'Industrial Automation Services', href: '/services/industrial-automation' }],
   },
   {
     slug: 'coimbatore-industries-adopting-industrial-automation-2026',

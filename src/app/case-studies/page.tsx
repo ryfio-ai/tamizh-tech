@@ -1,12 +1,29 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { CheckCircle2, Layers, MoveRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Engineering & Robotics Deployments | TAMIZH TECH PRIVATE LIMITED",
-  description: "Real-world engineering deployments, tournament robotics platforms, and school STEM lab installations engineered by TAMIZH TECH PRIVATE LIMITED in Coimbatore.",
+  title: "Engineering Case Studies | Robotics & Hardware | Tamizh Tech",
+  description:
+    "Verified robotics builds, custom stainless steel chassis, and rapid prototyping deployments engineered by Tamizh Tech in Coimbatore.",
   alternates: {
     canonical: "https://www.tamizhtech.in/case-studies",
+  },
+  openGraph: {
+    title: "Engineering Case Studies | Robotics & Hardware | Tamizh Tech",
+    description:
+      "Verified robotics builds, custom stainless steel chassis, and rapid prototyping deployments engineered by Tamizh Tech in Coimbatore.",
+    url: "https://www.tamizhtech.in/case-studies",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Tamizh Tech Engineering Case Studies" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engineering Case Studies | Robotics & Hardware | Tamizh Tech",
+    description: "Verified robotics builds and hardware manufacturing deployments from Coimbatore.",
+    images: ["/logo/banner.png"],
   },
 };
 

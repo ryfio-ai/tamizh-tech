@@ -12,7 +12,7 @@ import { blogPosts, getBlogCategorySlug } from "@/data/blogPosts";
 import { getBlogUrl, getBlogCategoryUrl } from "@/lib/routing";
 import NewsletterSubscribe from "@/components/forms/NewsletterSubscribe";
 
-const categories = ["All", "Robotics", "Industrial Automation", "Education", "Artificial Intelligence"];
+const categories = ["All", "PCB Engineering", "Robotics", "Industrial Automation", "Artificial Intelligence", "Education"];
 
 export default function BlogPage() {
   const [search, setSearch] = useState("");

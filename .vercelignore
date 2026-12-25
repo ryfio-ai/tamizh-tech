@@ -1,0 +1,6 @@
+# Exclude internal strategy documents, backups, and scratch artifacts from Vercel deployments
+internal/
+scratch/
+test-results/
+playwright-report/
+*.xlsx

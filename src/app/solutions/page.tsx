@@ -1,10 +1,31 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowRight, MoveRight, CheckCircle2, Factory, Bot, Cpu, BarChart3, Settings, Shield, Layout, Smartphone, Layers, Database, Globe, Rocket, ShieldCheck } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Engineering Solutions | Industrial Robotics & Enterprise Software | TAMIZH TECH PRIVATE LIMITED",
-  description: "TAMIZH TECH PRIVATE LIMITED provides multi-disciplinary engineering solutions across industrial automation, robotics integration, and scalable enterprise software systems.",
+  title: "Engineering & Robotics Solutions | Tamizh Tech",
+  description:
+    "Custom robotics, industrial automation, embedded hardware, and manufacturing solutions from Tamizh Tech in Coimbatore for startups, OEMs, and industry.",
+  alternates: {
+    canonical: "https://www.tamizhtech.in/solutions",
+  },
+  openGraph: {
+    title: "Engineering & Robotics Solutions | Tamizh Tech",
+    description:
+      "Custom robotics, industrial automation, embedded hardware, and manufacturing solutions from Tamizh Tech in Coimbatore.",
+    url: "https://www.tamizhtech.in/solutions",
+    siteName: "TAMIZH TECH PRIVATE LIMITED",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Tamizh Tech Engineering Solutions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engineering & Robotics Solutions | Tamizh Tech",
+    description:
+      "Custom robotics, industrial automation, embedded hardware, and manufacturing solutions from Coimbatore.",
+    images: ["/logo/banner.png"],
+  },
 };
 
 const industrialSolutions = [
@@ -124,10 +145,10 @@ export default function SolutionsPage() {
         
         {/* Header Section */}
         <div className="max-w-4xl mb-32 border-l-4 border-[#FF6B00] pl-6 md:pl-10 py-4 text-left">
-          <h1 className="text-[10px] font-black text-[#FF6B00] uppercase tracking-[0.6em] mb-8">Capabilities & Solutions</h1>
-          <h2 className="text-5xl md:text-7xl font-black text-[#111111] tracking-tighter leading-[0.95] uppercase">
+          <p className="text-[10px] font-black text-[#FF6B00] uppercase tracking-[0.6em] mb-8">Capabilities & Solutions</p>
+          <h1 className="text-5xl md:text-7xl font-black text-[#111111] tracking-tighter leading-[0.95] uppercase">
             Engineering Precision. <br /> Digital Scalability.
-          </h2>
+          </h1>
           <p className="text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl font-bold uppercase tracking-tight mt-10">
             TAMIZH TECH PRIVATE LIMITED operates at the intersection of physical hardware and digital platforms. We build the systems that power modern industry.
           </p>
@@ -140,17 +161,17 @@ export default function SolutionsPage() {
             <div className="h-[1px] flex-grow bg-[#E5E5E5]"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Link href="/solutions/schools" className="bg-neutral-50 border border-neutral-200 p-8 rounded-2xl hover:border-[#FF6B00] hover:shadow-md transition-all flex flex-col justify-between group">
+            <a href="https://www.ttrc.store/bulk-orders?utm_source=tamizhtech&utm_medium=website&utm_campaign=solutions_schools" target="_blank" rel="noopener noreferrer" className="bg-neutral-50 border border-neutral-200 p-8 rounded-2xl hover:border-[#FF6B00] hover:shadow-md transition-all flex flex-col justify-between group">
               <div>
                 <span className="text-[11px] font-bold text-[#FF6B00] uppercase tracking-wider">K-12 Education</span>
-                <h4 className="text-xl font-black text-neutral-900 mt-2 mb-3 group-hover:text-[#FF6B00] transition-colors">Schools & STEM Labs</h4>
-                <p className="text-neutral-600 text-xs leading-relaxed">Turnkey STEM and ATL lab setup, curriculum-aligned robotics courses, school workshops, and tournament coaching.</p>
+                <h4 className="text-xl font-black text-neutral-900 mt-2 mb-3 group-hover:text-[#FF6B00] transition-colors">Schools &amp; STEM Kits (TTRC Store)</h4>
+                <p className="text-neutral-600 text-xs leading-relaxed">Bulk educational robotics kits and STEM packages handled through our dedicated commerce store, TTRC Store.</p>
               </div>
               <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-bold text-neutral-900 group-hover:text-[#FF6B00]">
-                <span>Explore School Solutions</span>
+                <span>Visit TTRC Bulk Orders</span>
                 <MoveRight className="w-4 h-4" />
               </div>
-            </Link>
+            </a>
 
             <Link href="/solutions/colleges" className="bg-neutral-50 border border-neutral-200 p-8 rounded-2xl hover:border-[#FF6B00] hover:shadow-md transition-all flex flex-col justify-between group">
               <div>

@@ -1,44 +1,60 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Cpu, Printer, Scissors, CheckCircle, ExternalLink } from "lucide-react";
+import { ArrowRight, Cpu, Printer, Scissors, Play } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 
-function LazyVideo({ src }: { src: string }) {
-  const [inView, setInView] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+function PosterVideo({
+  src,
+  poster,
+  posterAlt,
+  playLabel,
+}: {
+  src: string;
+  poster: string;
+  posterAlt: string;
+  playLabel: string;
+}) {
+  const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setInView(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "200px" });
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
+  if (playing) {
+    return (
+      <video
+        src={src}
+        autoPlay
+        loop
+        muted
+        controls
+        playsInline
+        preload="none"
+        className="w-full h-full object-cover"
+      />
+    );
+  }
 
   return (
-    <div ref={containerRef} className="w-full h-full">
-      {inView ? (
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <div className="w-full h-full bg-zinc-900" />
-      )}
-    </div>
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      aria-label={playLabel}
+      className="relative w-full h-full block group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-inset"
+    >
+      <Image
+        src={poster}
+        alt={posterAlt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+      <span className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+        <span className="w-14 h-14 rounded-full bg-[#C2410C] group-hover:bg-[#9A3412] text-white shadow-lg flex items-center justify-center transition-transform group-hover:scale-105">
+          <Play className="w-6 h-6 ml-0.5 fill-white" />
+        </span>
+      </span>
+    </button>
   );
 }
 
@@ -49,8 +65,8 @@ export function CoreServicesSection() {
       <section className="bg-white pt-20 pb-8 border-t border-border/30">
         <div className="container px-6 max-w-5xl mx-auto text-center">
           <AnimatedSection>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#FF6B00] text-xs font-bold tracking-wider uppercase mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#C2410C] text-xs font-bold tracking-wider uppercase mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C2410C]" />
               <span>Core Manufacturing Services</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-text-primary uppercase leading-tight">
@@ -74,9 +90,14 @@ export function CoreServicesSection() {
             <AnimatedSection className="lg:col-span-6 relative" direction="left">
               <div className="p-2 sm:p-2.5 rounded-[2rem] bg-slate-100/90 ring-1 ring-slate-200/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)]">
                 <div className="relative aspect-video bg-black rounded-[calc(2rem-0.5rem)] overflow-hidden border border-slate-200/60 group">
-                  <LazyVideo src="/pcb1.mp4" />
+                  <PosterVideo
+                    src="/pcb1.mp4"
+                    poster="/pcb.jpg"
+                    posterAlt="Turnkey PCB fabrication and SMT assembly facility in Coimbatore"
+                    playLabel="Play PCB assembly demonstration video"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none flex flex-col justify-end p-5 md:p-6">
-                    <span className="text-[10px] font-bold text-[#FF6B00] tracking-widest uppercase mb-1 block">
+                    <span className="text-[10px] font-bold text-[#FF9238] tracking-widest uppercase mb-1 block">
                       TAMIZHTECH ELECTRONICS FACILITY • COIMBATORE
                     </span>
                     <h3 style={{ color: "#FFFFFF" }} className="text-base sm:text-lg font-bold font-heading">
@@ -173,7 +194,7 @@ export function CoreServicesSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left side: Copy & Specifications */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1" direction="left" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[#FF6A00] text-xs font-bold tracking-wide uppercase mb-3 w-fit">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[#C2410C] text-xs font-bold tracking-wide uppercase mb-3 w-fit">
                 <Printer className="w-3.5 h-3.5" />
                 <span>Additive Manufacturing</span>
               </div>
@@ -226,7 +247,12 @@ export function CoreServicesSection() {
             <AnimatedSection className="lg:col-span-6 relative order-1 lg:order-2" direction="right">
               <div className="p-2 sm:p-2.5 rounded-[2rem] bg-white ring-1 ring-slate-200/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)]">
                 <div className="relative aspect-video bg-black rounded-[calc(2rem-0.5rem)] overflow-hidden border border-slate-200/60">
-                  <LazyVideo src="/3d printing.mp4" />
+                  <PosterVideo
+                    src="/3d printing.mp4"
+                    poster="/service/3d-printing-services.png"
+                    posterAlt="FDM and SLA 3D printing services in Coimbatore"
+                    playLabel="Play 3D printing demonstration video"
+                  />
                 </div>
               </div>
             </AnimatedSection>
@@ -242,7 +268,12 @@ export function CoreServicesSection() {
             <AnimatedSection className="lg:col-span-6 relative" direction="left">
               <div className="p-2 sm:p-2.5 rounded-[2rem] bg-slate-100/90 ring-1 ring-slate-200/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)]">
                 <div className="relative aspect-video bg-black rounded-[calc(2rem-0.5rem)] overflow-hidden border border-slate-200/60">
-                  <LazyVideo src="/laser-cutting.mp4" />
+                  <PosterVideo
+                    src="/laser-cutting.mp4"
+                    poster="/service/laser-cutting.png"
+                    posterAlt="Stainless steel SS 304 and SS 316 fiber laser cutting in Coimbatore"
+                    playLabel="Play stainless steel laser cutting demonstration video"
+                  />
                 </div>
               </div>
             </AnimatedSection>

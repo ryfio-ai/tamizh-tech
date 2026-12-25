@@ -7,19 +7,31 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 export interface FaqItem {
   question: string;
   answer: string;
-  category: "General" | "PCB" | "3D Printing" | "Laser Cutting";
+  category: "Company" | "DECA" | "General" | "PCB" | "3D Printing" | "Laser Cutting";
 }
 
 export const manufacturingFaqs: FaqItem[] = [
   {
-    category: "General",
-    question: "What is your Minimum Order Quantity (MOQ) for manufacturing?",
+    category: "Company",
+    question: "What is Tamizh Tech and where is it located?",
     answer:
-      "We have no minimum order quantity for rapid prototyping. You can order as few as 1 single piece for PCB assembly, 3D printing, or stainless steel laser cutting to test and validate your engineering design. For commercial deployments, we scale seamlessly from small pilot batches (10–100 units) to volume production runs (1,000–10,000+ units).",
+      "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an Indian robotics and hardware engineering company headquartered in Kurumbapalayam, Coimbatore, Tamil Nadu, India. We develop our own robotics products and provide PCB manufacturing, embedded systems, rapid prototyping, industrial automation, and custom product development.",
+  },
+  {
+    category: "DECA",
+    question: "What is DECA and is it commercially available?",
+    answer:
+      "DECA is a Smart Broiler Poultry Management Robot currently under research and development by Tamizh Tech. It is designed to assist poultry farm operators with litter management, environmental monitoring (ammonia, CO2, temperature, humidity, and litter moisture), and intelligent alerts. DECA is not commercially available yet; pilot interest is open.",
   },
   {
     category: "General",
-    question: "What is the typical turnaround time for prototypes and production batches?",
+    question: "What is your Minimum Order Quantity (MOQ) for manufacturing?",
+    answer:
+      "We have no minimum order quantity for rapid prototyping. You can order as few as 1 single piece for PCB assembly, 3D printing, or stainless steel laser cutting to test and validate your engineering design. For commercial deployments, we scale from small pilot batches to volume production runs.",
+  },
+  {
+    category: "PCB",
+    question: "What is the typical turnaround time for PCB fabrication and prototypes?",
     answer:
       "Turnaround time is evaluated per project after reviewing your Gerber, STEP, STL, or DXF files. Bare PCB fabrication typically takes 5 to 8 working days and turnkey PCB assembly takes 8 to 12 working days depending on component availability. Fast-track prototype schedules are evaluated on request.",
   },
@@ -27,37 +39,25 @@ export const manufacturingFaqs: FaqItem[] = [
     category: "General",
     question: "What CAD and engineering file formats do you accept?",
     answer:
-      "For PCB Assembly: Gerber RS-274X or ODB++ files, Bill of Materials (BOM in .csv or .xlsx), and Pick-and-Place (Centroid) data. For 3D Printing: 3D CAD models in STEP (.step, .stp), STL, or 3MF format. For SS Laser Cutting: 2D vector CAD drawings in 1:1 scale DXF or DWG format, or 3D STEP models.",
+      "For PCB Assembly: Gerber RS-274X or ODB++ files, Bill of Materials (BOM in .csv or .xlsx), and Pick-and-Place (Centroid) data. For 3D Printing: 3D CAD models in STEP, STL, or 3MF format. For SS Laser Cutting: 2D vector CAD drawings in 1:1 scale DXF or DWG format, or 3D STEP models.",
   },
   {
     category: "Laser Cutting",
     question: "Which metals do you cut with your fiber laser?",
     answer:
-      "Our CNC fiber laser cutting service is dedicated strictly to Stainless Steel (SS 304 and SS 316) sheet and plate. We do NOT cut wood, MDF, acrylic, aluminum, or mild steel on this machine. This strict material discipline prevents cross-contamination, preserves edge cleanliness, and delivers tight mechanical tolerances.",
-  },
-  {
-    category: "PCB",
-    question: "Do you handle component sourcing, or can we supply our own parts?",
-    answer:
-      "We offer both Full Turnkey and Consigned (Kitted) assembly. Under Full Turnkey, we source authentic components directly from authorized tier-1 global and domestic distributors. Under Consigned or Partial Turnkey, you supply your custom ICs or proprietary modules, and we procure the balance of passives and assemble the boards.",
-  },
-  {
-    category: "PCB",
-    question: "What quality assurance and testing procedures are performed before dispatch?",
-    answer:
-      "Every assembled PCB and fabricated assembly undergoes strict visual inspection, optical verification (AOI), and electrical power-rail & continuity bench testing before leaving our facility.",
+      "Our CNC fiber laser cutting service is dedicated strictly to Stainless Steel (SS 304 and SS 316) sheet and plate. We do NOT cut wood, MDF, acrylic, aluminum, or mild steel on this machine, preventing cross-contamination and delivering clean mechanical tolerances.",
   },
   {
     category: "General",
-    question: "Do you ship manufactured hardware across India?",
+    question: "Do you provide embedded systems development and custom product engineering?",
     answer:
-      "Yes. All hardware is securely packaged in electrostatic discharge (ESD) shielding, moisture barriers, and custom foam inserts, then dispatched Pan-India directly from our manufacturing hub in Coimbatore, Tamil Nadu, via tier-1 express courier networks.",
+      "Yes. Tamizh Tech provides embedded systems hardware and firmware development around ESP32, STM32, and RP2040, along with IoT telemetry, Edge AI hardware, and end-to-end concept-to-delivery product development in Coimbatore.",
   },
   {
     category: "General",
-    question: "How do I get a manufacturing quote and what are the payment terms?",
+    question: "How can businesses request engineering or manufacturing services?",
     answer:
-      "You can click 'Get a Quote' on our website or share your Gerber, STEP, or DXF files directly with our engineering team on WhatsApp at +91 81480 45030. We provide detailed line-item quotes with clear lead times. Prototype runs are invoiced with standard advance payment, while recurring volume production orders support milestone-based commercial terms.",
+      "Use the Request a Quote button on our website to share Gerber, STEP, STL, or DXF files, submit an enquiry at tamizhtech.in/contact, email tamizhtechpvtltd@gmail.com, or call/WhatsApp our Coimbatore engineering desk at +91 81480 45030.",
   },
 ];
 

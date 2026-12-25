@@ -42,3 +42,4 @@ build
 test-results/
 playwright-report/
 scratch/
+internal/
