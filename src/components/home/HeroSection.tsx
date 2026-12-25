@@ -16,10 +16,6 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-14">
           {/* Left: Corporate Positioning */}
           <div className="lg:col-span-6 flex flex-col justify-center text-left gap-5">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#C2410C]">
-              TAMIZH TECH PRIVATE LIMITED • COIMBATORE, INDIA
-            </span>
-
             <h1 className="font-extrabold text-[#002B66] font-heading tracking-[-0.03em] leading-[1.02] text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
               Engineering What&apos;s Next.
             </h1>
