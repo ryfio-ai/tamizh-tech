@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ShieldCheck, Truck, Cpu, Layers } from "lucide-react";
 import { trackMarketingEvent } from "@/lib/analytics";
 
@@ -78,24 +77,86 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right: Authentic Company Visual (fast LCP, zero heavy hero video) */}
+          {/* Right: Corporate Engineering Capabilities Panel */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 shadow-lg aspect-[16/11]">
-              <Image
-                src="/hero-combined.jpg"
-                alt="Tamizh Tech robotics engineering, PCB assembly and precision hardware manufacturing in Coimbatore"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#002B66]/85 via-transparent to-transparent flex flex-col justify-end p-6 sm:p-8">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6A00] mb-1">
-                  COIMBATORE, TAMIL NADU • INDIA
-                </span>
-                <p style={{ color: "#FFFFFF" }} className="text-sm sm:text-base font-bold leading-snug max-w-md">
-                  In-house robotics R&amp;D, turnkey PCB assembly, 3D printing, and SS 304/316 fiber laser cutting.
-                </p>
+            <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-[#0A1F44] shadow-lg p-7 sm:p-9 text-white">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+              <div className="relative z-10 flex flex-col gap-6">
+                <div className="border-b border-white/15 pb-4">
+                  <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF9238] mb-1.5">
+                    COIMBATORE, TAMIL NADU • INDIA
+                  </span>
+                  <h2 style={{ color: "#FFFFFF" }} className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
+                    Concept to Manufactured Hardware
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Link
+                    href="/services/pcb-design-fabrication-assembly"
+                    className="group rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 p-4 transition-colors"
+                  >
+                    <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
+                      <span>PCB &amp; PCBA</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      1–4 layer FR-4 fabrication, SMT/THT assembly, no MOQ prototypes.
+                    </p>
+                  </Link>
+
+                  <Link
+                    href="/embedded-systems-coimbatore"
+                    className="group rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 p-4 transition-colors"
+                  >
+                    <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
+                      <span>Embedded &amp; IoT</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      ESP32, STM32 &amp; RP2040 hardware design and firmware.
+                    </p>
+                  </Link>
+
+                  <Link
+                    href="/services/3d-printing"
+                    className="group rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 p-4 transition-colors"
+                  >
+                    <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
+                      <span>3D Printing</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      FDM &amp; SLA rapid prototyping in PLA, ABS, PETG and TPU.
+                    </p>
+                  </Link>
+
+                  <Link
+                    href="/services/laser-cutting"
+                    className="group rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 p-4 transition-colors"
+                  >
+                    <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
+                      <span>SS Laser Cutting</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      CNC fiber laser cutting strictly for SS 304 and SS 316.
+                    </p>
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15 text-xs">
+                  <span className="font-mono text-slate-300">
+                    In-house R&amp;D &amp; B2B Engineering
+                  </span>
+                  <Link
+                    href="/research-and-development/deca"
+                    className="inline-flex items-center gap-1.5 font-bold text-[#FF9238] hover:text-white transition-colors"
+                  >
+                    <span>Explore DECA R&amp;D</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
