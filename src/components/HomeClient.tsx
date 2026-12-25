@@ -9,6 +9,7 @@ import { CoreServicesSection } from "@/components/home/CoreServicesSection";
 import { InHouseCapabilitiesSection } from "@/components/home/InHouseCapabilitiesSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { ResearchAndDevelopmentBand } from "@/components/home/ResearchAndDevelopmentBand";
+import { MissionVisionSection } from "@/components/home/MissionVisionSection";
 import { ProcessStepperSection } from "@/components/home/ProcessStepperSection";
 import { CustomerReviewsSection } from "@/components/home/CustomerReviewsSection";
 import { EngineeringInsightsSection } from "@/components/home/EngineeringInsightsSection";
@@ -50,7 +51,10 @@ export default function HomeClient() {
       {/* 6. Research & Development */}
       <ResearchAndDevelopmentBand />
 
-      {/* 7. Manufacturing Process */}
+      {/* 7. Mission & Vision */}
+      <MissionVisionSection />
+
+      {/* 8. Manufacturing Process */}
       <ProcessStepperSection />
 
       {/* 9. Genuine Case Studies & Customer Trust Indicators */}
