@@ -6,14 +6,14 @@ import { BreadcrumbSchema } from "@/components/JsonLd";
 import { DECA_PRODUCT } from "@/data/deca";
 
 export const metadata: Metadata = {
-  title: "Research & Development | Robotics R&D India | Tamizh Tech",
+  title: "Research & Development | Robotics R&D India",
   description:
     "Explore Tamizh Tech's robotics R&D in Coimbatore, including DECA — a smart poultry management robot under development — and industry research partnerships.",
   alternates: {
     canonical: "https://www.tamizhtech.in/research-and-development",
   },
   openGraph: {
-    title: "Research & Development | Robotics R&D India | Tamizh Tech",
+    title: "Research & Development | Robotics R&D India",
     description:
       "Agricultural robotics, autonomous navigation, embedded control systems, and applied hardware R&D in Coimbatore, Tamil Nadu.",
     url: "https://www.tamizhtech.in/research-and-development",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Research & Development | Robotics R&D India | Tamizh Tech",
+    title: "Research & Development | Robotics R&D India",
     description:
       "Applied robotics R&D in Coimbatore including DECA agricultural robotics and industry partnerships.",
     images: ["/logo/banner.png"],
@@ -110,7 +110,7 @@ export default function ResearchAndDevelopmentPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#FF6A00]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#FF6B00]">
                   FLAGSHIP R&amp;D PROGRAM
                 </span>
                 <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold" style={{ color: "#FFFFFF" }}>
@@ -128,7 +128,7 @@ export default function ResearchAndDevelopmentPage() {
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
               <Link
                 href={DECA_PRODUCT.canonicalPath}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FF6A00] hover:bg-[#E05300] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FF6B00] hover:bg-[#E05E00] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
               >
                 <span>Explore DECA</span>
                 <ArrowRight className="w-4 h-4" />
@@ -148,7 +148,7 @@ export default function ResearchAndDevelopmentPage() {
       <section className="py-20 bg-white">
         <div className="container max-w-6xl mx-auto px-6">
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6A00] block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6B00] block mb-2">
               APPLIED ENGINEERING FOCUS
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#002B66] font-heading tracking-tight">
@@ -178,7 +178,7 @@ export default function ResearchAndDevelopmentPage() {
                     <ul className="space-y-2 text-xs text-slate-700 border-t border-slate-200 pt-4">
                       {track.highlights.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] mt-1.5 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00] mt-1.5 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -196,7 +196,7 @@ export default function ResearchAndDevelopmentPage() {
         <div className="container max-w-6xl mx-auto px-6">
           <div className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#FF6A00]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#FF6B00]">
                 <Handshake className="w-4 h-4" />
                 <span>RESEARCH PARTNERSHIPS</span>
               </div>

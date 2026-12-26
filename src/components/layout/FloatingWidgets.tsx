@@ -25,7 +25,7 @@ export function FloatingWidgets() {
 
       <Link
         href="/contact"
-        className="flex items-center justify-end h-11 rounded-l-full bg-[#002B66] hover:bg-[#FF6A00] text-white shadow-md hover:shadow-lg transition-all duration-200 hover:pl-5 pl-3 pr-3.5 group pointer-events-auto cursor-pointer max-w-[46px] hover:max-w-[210px] overflow-hidden"
+        className="flex items-center justify-end h-11 rounded-l-full bg-[#002B66] hover:bg-[#FF6B00] text-white shadow-md hover:shadow-lg transition-all duration-200 hover:pl-5 pl-3 pr-3.5 group pointer-events-auto cursor-pointer max-w-[46px] hover:max-w-[210px] overflow-hidden"
         aria-label="Request a Quote"
       >
         <span className="text-xs font-bold uppercase tracking-wider whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 mr-2.5 font-sans">

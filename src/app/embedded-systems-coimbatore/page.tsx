@@ -9,27 +9,27 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "Embedded Systems & IoT | Coimbatore | Tamizh Tech",
+  title: "Embedded Systems & IoT Development India | Coimbatore",
   description:
-    "Custom embedded systems, ESP32/STM32/RP2040 hardware design, firmware development, motor controllers, and IoT hardware built in Coimbatore, India.",
+    "Custom embedded systems, ESP32, STM32 and RP2040 hardware design, firmware, sensor integration, IoT and Edge AI product development from Coimbatore, India.",
   alternates: {
     canonical: "https://www.tamizhtech.in/embedded-systems-coimbatore",
   },
   openGraph: {
-    title: "Embedded Systems & IoT | Coimbatore | Tamizh Tech",
+    title: "Embedded Systems & IoT Development India | Coimbatore | Tamizh Tech",
     description:
-      "Schematic design, 1–4 layer PCB layout, STM32/ESP32/RP2040 firmware bring-up, 3D printed enclosures, and SS 304/316 hardware brackets in Coimbatore.",
+      "Schematic design, 1-4 layer PCB layout, STM32/ESP32/RP2040 firmware, sensor integration, IoT and Edge AI hardware engineering from Coimbatore, India.",
     url: "https://www.tamizhtech.in/embedded-systems-coimbatore",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/pcb.jpg", width: 1200, height: 630, alt: "Embedded Systems Engineering Coimbatore" }],
+    images: [{ url: "/pcb.jpg", width: 1200, height: 630, alt: "Embedded Systems and IoT Development India" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Embedded Systems & IoT | Coimbatore | Tamizh Tech",
+    title: "Embedded Systems & IoT Development India | Coimbatore | Tamizh Tech",
     description:
-      "ESP32, STM32, RP2040 embedded hardware, firmware, and IoT product development in Coimbatore.",
+      "ESP32, STM32, RP2040 embedded hardware, firmware, and IoT product development from Coimbatore, India.",
     images: ["/pcb.jpg"],
   },
 };
@@ -113,7 +113,7 @@ export default function EmbeddedSystemsCoimbatorePage() {
         telephone: "+91 81480 45030",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Thiruchendur Gdn Rd, Kurumbapalayam",
+          streetAddress: "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
           addressLocality: "Coimbatore",
           addressRegion: "Tamil Nadu",
           postalCode: "641107",
@@ -270,7 +270,7 @@ export default function EmbeddedSystemsCoimbatorePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact">
-              <Button variant="primary" size="lg" className="!bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold px-8 py-4 rounded-full">
+              <Button variant="primary" size="lg" className="!bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold px-8 py-4 rounded-full">
                 Discuss Embedded Project <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
             </Link>

@@ -25,7 +25,7 @@ export function EngineeringInsightsSection() {
       <div className="container max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#C2410C] block mb-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6B00] block mb-2">
               ENGINEERING INSIGHTS
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#002B66] font-heading tracking-tight">
@@ -37,7 +37,7 @@ export function EngineeringInsightsSection() {
           </div>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#C2410C] hover:text-[#9A3412] whitespace-nowrap"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF6B00] hover:text-[#FF6B00] whitespace-nowrap"
           >
             <span>Browse All Articles</span>
             <ArrowRight className="w-4 h-4" />
@@ -50,11 +50,11 @@ export function EngineeringInsightsSection() {
             return (
               <article
                 key={article.slug}
-                className="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col justify-between gap-5 hover:border-[#FF6A00]/40 transition-colors"
+                className="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col justify-between gap-5 hover:border-[#FF6B00]/40 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 mb-3">
-                    <span className="font-bold uppercase tracking-wider text-[#C2410C]">
+                    <span className="font-bold uppercase tracking-wider text-[#FF6B00]">
                       {article.category}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -63,7 +63,7 @@ export function EngineeringInsightsSection() {
                     </span>
                   </div>
                   <h3 className="text-lg font-black text-[#002B66] font-heading leading-snug mb-2">
-                    <Link href={getBlogUrl(catSlug, article.slug)} className="hover:text-[#FF6A00] transition-colors">
+                    <Link href={getBlogUrl(catSlug, article.slug)} className="hover:text-[#FF6B00] transition-colors">
                       {article.title}
                     </Link>
                   </h3>
@@ -76,7 +76,7 @@ export function EngineeringInsightsSection() {
                   <span className="text-slate-500 font-medium">{article.author}</span>
                   <Link
                     href={getBlogUrl(catSlug, article.slug)}
-                    className="inline-flex items-center gap-1 font-bold text-[#002B66] hover:text-[#FF6A00]"
+                    className="inline-flex items-center gap-1 font-bold text-[#002B66] hover:text-[#FF6B00]"
                   >
                     <span>Read</span>
                     <ArrowRight className="w-3.5 h-3.5" />

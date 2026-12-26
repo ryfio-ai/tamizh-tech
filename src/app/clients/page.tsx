@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { CheckCircle2, Building2, MoveRight, GraduationCap, School, Trophy, Cpu, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { ClientLogosSection } from "@/components/home/ClientLogosSection";
 
 const collaborationSectors = [
   {
@@ -40,7 +41,7 @@ export default function ClientsPage() {
       <div className="container mx-auto px-6 max-w-7xl">
         
         {/* Header Section */}
-        <div className="max-w-4xl mb-24 border-l-4 border-accent pl-8 py-2">
+        <div className="max-w-4xl mb-12 border-l-4 border-accent pl-8 py-2">
           <span className="text-xs font-black text-accent uppercase tracking-widest block mb-3 font-heading">Ecosystem & Partners</span>
           <h1 className="text-4xl md:text-6xl font-black text-[#002B66] tracking-tight leading-[1] uppercase font-heading">
             Institutional Collaborations & Engineering Deployments.
@@ -49,6 +50,9 @@ export default function ClientsPage() {
             TAMIZH TECH PRIVATE LIMITED partners with educational institutions, tournament teams, hardware startups, and makers across India.
           </p>
         </div>
+
+        {/* Client & Collaboration Logos */}
+        <ClientLogosSection showTopBorder={false} className="mb-20 rounded-3xl" />
 
         {/* Collaboration Sectors */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-28">

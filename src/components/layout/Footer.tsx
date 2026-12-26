@@ -53,7 +53,7 @@ export function Footer() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-[#002B66] hover:bg-[#FF6A00] text-white flex items-center justify-center shadow-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6A00]"
+          className="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-[#002B66] hover:bg-[#FF6B00] text-white flex items-center justify-center shadow-md transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
           aria-label="Back to top"
         >
           <ChevronUp className="w-5 h-5" />
@@ -76,7 +76,7 @@ export function Footer() {
                 />
                 <div className="flex flex-col leading-none">
                   <span className="text-lg font-extrabold tracking-tight text-[#002B66]">
-                    TAMIZH <span className="text-[#9A3412]">TECH</span>
+                    TAMIZH <span className="text-[#FF6B00]">TECH</span>
                   </span>
                   <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 mt-0.5">
                     Private Limited
@@ -95,15 +95,15 @@ export function Footer() {
                 Engineering &amp; Mfg
               </h3>
               <ul className="space-y-2 text-xs text-slate-600">
-                <li><Link href="/services/pcb-design-fabrication-assembly" className="hover:text-[#FF6A00]">PCB Fabrication &amp; Assembly</Link></li>
-                <li><Link href="/services/3d-printing" className="hover:text-[#FF6A00]">3D Printing &amp; Prototyping</Link></li>
-                <li><Link href="/services/laser-cutting" className="hover:text-[#FF6A00]">SS 304/316 Laser Cutting</Link></li>
-                <li><Link href="/embedded-systems-coimbatore" className="hover:text-[#FF6A00]">Embedded Systems</Link></li>
-                <li><Link href="/services/industrial-automation" className="hover:text-[#FF6A00]">Industrial Automation</Link></li>
-                <li><Link href="/services/product-development" className="hover:text-[#FF6A00]">Product Development</Link></li>
-                <li><Link href="/pcb-assembly-tamil-nadu" className="hover:text-[#FF6A00]">PCB Assembly Tamil Nadu</Link></li>
+                <li><Link href="/services/pcb-design-fabrication-assembly" className="hover:text-[#FF6B00]">PCB Fabrication &amp; Assembly</Link></li>
+                <li><Link href="/services/3d-printing" className="hover:text-[#FF6B00]">3D Printing &amp; Prototyping</Link></li>
+                <li><Link href="/services/laser-cutting" className="hover:text-[#FF6B00]">SS 304/316 Laser Cutting</Link></li>
+                <li><Link href="/embedded-systems-coimbatore" className="hover:text-[#FF6B00]">Embedded Systems</Link></li>
+                <li><Link href="/services/industrial-automation" className="hover:text-[#FF6B00]">Industrial Automation</Link></li>
+                <li><Link href="/services/product-development" className="hover:text-[#FF6B00]">Product Development</Link></li>
+                <li><Link href="/pcb-assembly-tamil-nadu" className="hover:text-[#FF6B00]">PCB Assembly Tamil Nadu</Link></li>
                 <li className="pt-1">
-                  <Link href="/services" className="text-xs font-bold text-[#9A3412] hover:underline inline-flex items-center gap-1">
+                  <Link href="/services" className="text-xs font-bold text-[#FF6B00] hover:underline inline-flex items-center gap-1">
                     All Capabilities <ArrowRight className="w-3 h-3" />
                   </Link>
                 </li>
@@ -117,16 +117,16 @@ export function Footer() {
               </h3>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li>
-                  <Link href="/research-and-development/deca" className="font-semibold text-[#9A3412] hover:underline">
+                  <Link href="/research-and-development/deca" className="font-semibold text-[#FF6B00] hover:underline">
                     DECA Poultry Robot (R&amp;D)
                   </Link>
                 </li>
-                <li><Link href="/research-and-development" className="hover:text-[#FF6A00]">Research &amp; Development</Link></li>
-                <li><Link href="/robotics" className="hover:text-[#FF6A00]">Robotics Engineering</Link></li>
-                <li><Link href="/projects" className="hover:text-[#FF6A00]">Engineering Projects</Link></li>
-                <li><Link href="/case-studies" className="hover:text-[#FF6A00]">Case Studies</Link></li>
-                <li><Link href="/blog" className="hover:text-[#FF6A00]">Technical Knowledge Centre</Link></li>
-                <li><Link href="/blog/pcb-engineering" className="hover:text-[#FF6A00]">PCB Engineering Guides</Link></li>
+                <li><Link href="/research-and-development" className="hover:text-[#FF6B00]">Research &amp; Development</Link></li>
+                <li><Link href="/robotics" className="hover:text-[#FF6B00]">Robotics Engineering</Link></li>
+                <li><Link href="/projects" className="hover:text-[#FF6B00]">Engineering Projects</Link></li>
+                <li><Link href="/case-studies" className="hover:text-[#FF6B00]">Case Studies</Link></li>
+                <li><Link href="/blog" className="hover:text-[#FF6B00]">Technical Knowledge Centre</Link></li>
+                <li><Link href="/blog/pcb-engineering" className="hover:text-[#FF6B00]">PCB Engineering Guides</Link></li>
               </ul>
             </div>
 
@@ -150,7 +150,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackMarketingEvent("store_click", { location: "footer" })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002B66] hover:bg-[#FF6A00] text-white text-xs font-bold rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002B66] hover:bg-[#FF6B00] text-white text-xs font-bold rounded-lg transition-colors"
                 >
                   <span>Visit TTRC Store</span>
                   <ExternalLink className="w-3 h-3" />
@@ -164,12 +164,12 @@ export function Footer() {
                 Company
               </h3>
               <ul className="space-y-2 text-xs text-slate-600">
-                <li><Link href="/about" className="hover:text-[#FF6A00]">About Tamizh Tech</Link></li>
-                <li><Link href="/team" className="hover:text-[#FF6A00]">Leadership &amp; Team</Link></li>
-                <li><Link href="/industries" className="hover:text-[#FF6A00]">Industries Served</Link></li>
-                <li><Link href="/careers" className="hover:text-[#FF6A00]">Careers</Link></li>
-                <li><Link href="/robotics-club" className="hover:text-[#FF6A00]">Tamizh Robotics Club</Link></li>
-                <li><Link href="/contact" className="hover:text-[#FF6A00]">Contact &amp; RFQ Desk</Link></li>
+                <li><Link href="/about" className="hover:text-[#FF6B00]">About Tamizh Tech</Link></li>
+                <li><Link href="/team" className="hover:text-[#FF6B00]">Leadership &amp; Team</Link></li>
+                <li><Link href="/industries" className="hover:text-[#FF6B00]">Industries Served</Link></li>
+                <li><Link href="/careers" className="hover:text-[#FF6B00]">Careers</Link></li>
+                <li><Link href="/robotics-club" className="hover:text-[#FF6B00]">Tamizh Robotics Club</Link></li>
+                <li><Link href="/contact" className="hover:text-[#FF6B00]">Contact &amp; RFQ Desk</Link></li>
               </ul>
             </div>
           </div>
@@ -181,7 +181,7 @@ export function Footer() {
                 <Image src="/logo/TTRC LOGO.png" alt="Tamizh Tech" width={36} height={36} />
                 <div className="flex flex-col leading-none">
                   <span className="text-base font-extrabold text-[#002B66]">
-                    TAMIZH <span className="text-[#9A3412]">TECH</span>
+                    TAMIZH <span className="text-[#FF6B00]">TECH</span>
                   </span>
                   <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-slate-500 mt-0.5">
                     Private Limited
@@ -241,7 +241,7 @@ export function Footer() {
                   <ul className="pt-1 pb-2 pl-2 space-y-2 text-xs text-slate-600">
                     {section.links.map((l) => (
                       <li key={l.href}>
-                        <Link href={l.href} className="hover:text-[#FF6A00]">{l.label}</Link>
+                        <Link href={l.href} className="hover:text-[#FF6B00]">{l.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -255,7 +255,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackMarketingEvent("store_click", { location: "mobile_footer" })}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#002B66] hover:text-[#FF6A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#002B66] hover:text-[#FF6B00]"
               >
                 <span>Visit TTRC Store (ttrc.store)</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -268,7 +268,7 @@ export function Footer() {
         <div className="bg-slate-50 border-t border-b border-slate-200 py-8">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left space-y-1">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF6B00]">
                 Engineering &amp; Manufacturing Desk
               </span>
               <h2 className="text-xl md:text-2xl font-black text-[#002B66] font-heading">
@@ -283,7 +283,7 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => openQuote()}
-                className="px-6 py-3 bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-sm transition-colors cursor-pointer"
+                className="px-6 py-3 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-sm transition-colors cursor-pointer"
               >
                 Request a Quote
               </button>
@@ -307,8 +307,8 @@ export function Footer() {
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-y-2 gap-x-6 text-center md:text-left">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#FF6A00] shrink-0" />
-                  <span><strong className="text-[#002B66]">Headquarters:</strong> Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107, India</span>
+                  <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                  <span><strong className="text-[#002B66]">Headquarters:</strong> Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam, Coimbatore, Tamil Nadu 641107, India</span>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-slate-500">
                   <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -316,21 +316,21 @@ export function Footer() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                <Phone className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <a
                   href="tel:+918148045030"
                   onClick={() => trackMarketingEvent("phone_click", { location: "footer" })}
-                  className="hover:text-[#FF6A00]"
+                  className="hover:text-[#FF6B00]"
                 >
                   +91 81480 45030
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                <Mail className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <a
                   href="mailto:tamizhtechpvtltd@gmail.com"
                   onClick={() => trackMarketingEvent("email_click", { location: "footer" })}
-                  className="hover:text-[#FF6A00]"
+                  className="hover:text-[#FF6B00]"
                 >
                   tamizhtechpvtltd@gmail.com
                 </a>
@@ -351,7 +351,7 @@ export function Footer() {
                         ? () => trackMarketingEvent("whatsapp_click", { location: "footer_social" })
                         : undefined
                     }
-                    className="w-8 h-8 rounded-full bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 flex items-center justify-center text-slate-600 hover:text-[#FF6A00] transition-colors"
+                    className="w-8 h-8 rounded-full bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 flex items-center justify-center text-slate-600 hover:text-[#FF6B00] transition-colors"
                     aria-label={item.label}
                   >
                     <Icon className="w-4 h-4" />
@@ -370,13 +370,13 @@ export function Footer() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/privacy" className="hover:text-[#FF6A00]">Privacy Policy</Link>
+              <Link href="/privacy" className="hover:text-[#FF6B00]">Privacy Policy</Link>
               <span className="text-slate-300">•</span>
-              <Link href="/terms" className="hover:text-[#FF6A00]">Terms &amp; Conditions</Link>
+              <Link href="/terms" className="hover:text-[#FF6B00]">Terms &amp; Conditions</Link>
               <span className="text-slate-300">•</span>
-              <Link href="/cookies" className="hover:text-[#FF6A00]">Cookie Policy</Link>
+              <Link href="/cookies" className="hover:text-[#FF6B00]">Cookie Policy</Link>
               <span className="text-slate-300">•</span>
-              <Link href="/sitemap.xml" className="hover:text-[#FF6A00]">Sitemap</Link>
+              <Link href="/sitemap.xml" className="hover:text-[#FF6B00]">Sitemap</Link>
             </div>
           </div>
         </div>

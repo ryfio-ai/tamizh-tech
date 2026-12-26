@@ -438,10 +438,10 @@ export function UsersIcon({ className, size = 48 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" fill="rgba(255,106,0,0.06)" />
-      <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="#FF6A00" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#FF6A00" />
-      <circle cx="9" cy="7" r="1.5" fill="#FF6A00" />
+      <circle cx="9" cy="7" r="4" fill="rgba(255, 107, 0,0.06)" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="#FF6B00" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#FF6B00" />
+      <circle cx="9" cy="7" r="1.5" fill="#FF6B00" />
     </svg>
   );
 }
@@ -450,11 +450,11 @@ export function UsersIcon({ className, size = 48 }: IconProps) {
 export function Printing3DIcon({ className, size = 48 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M6 18h12M4 21h16" stroke="#FF6A00" />
+      <path d="M6 18h12M4 21h16" stroke="#FF6B00" />
       <path d="M12 3v8" />
-      <polygon points="12 11 9 7 15 7 12 11" fill="rgba(255,106,0,0.06)" />
-      <circle cx="12" cy="11" r="1.5" fill="#FF6A00" />
-      <rect x="7" y="14" width="10" height="3" rx="1" fill="rgba(255,106,0,0.06)" />
+      <polygon points="12 11 9 7 15 7 12 11" fill="rgba(255, 107, 0,0.06)" />
+      <circle cx="12" cy="11" r="1.5" fill="#FF6B00" />
+      <rect x="7" y="14" width="10" height="3" rx="1" fill="rgba(255, 107, 0,0.06)" />
     </svg>
   );
 }
@@ -463,10 +463,10 @@ export function Printing3DIcon({ className, size = 48 }: IconProps) {
 export function LaserCuttingIcon({ className, size = 48 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <rect x="8" y="2" width="8" height="6" rx="1" fill="rgba(255,106,0,0.06)" />
-      <path d="M12 8v7" stroke="#FF6A00" strokeDasharray="2 2" />
-      <circle cx="12" cy="15" r="1.5" fill="#FF6A00" />
-      <path d="M3 20h18" stroke="#FF6A00" />
+      <rect x="8" y="2" width="8" height="6" rx="1" fill="rgba(255, 107, 0,0.06)" />
+      <path d="M12 8v7" stroke="#FF6B00" strokeDasharray="2 2" />
+      <circle cx="12" cy="15" r="1.5" fill="#FF6B00" />
+      <path d="M3 20h18" stroke="#FF6B00" />
       <path d="M6 20l3-4M18 20l-3-4" />
     </svg>
   );
@@ -476,11 +476,11 @@ export function LaserCuttingIcon({ className, size = 48 }: IconProps) {
 export function PCBServicesIcon({ className, size = 48 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <rect x="3" y="3" width="18" height="18" rx="3" fill="rgba(255,106,0,0.06)" />
-      <path d="M7 7h4v4M17 17h-4v-4" stroke="#FF6A00" />
-      <circle cx="7" cy="7" r="1.5" fill="#FF6A00" />
-      <circle cx="17" cy="17" r="1.5" fill="#FF6A00" />
-      <circle cx="12" cy="12" r="2" fill="#FF6A00" />
+      <rect x="3" y="3" width="18" height="18" rx="3" fill="rgba(255, 107, 0,0.06)" />
+      <path d="M7 7h4v4M17 17h-4v-4" stroke="#FF6B00" />
+      <circle cx="7" cy="7" r="1.5" fill="#FF6B00" />
+      <circle cx="17" cy="17" r="1.5" fill="#FF6B00" />
+      <circle cx="12" cy="12" r="2" fill="#FF6B00" />
     </svg>
   );
 }

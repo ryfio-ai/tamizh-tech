@@ -40,7 +40,7 @@ function PosterVideo({
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={playLabel}
-      className="relative w-full h-full block group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-inset"
+      className="relative w-full h-full block group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-inset"
     >
       <Image
         src={poster}
@@ -50,7 +50,7 @@ function PosterVideo({
         className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
       />
       <span className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors flex items-center justify-center">
-        <span className="w-14 h-14 rounded-full bg-[#C2410C] group-hover:bg-[#9A3412] text-white shadow-lg flex items-center justify-center transition-transform group-hover:scale-105">
+        <span className="w-14 h-14 rounded-full bg-[#FF6B00] group-hover:bg-[#E05E00] text-white shadow-lg flex items-center justify-center transition-transform group-hover:scale-105">
           <Play className="w-6 h-6 ml-0.5 fill-white" />
         </span>
       </span>
@@ -65,8 +65,8 @@ export function CoreServicesSection() {
       <section className="bg-white pt-20 pb-8 border-t border-border/30">
         <div className="container px-6 max-w-5xl mx-auto text-center">
           <AnimatedSection>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-[#C2410C] text-xs font-bold tracking-wider uppercase mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C2410C]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wider uppercase mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
               <span>Core Manufacturing Services</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-text-primary uppercase leading-tight">
@@ -97,7 +97,7 @@ export function CoreServicesSection() {
                     playLabel="Play PCB assembly demonstration video"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none flex flex-col justify-end p-5 md:p-6">
-                    <span className="text-[10px] font-bold text-[#FF9238] tracking-widest uppercase mb-1 block">
+                    <span className="text-[10px] font-bold text-[#FF6B00] tracking-widest uppercase mb-1 block">
                       TAMIZHTECH ELECTRONICS FACILITY • COIMBATORE
                     </span>
                     <h3 style={{ color: "#FFFFFF" }} className="text-base sm:text-lg font-bold font-heading">
@@ -113,8 +113,8 @@ export function CoreServicesSection() {
 
             {/* Right side: Copy & Details */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left" direction="right" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 text-xs font-bold tracking-wide uppercase mb-3 w-fit">
-                <Cpu className="w-3.5 h-3.5 text-teal-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wide uppercase mb-3 w-fit">
+                <Cpu className="w-3.5 h-3.5 text-[#FF6B00]" />
                 <span>Turnkey Electronics Engineering</span>
               </div>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-text-primary mb-4 leading-tight font-heading">
@@ -194,7 +194,7 @@ export function CoreServicesSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left side: Copy & Specifications */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1" direction="left" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[#C2410C] text-xs font-bold tracking-wide uppercase mb-3 w-fit">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wide uppercase mb-3 w-fit">
                 <Printer className="w-3.5 h-3.5" />
                 <span>Additive Manufacturing</span>
               </div>
@@ -280,8 +280,8 @@ export function CoreServicesSection() {
 
             {/* Right side: Copy & Specifications */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left" direction="right" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-bold tracking-wide uppercase mb-3 w-fit">
-                <Scissors className="w-3.5 h-3.5 text-amber-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wide uppercase mb-3 w-fit">
+                <Scissors className="w-3.5 h-3.5 text-[#FF6B00]" />
                 <span>Precision Fiber Sheet Metal Cutting</span>
               </div>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-text-primary mb-4 leading-tight font-heading">
@@ -291,7 +291,7 @@ export function CoreServicesSection() {
                 </span>
               </h3>
               <p className="text-text-secondary text-sm sm:text-base leading-relaxed mb-4">
-                We specialize strictly in <span className="text-text-primary font-bold">Stainless Steel (SS 304 & SS 316)</span> fiber laser cutting (<span className="text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded border border-red-200">strictly metal, not wood, MDF, or acrylic</span>). Engineered for heavy-duty combat bot chassis, custom brackets, motor mounts, enclosures, and tight-tolerance mechanical assemblies.
+                We specialize strictly in <span className="text-text-primary font-bold">Stainless Steel (SS 304 & SS 316)</span> fiber laser cutting (<span className="text-[#FF6B00] font-bold bg-[#FF6B00]/10 px-2 py-0.5 rounded border border-[#FF6B00]/25">strictly metal, not wood, MDF, or acrylic</span>). Engineered for heavy-duty combat bot chassis, custom brackets, motor mounts, enclosures, and tight-tolerance mechanical assemblies.
               </p>
 
               {/* Technical Specifications Matrix */}

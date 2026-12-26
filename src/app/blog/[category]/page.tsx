@@ -142,7 +142,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
         {category.slug === 'pcb-engineering' && (
           <div className="mb-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-teal-500/10 via-slate-50 to-orange-500/10 border border-teal-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-left">
             <div className="max-w-2xl">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#FF6A00] block mb-1">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#FF6B00] block mb-1">
                 Commercial Engineering Services in Coimbatore
               </span>
               <h2 className="text-xl sm:text-2xl font-bold font-heading text-text-primary">
@@ -155,7 +155,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/services/pcb-design-fabrication-assembly"
-                className="px-5 py-2.5 rounded-xl bg-[#FF6A00] hover:bg-[#E05300] text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E05E00] text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all flex items-center gap-1.5"
               >
                 Explore PCB Services <ArrowRight className="w-3.5 h-3.5" />
               </Link>

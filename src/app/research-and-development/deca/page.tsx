@@ -92,14 +92,14 @@ export default function DecaProductPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6A00]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6B00]">
                   {DECA_PRODUCT.eyebrow}
                 </span>
                 <span
                   style={{ color: "#FFFFFF" }}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-[#FF6A00]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
                   {DECA_PRODUCT.statusBadge}
                 </span>
               </div>
@@ -122,7 +122,7 @@ export default function DecaProductPage() {
                 <a
                   href="#pilot-program"
                   style={{ color: "#FFFFFF" }}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FF6B00] hover:bg-[#E05E00] text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
                 >
                   <span>Apply for Pilot Program</span>
                   <ArrowRight className="w-4 h-4" />
@@ -158,7 +158,7 @@ export default function DecaProductPage() {
       <section id="features" className="scroll-mt-24 py-20 bg-slate-50 border-b border-slate-200">
         <div className="container max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6A00] block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6B00] block mb-2">
               KEY FEATURES
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#002B66] font-heading tracking-tight mb-3">
@@ -176,7 +176,7 @@ export default function DecaProductPage() {
                 className="rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between"
               >
                 <div>
-                  <CheckCircle2 className="w-5 h-5 text-[#FF6A00] mb-4" />
+                  <CheckCircle2 className="w-5 h-5 text-[#FF6B00] mb-4" />
                   <h3 className="text-lg font-black text-[#002B66] font-heading mb-2">
                     {feature.title}
                   </h3>
@@ -204,7 +204,7 @@ export default function DecaProductPage() {
       <section id="pilot-program" className="scroll-mt-24 py-20 bg-white border-b border-slate-200">
         <div className="container max-w-4xl mx-auto px-6">
           <div className="mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6A00] block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6B00] block mb-2">
               PILOT &amp; PARTNERSHIP ENQUIRIES
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#002B66] font-heading tracking-tight mb-3">
@@ -223,7 +223,7 @@ export default function DecaProductPage() {
       <section id="faq" className="py-20 bg-slate-50">
         <div className="container max-w-4xl mx-auto px-6">
           <div className="mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6A00] block mb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF6B00] block mb-2">
               FREQUENTLY ASKED QUESTIONS
             </span>
             <h2 className="text-3xl font-black text-[#002B66] font-heading tracking-tight">
@@ -235,11 +235,11 @@ export default function DecaProductPage() {
             {DECA_FAQS.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 open:border-[#FF6A00]/50"
+                className="group rounded-2xl border border-slate-200 bg-white p-6 open:border-[#FF6B00]/50"
               >
                 <summary className="list-none flex items-center justify-between gap-4 cursor-pointer font-bold text-[#002B66] text-sm sm:text-base font-heading">
                   <span>{faq.q}</span>
-                  <span className="text-[#FF6A00] font-mono text-lg leading-none shrink-0 group-open:rotate-45 transition-transform">
+                  <span className="text-[#FF6B00] font-mono text-lg leading-none shrink-0 group-open:rotate-45 transition-transform">
                     +
                   </span>
                 </summary>

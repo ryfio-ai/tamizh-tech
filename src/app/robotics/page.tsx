@@ -189,7 +189,7 @@ export default function RoboticsPage() {
               </div>
 
               <Link href="/contact">
-                <Button variant="primary" className="!bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold px-6 py-3 rounded-full">
+                <Button variant="primary" className="!bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold px-6 py-3 rounded-full">
                   Discuss a Custom Robotics Build <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>

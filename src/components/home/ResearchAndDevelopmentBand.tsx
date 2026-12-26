@@ -41,7 +41,7 @@ export function ResearchAndDevelopmentBand() {
       <div className="container max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#C2410C] block mb-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6B00] block mb-2">
               RESEARCH &amp; DEVELOPMENT
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#002B66] font-heading tracking-tight">
@@ -53,7 +53,7 @@ export function ResearchAndDevelopmentBand() {
           </div>
           <Link
             href="/research-and-development"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#C2410C] hover:text-[#9A3412] whitespace-nowrap"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF6B00] hover:text-[#FF6B00] whitespace-nowrap"
           >
             <span>Explore R&amp;D Programs</span>
             <ArrowRight className="w-4 h-4" />
@@ -67,10 +67,10 @@ export function ResearchAndDevelopmentBand() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-[#FF6A00]/40 p-6 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-[#FF6B00]/40 p-6 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#002B66] group-hover:text-[#FF6A00] flex items-center justify-center mb-4 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#002B66] group-hover:text-[#FF6B00] flex items-center justify-center mb-4 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-[#002B66] font-heading mb-2">
@@ -80,7 +80,7 @@ export function ResearchAndDevelopmentBand() {
                     {item.description}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#C2410C]">
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#FF6B00]">
                   <span>Learn more</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

@@ -344,7 +344,7 @@ export async function POST(req: Request) {
           <head><meta charset="utf-8"></head>
           <body style="font-family:system-ui,-apple-system,sans-serif;background:#f4f6f9;padding:20px;color:#0f172a;">
             <div style="max-width:620px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
-              <div style="background:#002B66;padding:22px;border-bottom:3px solid #FF6A00;color:#fff;">
+              <div style="background:#002B66;padding:22px;border-bottom:3px solid #FF6B00;color:#fff;">
                 <h1 style="margin:0;font-size:19px;">DECA Pilot &amp; Partnership Enquiry</h1>
                 <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;">Classification: DECA_PILOT | Pipeline: NEW | Ref: ${escapeHtml(refNo)}</p>
               </div>

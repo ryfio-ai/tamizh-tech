@@ -24,7 +24,7 @@ export function GlobalSiteGraphSchema() {
         ],
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
+          "streetAddress": "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
           "postalCode": "641107",
@@ -222,7 +222,7 @@ export function OrganizationSchema() {
       "name": "Corporate Working Office",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
+        "streetAddress": "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
         "addressLocality": "Coimbatore",
         "addressRegion": "Tamil Nadu",
         "postalCode": "641107",
@@ -287,7 +287,7 @@ export function LocalBusinessSchema() {
     ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
+      "streetAddress": "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
       "addressLocality": "Coimbatore",
       "addressRegion": "Tamil Nadu",
       "postalCode": "641107",
@@ -460,7 +460,7 @@ export function EventSchema({ event }: { event: any }) {
       "name": event.location || "TamizhTech HQ, Coimbatore",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
+        "streetAddress": "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
         "addressLocality": "Coimbatore",
         "addressRegion": "Tamil Nadu",
         "postalCode": "641107",

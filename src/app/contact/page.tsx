@@ -182,7 +182,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Corporate Working Office</p>
-                    <p className="text-sm font-bold text-slate-900 leading-snug">Thiruchendur Gdn Rd, Kurumbapalayam,<br />Coimbatore, Tamil Nadu 641107</p>
+                    <p className="text-sm font-bold text-slate-900 leading-snug">Unit 1 - Sri Vari Garden, 22, 3rd Cross,<br />Kurumbapalayam, Sarcarsamakulam,<br />Coimbatore, Tamil Nadu 641107</p>
                   </div>
                 </div>
 
@@ -291,7 +291,7 @@ export default function ContactPage() {
                           placeholder="e.g. Ramesh Kumar"
                           value={form.name}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all"
+                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all"
                         />
                       </div>
                     </div>
@@ -305,7 +305,7 @@ export default function ContactPage() {
                         <select
                           value={form.countryCode}
                           onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
-                          className="w-[100px] bg-white border border-slate-300 rounded-xl px-2.5 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all"
+                          className="w-[100px] bg-white border border-slate-300 rounded-xl px-2.5 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all"
                           aria-label="Country Code"
                         >
                           {COMMON_COUNTRY_CODES.map((c) => (
@@ -326,7 +326,7 @@ export default function ContactPage() {
                               const val = e.target.value.replace(/\D/g, "").slice(0, 10);
                               setForm({ ...form, mobile: val, phone: `${form.countryCode} ${val}`.trim() });
                             }}
-                            className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all font-mono tracking-wide"
+                            className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all font-mono tracking-wide"
                           />
                         </div>
                       </div>
@@ -348,7 +348,7 @@ export default function ContactPage() {
                           placeholder="e.g. ramesh@gmail.com"
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all"
+                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all"
                         />
                       </div>
                     </div>
@@ -366,7 +366,7 @@ export default function ContactPage() {
                           placeholder="e.g. Coimbatore / Chennai / Bengaluru"
                           value={form.city}
                           onChange={(e) => setForm({ ...form, city: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all"
+                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all"
                         />
                       </div>
                     </div>
@@ -384,7 +384,7 @@ export default function ContactPage() {
                         <select
                           value={form.purpose}
                           onChange={(e) => setForm({ ...form, purpose: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-8 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all cursor-pointer appearance-none"
+                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-8 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all cursor-pointer appearance-none"
                         >
                           <option value="Turnkey PCB Assembly">Turnkey PCB Fabrication &amp; Assembly</option>
                           <option value="3D Printing">3D Printing &amp; Rapid Prototyping</option>
@@ -408,7 +408,7 @@ export default function ContactPage() {
                           placeholder="e.g. Hardware Startup / OEM"
                           value={form.company}
                           onChange={(e) => setForm({ ...form, company: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all"
+                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all"
                         />
                       </div>
                     </div>
@@ -429,10 +429,10 @@ export default function ContactPage() {
                     {!cadFile ? (
                       <label
                         htmlFor="contact-cad-upload"
-                        className="flex items-center justify-between border-2 border-dashed border-slate-300 hover:border-[#FF6A00] rounded-xl px-4 py-3 cursor-pointer bg-slate-50 hover:bg-orange-50/40 transition-colors"
+                        className="flex items-center justify-between border-2 border-dashed border-slate-300 hover:border-[#FF6B00] rounded-xl px-4 py-3 cursor-pointer bg-slate-50 hover:bg-orange-50/40 transition-colors"
                       >
                         <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                          <UploadCloud className="w-4 h-4 text-[#FF6A00]" />
+                          <UploadCloud className="w-4 h-4 text-[#FF6B00]" />
                           <span>Attach Gerber, STEP, STL, DXF, BOM or ZIP archive...</span>
                         </div>
                         <span className="text-[10px] font-mono text-slate-400 shrink-0 ml-2">Max 25 MB</span>
@@ -470,7 +470,7 @@ export default function ContactPage() {
                         placeholder="Briefly describe your PCB layer count, material selection (SS 304/316, PLA/PETG/TPU), quantity, or timeline..."
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-sm transition-all resize-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-sm transition-all resize-none"
                       />
                     </div>
                   </div>
@@ -490,7 +490,7 @@ export default function ContactPage() {
                               value={mode}
                               checked={form.callbackMode === mode}
                               onChange={() => setForm({ ...form, callbackMode: mode })}
-                              className="accent-[#FF6A00] w-4 h-4 cursor-pointer"
+                              className="accent-[#FF6B00] w-4 h-4 cursor-pointer"
                             />
                             <span className="text-xs font-bold text-slate-700">{mode}</span>
                           </label>
@@ -502,7 +502,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#FF6A00] hover:bg-[#E05300] text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition-all duration-200 cursor-pointer disabled:opacity-50"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition-all duration-200 cursor-pointer disabled:opacity-50"
                     >
                       {isSubmitting ? "Transmitting..." : "Send Message"}
                       <Send className="w-4 h-4 ml-1" />
@@ -524,7 +524,7 @@ export default function ContactPage() {
               Our Corporate Working Office in Coimbatore
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107
+              Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam, Coimbatore, Tamil Nadu 641107
             </p>
           </div>
           <div className="rounded-2xl overflow-hidden border border-slate-300 shadow-md w-full" style={{ height: '380px' }}>

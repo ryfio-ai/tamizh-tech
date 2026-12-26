@@ -37,7 +37,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                   trackMarketingEvent("quote_modal_open", { location: "homepage_hero" });
                   onOpenQuote();
                 }}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-full shadow-sm transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white bg-[#FF6B00] hover:bg-[#E05E00] rounded-full shadow-sm transition-colors cursor-pointer"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -55,19 +55,19 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
             {/* Verified Capability Strip */}
             <div className="pt-6 mt-2 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <Cpu className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <span className="text-xs font-semibold text-[#002B66]">PCB &amp; PCBA</span>
               </div>
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <Layers className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <span className="text-xs font-semibold text-[#002B66]">3D &amp; SS Laser</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <span className="text-xs font-semibold text-[#002B66]">In-House QA</span>
               </div>
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#C2410C] shrink-0" />
+                <Truck className="w-4 h-4 text-[#FF6B00] shrink-0" />
                 <span className="text-xs font-semibold text-[#002B66]">Pan-India</span>
               </div>
             </div>
@@ -79,7 +79,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
               <div className="relative z-10 flex flex-col gap-6">
                 <div className="border-b border-white/15 pb-4">
-                  <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF9238] mb-1.5">
+                  <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6B00] mb-1.5">
                     COIMBATORE, TAMIL NADU • INDIA
                   </span>
                   <h2 style={{ color: "#FFFFFF" }} className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
@@ -94,7 +94,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                   >
                     <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
                       <span>PCB &amp; PCBA</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00] transition-transform group-hover:translate-x-0.5" />
                     </p>
                     <p className="text-xs text-slate-300 leading-relaxed">
                       1–4 layer FR-4 fabrication, SMT/THT assembly, no MOQ prototypes.
@@ -107,7 +107,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                   >
                     <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
                       <span>Embedded &amp; IoT</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00] transition-transform group-hover:translate-x-0.5" />
                     </p>
                     <p className="text-xs text-slate-300 leading-relaxed">
                       ESP32, STM32 &amp; RP2040 hardware design and firmware.
@@ -120,7 +120,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                   >
                     <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
                       <span>3D Printing</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00] transition-transform group-hover:translate-x-0.5" />
                     </p>
                     <p className="text-xs text-slate-300 leading-relaxed">
                       FDM &amp; SLA rapid prototyping in PLA, ABS, PETG and TPU.
@@ -133,7 +133,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                   >
                     <p style={{ color: "#FFFFFF" }} className="text-sm font-bold flex items-center justify-between gap-2 mb-1">
                       <span>SS Laser Cutting</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FF9238] transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FF6B00] transition-transform group-hover:translate-x-0.5" />
                     </p>
                     <p className="text-xs text-slate-300 leading-relaxed">
                       CNC fiber laser cutting strictly for SS 304 and SS 316.
@@ -147,7 +147,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
                   </span>
                   <Link
                     href="/research-and-development/deca"
-                    className="inline-flex items-center gap-1.5 font-bold text-[#FF9238] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 font-bold text-[#FF6B00] hover:text-white transition-colors"
                   >
                     <span>Explore DECA R&amp;D</span>
                     <ArrowRight className="w-3.5 h-3.5" />

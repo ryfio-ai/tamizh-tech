@@ -2,10 +2,10 @@
 @config "../../tailwind.config.ts";
 
 @theme {
-  --color-accent: #C2410C;
-  --color-accent-hover: #9A3412;
-  --color-accent-soft: rgba(194, 65, 12, 0.06);
-  --color-accent-glow: rgba(194, 65, 12, 0.15);
+  --color-accent: #FF6B00;
+  --color-accent-hover: #E05E00;
+  --color-accent-soft: rgba(255, 107, 0, 0.06);
+  --color-accent-glow: rgba(255, 107, 0, 0.15);
 }
 
 @layer base {
@@ -20,29 +20,29 @@
     --bg-dark-contrast:  #0F1115;
     /* ── Text ─────────────────────────────────── */
     --text-heading:      #0A2540; /* Dark Blue for Headings */
-    --text-subheading:   #FF6A00; /* Orange for Sub Headings */
+    --text-subheading:   #FF6B00; /* Orange for Sub Headings */
     --text-primary:      #000000; /* Pure Black for Body Content */
     --text-secondary:    #111111; /* Rich Black */
     --text-muted:        #222222; /* Dark Neutral */
     --text-subtle:       #333333;
     --text-contrast:     #FFFFFF;
-    /* ── Accent (WCAG AA 4.5:1+ compliant on white/light surfaces) ── */
-    --accent:            #C2410C;
-    --accent-hover:      #9A3412;
-    --accent-soft:       rgba(194, 65, 12, 0.06);
-    --accent-glow:       rgba(194, 65, 12, 0.15);
+    /* ── Accent (Exact Tamizh Tech Brand Orange #FF6B00) ── */
+    --accent:            #FF6B00;
+    --accent-hover:      #E05E00;
+    --accent-soft:       rgba(255, 107, 0, 0.06);
+    --accent-glow:       rgba(255, 107, 0, 0.15);
     /* Deprecated but kept for code compatibility */
-    --accent-blue:       #C2410C;
-    --accent-blue-hover: #9A3412;
-    --accent-blue-soft:  rgba(194, 65, 12, 0.06);
-    --accent-blue-glow:  rgba(194, 65, 12, 0.15);
-    --accent-teal:       #C2410C;
-    --accent-teal-soft:  rgba(194, 65, 12, 0.06);
+    --accent-blue:       #FF6B00;
+    --accent-blue-hover: #E05E00;
+    --accent-blue-soft:  rgba(255, 107, 0, 0.06);
+    --accent-blue-glow:  rgba(255, 107, 0, 0.15);
+    --accent-teal:       #FF6B00;
+    --accent-teal-soft:  rgba(255, 107, 0, 0.06);
     /* ── Borders ──────────────────────────────── */
     --border:            #E5E5E5;
     --border-hover:      #B3B3B3;
-    --border-accent:     rgba(255, 106, 0, 0.3);
-    --border-focus:      #FF6A00;
+    --border-accent:     rgba(255, 107, 0, 0.3);
+    --border-focus:      #FF6B00;
     --border-glass:      rgba(255, 255, 255, 0.45);
     /* ── Radius ───────────────────────────────── */
     --radius-sm:  4px;
@@ -129,7 +129,7 @@
 
   /* 2. All Subheadings / Eyebrows / Subtitles / Badges -> Accessible Brand Orange */
   .subheading, .sub-heading, .eyebrow, .subtitle, .tag, .text-accent, .text-subheading {
-    color: #9A3412 !important;
+    color: #FF6B00 !important;
     font-weight: 700;
   }
 
@@ -339,7 +339,7 @@
   animation: drawStroke 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.draw-svg circle[fill="#FF6A00"] {
+.draw-svg circle[fill="#FF6B00"] {
   opacity: 0;
   animation: fadeInNode 0.3s ease-out 0.5s forwards;
 }
@@ -376,44 +376,44 @@ textarea:-webkit-autofill {
 
 /* ── Custom Utilities for Reliable Coloring ── */
 .text-accent {
-  color: #9A3412 !important;
+  color: #FF6B00 !important;
 }
 .bg-accent {
-  background-color: #C2410C !important;
+  background-color: #FF6B00 !important;
 }
 .hover\:bg-accent-hover:hover {
-  background-color: #9A3412 !important;
+  background-color: #E05E00 !important;
 }
 .border-accent {
-  border-color: #C2410C !important;
+  border-color: #FF6B00 !important;
 }
 .decoration-accent {
-  text-decoration-color: #C2410C !important;
+  text-decoration-color: #FF6B00 !important;
 }
 .btn-primary-orange {
-  background-color: #C2410C !important;
+  background-color: #FF6B00 !important;
   color: #FFFFFF !important;
-  border-color: #C2410C !important;
+  border-color: #FF6B00 !important;
 }
 .btn-primary-orange:hover {
-  background-color: #9A3412 !important;
-  border-color: #9A3412 !important;
+  background-color: #E05E00 !important;
+  border-color: #FF6B00 !important;
 }
 .btn-outline-orange {
   background-color: transparent !important;
-  color: #C2410C !important;
-  border-color: #C2410C !important;
+  color: #FF6B00 !important;
+  border-color: #FF6B00 !important;
 }
 .btn-outline-orange:hover {
-  background-color: #C2410C !important;
+  background-color: #FF6B00 !important;
   color: #FFFFFF !important;
-  border-color: #C2410C !important;
+  border-color: #FF6B00 !important;
 }
 .text-heading {
   color: #002B66 !important;
 }
 .text-subheading {
-  color: #9A3412 !important;
+  color: #FF6B00 !important;
 }
 .text-text-primary {
   color: #000000 !important;
@@ -464,8 +464,8 @@ textarea.form-input:focus,
 textarea.form-input-custom:focus,
 select.form-input:focus,
 select.form-input-custom:focus {
-  border-color: #FF6A00 !important;
-  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18) !important;
+  border-color: #FF6B00 !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18) !important;
   background-color: #FFFFFF !important;
 }
 
@@ -489,19 +489,19 @@ select.form-input-custom {
 /* ── Submit Buttons Guarantees ── */
 button[type="submit"]:not([class*="bg-"]):not([class*="btn-"]):not([class*="text-"]),
 .btn-submit {
-  background-color: #FF6A00 !important;
+  background-color: #FF6B00 !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
   border-radius: 12px !important;
   padding: 0.875rem 2rem !important;
   transition: all 0.2s ease !important;
-  box-shadow: 0 4px 14px rgba(255, 106, 0, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.25) !important;
 }
 
 button[type="submit"]:not([class*="bg-"]):not([class*="btn-"]):not([class*="text-"]):hover,
 .btn-submit:hover {
-  background-color: #E05300 !important;
-  box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35) !important;
+  background-color: #E05E00 !important;
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.35) !important;
   transform: translateY(-1px);
 }
 

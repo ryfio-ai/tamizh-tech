@@ -243,7 +243,7 @@ export function DecaPilotForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
           <label htmlFor="deca-full-name" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            Full Name <span className="text-[#FF6A00]">*</span>
+            Full Name <span className="text-[#FF6B00]">*</span>
           </label>
           <input
             id="deca-full-name"
@@ -261,7 +261,7 @@ export function DecaPilotForm() {
 
         <div>
           <label htmlFor="deca-org" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            Farm or Company Name <span className="text-[#FF6A00]">*</span>
+            Farm or Company Name <span className="text-[#FF6B00]">*</span>
           </label>
           <input
             id="deca-org"
@@ -279,7 +279,7 @@ export function DecaPilotForm() {
 
         <div>
           <label htmlFor="deca-phone" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            Phone Number <span className="text-[#FF6A00]">*</span>
+            Phone Number <span className="text-[#FF6B00]">*</span>
           </label>
           <input
             id="deca-phone"
@@ -297,7 +297,7 @@ export function DecaPilotForm() {
 
         <div>
           <label htmlFor="deca-email" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            Email Address <span className="text-[#FF6A00]">*</span>
+            Email Address <span className="text-[#FF6B00]">*</span>
           </label>
           <input
             id="deca-email"
@@ -315,7 +315,7 @@ export function DecaPilotForm() {
 
         <div>
           <label htmlFor="deca-district-state" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            District and State <span className="text-[#FF6A00]">*</span>
+            District and State <span className="text-[#FF6B00]">*</span>
           </label>
           <input
             id="deca-district-state"
@@ -333,7 +333,7 @@ export function DecaPilotForm() {
 
         <div>
           <label htmlFor="deca-farm-location" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            Farm Location / Town <span className="text-[#FF6A00]">*</span>
+            Farm Location / Town <span className="text-[#FF6B00]">*</span>
           </label>
           <input
             id="deca-farm-location"
@@ -393,7 +393,7 @@ export function DecaPilotForm() {
 
         <div>
           <label htmlFor="deca-interest" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-            Type of Interest <span className="text-[#FF6A00]">*</span>
+            Type of Interest <span className="text-[#FF6B00]">*</span>
           </label>
           <select
             id="deca-interest"
@@ -433,11 +433,11 @@ export function DecaPilotForm() {
             type="checkbox"
             checked={form.privacyConsent}
             onChange={(e) => handleChange("privacyConsent", e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-slate-300 text-[#FF6A00] focus:ring-[#FF6A00]"
+            className="mt-1 h-4 w-4 rounded border-slate-300 text-[#FF6B00] focus:ring-[#FF6B00]"
           />
           <span className="text-xs text-slate-600 leading-relaxed">
             I consent to TAMIZH TECH PRIVATE LIMITED collecting and processing the information provided above to evaluate my DECA pilot, partnership, or research enquiry in accordance with the{" "}
-            <Link href="/privacy" className="text-[#002B66] font-semibold underline hover:text-[#FF6A00]">
+            <Link href="/privacy" className="text-[#002B66] font-semibold underline hover:text-[#FF6B00]">
               Privacy Policy
             </Link>
             . I understand that submitting this form registers interest only and does not guarantee selection for pilot trials.
@@ -467,7 +467,7 @@ export function DecaPilotForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FF6A00] hover:bg-[#E05300] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FF6B00] hover:bg-[#E05E00] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
         >
           {status === "submitting" ? (
             <>

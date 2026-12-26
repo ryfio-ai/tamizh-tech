@@ -192,13 +192,13 @@ function MemberRow({
         <span
           className={cn(
             'w-4 h-3 rounded-[5px] flex-shrink-0 transition-all duration-300',
-            isActive ? 'bg-[#FF6A00] w-5' : 'bg-foreground/25',
+            isActive ? 'bg-[#FF6B00] w-5' : 'bg-foreground/25',
           )}
         />
         <span
           className={cn(
             'text-base md:text-[18px] font-semibold leading-none tracking-tight transition-colors duration-300',
-            isActive ? 'text-[#FF6A00]' : 'text-foreground/80',
+            isActive ? 'text-[#FF6B00]' : 'text-foreground/80',
           )}
         >
           {member.name}

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import CollegeEventsClient from "./CollegeEventsClient";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 
@@ -66,7 +66,7 @@ export default function CollegeEventsPage() {
         "telephone": "+918148045030",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Thiruchendur Garden Road, Kurumbapalayam",
+          "streetAddress": "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
           "postalCode": "641107",

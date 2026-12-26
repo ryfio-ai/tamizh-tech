@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Clients & Partners | Tamizh Tech",
+  title: "Clients & Collaborations",
   description:
     "Explore genuine client engagements, engineering collaborations, and partnership opportunities with TAMIZH TECH PRIVATE LIMITED in Coimbatore.",
   alternates: {
     canonical: "https://www.tamizhtech.in/clients",
   },
   openGraph: {
-    title: "Clients & Partners | Tamizh Tech",
+    title: "Clients & Collaborations",
     description: "Genuine client collaborations and engineering partnerships with Tamizh Tech in Coimbatore.",
     url: "https://www.tamizhtech.in/clients",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Clients & Partners | Tamizh Tech",
+    title: "Clients & Collaborations",
     description: "Explore engineering collaborations and partnerships with Tamizh Tech.",
     images: ["/logo/banner.png"],
   },

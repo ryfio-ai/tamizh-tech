@@ -418,7 +418,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
   }
 
   const inputClass =
-    "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-xs transition-all";
+    "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-xs transition-all";
 
   return (
     <form
@@ -667,7 +667,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
             {!attachmentMetadata && status !== "UPLOADING" && (
               <label
                 htmlFor="resume-file-input"
-                className="flex items-center justify-between border-2 border-dashed border-slate-300 hover:border-[#FF6A00] rounded-xl px-4 py-3 cursor-pointer transition-colors bg-slate-50 hover:bg-orange-50/40"
+                className="flex items-center justify-between border-2 border-dashed border-slate-300 hover:border-[#FF6B00] rounded-xl px-4 py-3 cursor-pointer transition-colors bg-slate-50 hover:bg-orange-50/40"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                   <Upload className="w-4 h-4 text-accent" />
@@ -684,13 +684,13 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
                     <Loader2 className="w-4 h-4 text-accent animate-spin shrink-0" />
                     <span>Uploading resume securely...</span>
                   </div>
-                  <span className="text-[11px] font-mono font-bold text-[#FF6A00]">
+                  <span className="text-[11px] font-mono font-bold text-[#FF6B00]">
                     {uploadProgress}%
                   </span>
                 </div>
                 <div className="w-full h-1.5 bg-orange-200/70 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#FF6A00] transition-all duration-150"
+                    className="h-full bg-[#FF6B00] transition-all duration-150"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -805,7 +805,7 @@ export default function CareerApplicationForm({ selectedRole }: CareerApplicatio
         <button
           type="submit"
           disabled={status === "SUBMITTING" || status === "UPLOADING"}
-          className="w-full py-4 justify-center text-sm font-bold uppercase tracking-wider gap-2 shadow-lg shadow-orange-500/25 cursor-pointer bg-[#C2410C] hover:bg-[#9A3412] text-white rounded-xl inline-flex items-center transition-all disabled:opacity-50"
+          className="w-full py-4 justify-center text-sm font-bold uppercase tracking-wider gap-2 shadow-lg shadow-orange-500/25 cursor-pointer bg-[#FF6B00] hover:bg-[#E05E00] text-white rounded-xl inline-flex items-center transition-all disabled:opacity-50"
         >
           {status === "SUBMITTING" ? (
             <>

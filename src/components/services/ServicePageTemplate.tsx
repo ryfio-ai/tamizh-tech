@@ -75,7 +75,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Thiruchendur Gdn Rd, Kurumbapalayam",
+          "streetAddress": "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
           "addressLocality": "Coimbatore",
           "addressRegion": "Tamil Nadu",
           "postalCode": "641107",

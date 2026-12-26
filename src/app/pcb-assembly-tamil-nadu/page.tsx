@@ -9,14 +9,14 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "PCB Assembly & Fabrication Tamil Nadu | Tamizh Tech",
+  title: "PCB Assembly & Fabrication Tamil Nadu",
   description:
     "Turnkey 1–4 layer FR-4 PCB fabrication and SMT/THT assembly from Coimbatore for Tamil Nadu. HASL/ENIG finish, no prototype MOQ, and Pan-India dispatch.",
   alternates: {
     canonical: "https://www.tamizhtech.in/pcb-assembly-tamil-nadu",
   },
   openGraph: {
-    title: "PCB Assembly & Fabrication Tamil Nadu | Tamizh Tech",
+    title: "PCB Assembly & Fabrication Tamil Nadu",
     description:
       "Turnkey 1–4 layer FR-4 PCB fabrication and SMT/THT assembly from Coimbatore, serving Chennai, Hosur, Salem, Erode, Madurai, and Trichy.",
     url: "https://www.tamizhtech.in/pcb-assembly-tamil-nadu",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PCB Assembly & Fabrication Tamil Nadu | Tamizh Tech",
+    title: "PCB Assembly & Fabrication Tamil Nadu",
     description:
       "1–4 layer FR-4 PCB fabrication, SMT/THT assembly, and prototype PCBA serving Tamil Nadu from Coimbatore.",
     images: ["/pcb.jpg"],
@@ -111,7 +111,7 @@ export default function PcbAssemblyTamilNaduPage() {
         telephone: "+91 81480 45030",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Thiruchendur Gdn Rd, Kurumbapalayam",
+          streetAddress: "Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam",
           addressLocality: "Coimbatore",
           addressRegion: "Tamil Nadu",
           postalCode: "641107",
@@ -278,7 +278,7 @@ export default function PcbAssemblyTamilNaduPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact">
-              <Button variant="primary" size="lg" className="!bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold px-8 py-4 rounded-full">
+              <Button variant="primary" size="lg" className="!bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold px-8 py-4 rounded-full">
                 Request PCB Assembly Quote <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
             </Link>

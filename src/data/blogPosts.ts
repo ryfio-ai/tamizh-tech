@@ -376,7 +376,7 @@ const baseBlogPosts: BlogPost[] = [
       { type: 'cta', ctaText: 'Partner with TamizhTech for Custom Engineering →', ctaHref: '/contact' },
     ],
     faq: [
-      { q: 'Where is TamizhTech’s engineering lab located?', a: 'TamizhTech’s research and fabrication facility is located at Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu.' },
+      { q: 'Where is TamizhTech’s engineering lab located?', a: 'TamizhTech’s research and fabrication facility is located at Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam, Coimbatore, Tamil Nadu 641107.' },
       { q: 'Can external teams or startups use TamizhTech’s lab services?', a: 'Yes, TamizhTech offers custom prototyping, 3D printing, laser cutting, and PCB layout services for students, startups, and industrial clients.' },
     ],
     internalLinks: [{ text: 'About TamizhTech', href: '/about' }, { text: 'Our Prototyping Services', href: '/services' }],

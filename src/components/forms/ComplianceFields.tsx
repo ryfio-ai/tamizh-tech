@@ -132,7 +132,7 @@ export function GuardianSection({
           type="checkbox"
           checked={guardian.consentAccepted}
           onChange={(e) => onChange({ ...guardian, consentAccepted: e.target.checked })}
-          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#FF6A00] shrink-0 cursor-pointer"
+          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#FF6B00] shrink-0 cursor-pointer"
         />
         <span className="text-xs leading-relaxed text-slate-800 space-y-1.5 block">
           <span className="block font-semibold">
@@ -165,7 +165,7 @@ export function DataConsentSection({
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-4">
       <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-[#002B66]">
-        <ShieldCheck className="w-4 h-4 text-[#FF6A00] shrink-0" />
+        <ShieldCheck className="w-4 h-4 text-[#FF6B00] shrink-0" />
         <span>Data Consent &amp; Preferences / தரவு ஒப்புதல்</span>
       </div>
 
@@ -173,7 +173,7 @@ export function DataConsentSection({
       {/* REVIEW: Tamil translation for required data consent — please verify before go-live */}
       <label
         htmlFor={`${idPrefix}-consent-required`}
-        className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#FF6A00]/60 transition-colors cursor-pointer"
+        className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#FF6B00]/60 transition-colors cursor-pointer"
       >
         <input
           id={`${idPrefix}-consent-required`}
@@ -181,7 +181,7 @@ export function DataConsentSection({
           type="checkbox"
           checked={consentAccepted}
           onChange={(e) => onConsentChange(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#FF6A00] shrink-0 cursor-pointer"
+          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#FF6B00] shrink-0 cursor-pointer"
         />
         <span className="text-xs leading-relaxed text-slate-800 space-y-1.5 block">
           <span className="block font-semibold">
@@ -191,7 +191,7 @@ export function DataConsentSection({
               href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#FF6A00] underline font-bold hover:text-[#E05300]"
+              className="text-[#FF6B00] underline font-bold hover:text-[#E05E00]"
             >
               Privacy Policy
             </Link>
@@ -204,7 +204,7 @@ export function DataConsentSection({
               href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#FF6A00] underline font-bold hover:text-[#E05300]"
+              className="text-[#FF6B00] underline font-bold hover:text-[#E05E00]"
             >
               தனியுரிமைக் கொள்கையில் (Privacy Policy)
             </Link>{" "}
@@ -226,7 +226,7 @@ export function DataConsentSection({
           type="checkbox"
           checked={marketingOptIn}
           onChange={(e) => onMarketingChange(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#FF6A00] shrink-0 cursor-pointer"
+          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#FF6B00] shrink-0 cursor-pointer"
         />
         <span className="text-xs leading-relaxed text-slate-700 space-y-1 block">
           <span className="block font-medium">

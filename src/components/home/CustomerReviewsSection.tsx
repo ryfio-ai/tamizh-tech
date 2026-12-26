@@ -217,13 +217,13 @@ export function CustomerReviewsSection() {
               key={i}
               type="button"
               onClick={() => setActiveIndex(i)}
-              className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] cursor-pointer"
+              className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] cursor-pointer"
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === activeIndex ? "true" : undefined}
             >
               <span
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  i === activeIndex ? "w-6 bg-[#C2410C]" : "w-2 bg-slate-300 hover:bg-slate-400"
+                  i === activeIndex ? "w-6 bg-[#FF6B00]" : "w-2 bg-slate-300 hover:bg-slate-400"
                 }`}
               />
             </button>

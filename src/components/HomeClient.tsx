@@ -7,6 +7,7 @@ import { DecaShowcaseSection } from "@/components/deca/DecaShowcaseSection";
 import { ProductsSection } from "@/components/home/ProductsSection";
 import { CoreServicesSection } from "@/components/home/CoreServicesSection";
 import { InHouseCapabilitiesSection } from "@/components/home/InHouseCapabilitiesSection";
+import { ClientLogosSection } from "@/components/home/ClientLogosSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { ResearchAndDevelopmentBand } from "@/components/home/ResearchAndDevelopmentBand";
 import { MissionVisionSection } from "@/components/home/MissionVisionSection";
@@ -45,7 +46,10 @@ export default function HomeClient() {
       <CoreServicesSection />
       <InHouseCapabilitiesSection />
 
-      {/* 5. Industries Served */}
+      {/* 5. Clients & Collaborations */}
+      <ClientLogosSection />
+
+      {/* 6. Industries Served */}
       <IndustriesSection />
 
       {/* 6. Research & Development */}

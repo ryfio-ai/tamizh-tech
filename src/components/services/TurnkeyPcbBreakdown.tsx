@@ -28,7 +28,7 @@ export function TurnkeyPcbBreakdown({ onOpenQuote }: TurnkeyPcbBreakdownProps) {
         {/* ── 1. DEFINITION & AEO ANSWER BLOCK ── */}
         <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm relative overflow-hidden">
           {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(255,106,0,0.06)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(255, 107, 0,0.06)_0%,transparent_70%)] pointer-events-none" />
 
           <div className="relative z-10">
             <div className="flex flex-wrap items-center gap-2 mb-3">

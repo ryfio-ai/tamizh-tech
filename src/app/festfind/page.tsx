@@ -79,7 +79,7 @@ export default function FestFindPage() {
                   className="inline-block w-full"
                 >
                   <Button 
-                    className="w-full font-bold text-white bg-accent hover:bg-accent-hover text-sm rounded-full py-6 shadow-[0_4px_14px_rgba(255,106,0,0.35)] hover:shadow-[0_8px_24px_rgba(255,106,0,0.5)] transition-all gap-2"
+                    className="w-full font-bold text-white bg-accent hover:bg-accent-hover text-sm rounded-full py-6 shadow-[0_4px_14px_rgba(255, 107, 0,0.35)] hover:shadow-[0_8px_24px_rgba(255, 107, 0,0.5)] transition-all gap-2"
                   >
                     Open Live Application <ExternalLink className="w-4 h-4" />
                   </Button>

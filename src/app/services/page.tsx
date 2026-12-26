@@ -135,8 +135,8 @@ export default function ServicesPage() {
 
             {/* Right side: Copy & WhatsApp Button */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left" direction="right" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 text-xs font-bold tracking-wide uppercase mb-4 w-fit">
-                <Cpu className="w-3.5 h-3.5 text-teal-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wide uppercase mb-4 w-fit">
+                <Cpu className="w-3.5 h-3.5 text-[#FF6B00]" />
                 <span>Turnkey Electronics Engineering</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-text-primary mb-6 leading-tight font-heading">
@@ -193,7 +193,7 @@ export default function ServicesPage() {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto"
                 >
-                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
+                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
                     Order PCB via WhatsApp
                   </Button>
                 </a>
@@ -238,7 +238,7 @@ export default function ServicesPage() {
               </p>
               
               <div className="mb-6 p-4 rounded-xl bg-orange-500/10 border border-orange-500/20 text-xs text-text-primary font-medium flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md bg-[#FF6A00] text-white font-bold tracking-wide uppercase text-[10px]">
+                <span className="px-2.5 py-1 rounded-md bg-[#FF6B00] text-white font-bold tracking-wide uppercase text-[10px]">
                   Available Materials
                 </span>
                 <span className="text-slate-800 font-semibold">
@@ -269,7 +269,7 @@ export default function ServicesPage() {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto"
                 >
-                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
+                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
                     Order 3D Prints via WhatsApp
                   </Button>
                 </a>
@@ -290,7 +290,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left side: Copy & Actions */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-bold tracking-wide uppercase mb-4 w-fit">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wide uppercase mb-4 w-fit">
                 <span>Precision Fiber Laser Cutting</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-text-primary mb-6 leading-tight font-heading">
@@ -298,12 +298,12 @@ export default function ServicesPage() {
                 <span className="text-accent underline decoration-2 decoration-accent/40 underline-offset-4">Engineered for Metal (Not Wood)</span>
               </h2>
               <p className="text-text-secondary text-base md:text-lg leading-relaxed mb-4">
-                We specialize strictly in <span className="text-text-primary font-bold">Stainless Steel (SS 304 & SS 316)</span> and precision sheet metal laser cutting — <span className="text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded border border-red-200">not wood or MDF</span>. Engineered for heavy-duty combat bot chassis, custom brackets, motor mounts, industrial panels, and tight-tolerance mechanical assemblies.
+                We specialize strictly in <span className="text-text-primary font-bold">Stainless Steel (SS 304 & SS 316)</span> and precision sheet metal laser cutting — <span className="text-[#FF6B00] font-bold bg-[#FF6B00]/10 px-2 py-0.5 rounded border border-[#FF6B00]/25">not wood or MDF</span>. Engineered for heavy-duty combat bot chassis, custom brackets, motor mounts, industrial panels, and tight-tolerance mechanical assemblies.
               </p>
 
               <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-text-primary space-y-2">
                 <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#FF6A00]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FF6B00]" />
                   <span>Specialized Stainless Steel Capabilities</span>
                 </div>
                 <p className="text-text-muted leading-relaxed">
@@ -334,7 +334,7 @@ export default function ServicesPage() {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto"
                 >
-                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
+                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
                     Order SS Laser Cutting via WhatsApp
                   </Button>
                 </a>
@@ -357,7 +357,7 @@ export default function ServicesPage() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none flex flex-col justify-end p-6 md:p-8">
-                <div className="inline-block px-3 py-1 rounded-md bg-[#FF6A00] text-white text-xs font-bold uppercase tracking-wider mb-2 w-fit">
+                <div className="inline-block px-3 py-1 rounded-md bg-[#FF6B00] text-white text-xs font-bold uppercase tracking-wider mb-2 w-fit">
                   Metal Laser Fabrication
                 </div>
                 <h3 className="text-xl font-bold text-white mb-1">High-Precision Stainless Steel Sheet Cutting</h3>
@@ -384,7 +384,7 @@ export default function ServicesPage() {
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none flex flex-col justify-end p-6 md:p-8">
-                <div className="inline-block px-3 py-1 rounded-md bg-[#FF6A00] text-white text-xs font-bold uppercase tracking-wider mb-2 w-fit">
+                <div className="inline-block px-3 py-1 rounded-md bg-[#FF6B00] text-white text-xs font-bold uppercase tracking-wider mb-2 w-fit">
                   Turnkey Electronics Engineering
                 </div>
                 <h3 className="text-xl font-bold text-white mb-1">From Schematic to Assembled Hardware</h3>
@@ -396,7 +396,7 @@ export default function ServicesPage() {
 
             {/* Right side: Copy & CTAs */}
             <AnimatedSection className="lg:col-span-6 flex flex-col justify-center text-left" direction="right" delay={0.1}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 text-xs font-bold tracking-wide uppercase mb-4 w-fit">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/25 text-[#FF6B00] text-xs font-bold tracking-wide uppercase mb-4 w-fit">
                 <span>PCB Engineering & PCBA</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-text-primary mb-6 leading-tight font-heading">
@@ -409,7 +409,7 @@ export default function ServicesPage() {
 
               <div className="mb-6 p-4 rounded-xl bg-white border border-slate-200 text-xs text-text-primary space-y-2 shadow-2xs">
                 <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#FF6A00]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FF6B00]" />
                   <span>PCB Size, Layers & Engineering Capabilities</span>
                 </div>
                 <p className="text-text-muted leading-relaxed">
@@ -435,7 +435,7 @@ export default function ServicesPage() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/services/pcb-design-fabrication-assembly" className="w-full sm:w-auto">
-                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
+                  <Button variant="primary" size="lg" className="w-full justify-center !bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold rounded-lg border-none px-8 py-3.5 shadow-md shadow-orange-500/20">
                     Explore PCB Services <ArrowRight className="w-4 h-4 ml-1.5" />
                   </Button>
                 </Link>
@@ -452,7 +452,7 @@ export default function ServicesPage() {
 
       {/* CTA - Clean Orange + White Brand Theme */}
       <section className="bg-white py-24 text-text-primary border-t border-border/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,106,0,0.06)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255, 107, 0,0.06)_0%,transparent_70%)] pointer-events-none" />
         <div className="container relative z-10 px-6 max-w-4xl mx-auto text-center">
           <AnimatedSection>
             <h2 className="text-3xl md:text-4xl font-black font-heading tracking-tight mb-4 text-text-primary uppercase">
@@ -463,7 +463,7 @@ export default function ServicesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/contact" className="w-full sm:w-auto">
-                <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold text-white !bg-[#FF6A00] hover:!bg-[#E05300] px-8 py-3.5 rounded-lg border-none shadow-lg shadow-orange-500/25 transition-all">
+                <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold text-white !bg-[#FF6B00] hover:!bg-[#E05E00] px-8 py-3.5 rounded-lg border-none shadow-lg shadow-orange-500/25 transition-all">
                   Contact Our Team <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>

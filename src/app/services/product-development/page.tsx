@@ -10,26 +10,26 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Hardware Product Development | Coimbatore | Tamizh Tech",
+  title: "Hardware Product Development & Prototyping India",
   description:
-    "Turn concepts into manufactured hardware in Coimbatore. Schematic and PCB design, 3D printed enclosures, SS304/316 chassis laser cutting, testing, and batches.",
+    "End-to-end hardware product development and rapid prototyping in India. Schematic, PCB, firmware, 3D printing, SS304/316 fabrication and low-volume pilot runs from Coimbatore.",
   alternates: {
     canonical: "https://www.tamizhtech.in/services/product-development",
   },
   openGraph: {
-    title: "Hardware Product Development | Coimbatore | Tamizh Tech",
+    title: "Hardware Product Development & Prototyping India | Tamizh Tech",
     description:
-      "End-to-end electronics and robotics hardware product development in Coimbatore, Tamil Nadu.",
+      "End-to-end electronics and robotics hardware product development and rapid prototyping from Coimbatore, Tamil Nadu, India.",
     url: "https://www.tamizhtech.in/services/product-development",
     siteName: "TAMIZH TECH PRIVATE LIMITED",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Hardware Product Development Coimbatore" }],
+    images: [{ url: "/logo/banner.png", width: 1200, height: 630, alt: "Hardware Product Development and Prototyping India" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hardware Product Development | Coimbatore | Tamizh Tech",
-    description: "Concept-to-production robotics and electronics hardware development in Coimbatore.",
+    title: "Hardware Product Development & Prototyping India | Tamizh Tech",
+    description: "Concept-to-pilot robotics and electronics hardware product development from Coimbatore, India.",
     images: ["/logo/banner.png"],
   },
 };
@@ -187,7 +187,7 @@ export default function ProductDevelopmentPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact">
-              <Button variant="primary" size="lg" className="!bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold px-8 py-4 rounded-full">
+              <Button variant="primary" size="lg" className="!bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold px-8 py-4 rounded-full">
                 Request Engineering Quote <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
             </Link>

@@ -43,11 +43,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tamizhtech.in"),
   title: {
-    default: "Tamizh Tech | Hardware Engineering & Robotics | India",
+    default: "Tamizh Tech | Robotics, PCB & Hardware Engineering India",
     template: "%s | Tamizh Tech",
   },
   description:
-    "Tamizh Tech is a Coimbatore robotics and hardware engineering company offering PCB manufacturing, embedded systems, prototyping and product development.",
+    "Tamizh Tech is a Coimbatore-based robotics and hardware engineering company providing PCB design, fabrication, assembly, 3D printing, rapid prototyping and embedded systems development.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

@@ -22,7 +22,7 @@ export function MissionVisionSection() {
       <div className="container px-6 max-w-7xl mx-auto relative z-10">
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF9238]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
             <span className="text-[11px] font-black uppercase tracking-widest font-mono text-white">
               OUR PURPOSE &amp; DIRECTION
             </span>
@@ -30,7 +30,7 @@ export function MissionVisionSection() {
 
           <h2 style={{ color: "#FFFFFF" }} className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight font-heading leading-tight mb-4">
             Powering the future of{" "}
-            <span className="text-[#FF9238] underline decoration-4 decoration-[#FF6A00]/60 underline-offset-4">
+            <span className="text-[#FF6B00] underline decoration-4 decoration-[#FF6B00]/60 underline-offset-4">
               Made-in-India hardware
             </span>
           </h2>
@@ -46,11 +46,11 @@ export function MissionVisionSection() {
           <AnimatedSection delay={0.1}>
             <div className="h-full bg-white/5 backdrop-blur-xs rounded-2xl border border-white/15 p-8 sm:p-10 hover:border-accent/50 transition-all flex flex-col justify-between group">
               <div>
-                <div className="w-14 h-14 rounded-2xl bg-[#FF6A00]/20 border border-[#FF6A00]/30 text-[#FF9238] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                <div className="w-14 h-14 rounded-2xl bg-[#FF6B00]/20 border border-[#FF6B00]/30 text-[#FF6B00] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
                   <Target className="w-7 h-7" />
                 </div>
 
-                <div className="text-xs font-black uppercase tracking-widest text-[#FF9238] mb-2 font-mono">
+                <div className="text-xs font-black uppercase tracking-widest text-[#FF6B00] mb-2 font-mono">
                   OUR MISSION
                 </div>
 
@@ -65,7 +65,7 @@ export function MissionVisionSection() {
 
               <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-slate-300">
                 <span>Integrated Engineering</span>
-                <span className="font-mono text-[#FF9238]">Coimbatore, TN</span>
+                <span className="font-mono text-[#FF6B00]">Coimbatore, TN</span>
               </div>
             </div>
           </AnimatedSection>
@@ -78,7 +78,7 @@ export function MissionVisionSection() {
                   <Compass className="w-7 h-7" />
                 </div>
 
-                <div className="text-xs font-black uppercase tracking-widest text-[#FF9238] mb-2 font-mono">
+                <div className="text-xs font-black uppercase tracking-widest text-[#FF6B00] mb-2 font-mono">
                   OUR VISION
                 </div>
 

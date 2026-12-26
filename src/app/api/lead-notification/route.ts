@@ -72,17 +72,17 @@ export async function POST(req: Request) {
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; color: #1e293b; }
           .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-          .header { background: linear-gradient(135deg, #002B66 0%, #0A1F44 100%); padding: 24px; text-align: left; border-bottom: 3px solid #FF6A00; }
+          .header { background: linear-gradient(135deg, #002B66 0%, #0A1F44 100%); padding: 24px; text-align: left; border-bottom: 3px solid #FF6B00; }
           .header h1 { color: #ffffff; font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.5px; }
           .header p { color: #cbd5e1; font-size: 13px; margin: 6px 0 0 0; }
-          .badge { display: inline-block; background: #FF6A00; color: #ffffff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; margin-top: 10px; }
+          .badge { display: inline-block; background: #FF6B00; color: #ffffff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; margin-top: 10px; }
           .body { padding: 24px; }
           .grid { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
           .grid td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
           .grid td.label { font-weight: 600; color: #64748b; width: 35%; background-color: #f8fafc; }
           .grid td.value { color: #0f172a; font-weight: 500; }
           .highlight { font-weight: 700; color: #002B66; }
-          .message-box { background: #f8fafc; border-left: 4px solid #FF6A00; padding: 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
+          .message-box { background: #f8fafc; border-left: 4px solid #FF6B00; padding: 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
           .message-box h3 { margin: 0 0 8px 0; font-size: 13px; text-transform: uppercase; color: #475569; letter-spacing: 0.5px; }
           .message-box p { margin: 0; font-size: 14px; line-height: 1.6; color: #334155; white-space: pre-wrap; }
           .footer { background: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }

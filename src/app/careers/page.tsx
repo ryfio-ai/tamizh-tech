@@ -87,10 +87,10 @@ export default function CareersPage() {
                 const roleSelectLabel = getCareerRoleLabel(job);
                 return (
                   <AnimatedSection key={job.id}>
-                    <article className="h-full flex flex-col justify-between bg-subtle/60 border border-slate-200 hover:border-[#C2410C]/50 hover:shadow-md transition-all rounded-2xl p-6 sm:p-7">
+                    <article className="h-full flex flex-col justify-between bg-subtle/60 border border-slate-200 hover:border-[#FF6B00]/50 hover:shadow-md transition-all rounded-2xl p-6 sm:p-7">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 mb-3">
-                          <span className="px-3 py-1 rounded-full bg-[#C2410C] text-white text-[10px] font-black uppercase tracking-widest">
+                          <span className="px-3 py-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-black uppercase tracking-widest">
                             {job.employmentType} • Open
                           </span>
                           {job.department && (
@@ -111,17 +111,17 @@ export default function CareersPage() {
                         <div className="space-y-2 text-xs text-slate-700 mb-4">
                           {job.duration && (
                             <div className="flex items-center gap-2">
-                              <Clock className="w-3.5 h-3.5 text-[#9A3412] shrink-0" />
+                              <Clock className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
                               <span className="font-semibold">{job.duration}</span>
                             </div>
                           )}
                           <div className="flex items-center gap-2">
-                            <MapPin className="w-3.5 h-3.5 text-[#9A3412] shrink-0" />
+                            <MapPin className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
                             <span>{job.location}</span>
                           </div>
                           {job.eligibility && (
                             <div className="flex items-start gap-2">
-                              <GraduationCap className="w-3.5 h-3.5 text-[#9A3412] shrink-0 mt-0.5" />
+                              <GraduationCap className="w-3.5 h-3.5 text-[#FF6B00] shrink-0 mt-0.5" />
                               <span className="line-clamp-1">{job.eligibility}</span>
                             </div>
                           )}
@@ -155,7 +155,7 @@ export default function CareersPage() {
                         <button
                           type="button"
                           onClick={() => handleApplyClick(roleSelectLabel)}
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-black text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#FF6B00] hover:bg-[#E05E00] text-white font-black text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
                         >
                           <span>Apply Now</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -185,7 +185,7 @@ export default function CareersPage() {
                 <div className="flex items-start justify-between gap-4 p-6 sm:p-8 border-b border-slate-200 bg-subtle/50 shrink-0">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                      <span className="px-3 py-1 rounded-full bg-[#C2410C] text-white text-[10px] font-black uppercase tracking-widest">
+                      <span className="px-3 py-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-black uppercase tracking-widest">
                         {activeJob.employmentType} • Open
                       </span>
                       {activeJob.department && (
@@ -219,7 +219,7 @@ export default function CareersPage() {
                     {activeJob.duration && (
                       <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 mb-1">
-                          <Clock className="w-3.5 h-3.5 text-[#9A3412]" />
+                          <Clock className="w-3.5 h-3.5 text-[#FF6B00]" />
                           <span>Duration</span>
                         </div>
                         <div className="text-xs sm:text-sm font-bold text-slate-900">{activeJob.duration}</div>
@@ -227,7 +227,7 @@ export default function CareersPage() {
                     )}
                     <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                       <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#9A3412]" />
+                        <MapPin className="w-3.5 h-3.5 text-[#FF6B00]" />
                         <span>Location</span>
                       </div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900">{activeJob.location}</div>
@@ -235,7 +235,7 @@ export default function CareersPage() {
                     {activeJob.eligibility && (
                       <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 mb-1">
-                          <GraduationCap className="w-3.5 h-3.5 text-[#9A3412]" />
+                          <GraduationCap className="w-3.5 h-3.5 text-[#FF6B00]" />
                           <span>Eligibility</span>
                         </div>
                         <div className="text-xs sm:text-sm font-bold text-slate-900">{activeJob.eligibility}</div>
@@ -244,7 +244,7 @@ export default function CareersPage() {
                     {activeJob.compensation && (
                       <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 mb-1">
-                          <Briefcase className="w-3.5 h-3.5 text-[#9A3412]" />
+                          <Briefcase className="w-3.5 h-3.5 text-[#FF6B00]" />
                           <span>Compensation</span>
                         </div>
                         <div className="text-xs sm:text-sm font-bold text-slate-900">{activeJob.compensation}</div>
@@ -264,13 +264,13 @@ export default function CareersPage() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200">
                       <h4 className="text-xs font-black text-[#002B66] uppercase tracking-wider mb-3 font-heading flex items-center gap-2">
-                        <Cpu className="w-4 h-4 text-[#9A3412]" />
+                        <Cpu className="w-4 h-4 text-[#FF6B00]" />
                         <span>Key Responsibilities</span>
                       </h4>
                       <ul className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
                         {activeJob.responsibilities.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#9A3412] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6B00] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -279,7 +279,7 @@ export default function CareersPage() {
 
                     <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200">
                       <h4 className="text-xs font-black text-[#002B66] uppercase tracking-wider mb-3 font-heading flex items-center gap-2">
-                        <GraduationCap className="w-4 h-4 text-[#9A3412]" />
+                        <GraduationCap className="w-4 h-4 text-[#FF6B00]" />
                         <span>Who Can Apply</span>
                       </h4>
                       <ul className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
@@ -295,13 +295,13 @@ export default function CareersPage() {
                     {activeJob.benefits && (
                       <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200">
                         <h4 className="text-xs font-black text-[#002B66] uppercase tracking-wider mb-3 font-heading flex items-center gap-2">
-                          <Award className="w-4 h-4 text-[#9A3412]" />
+                          <Award className="w-4 h-4 text-[#FF6B00]" />
                           <span>What You Gain</span>
                         </h4>
                         <ul className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
                           {activeJob.benefits.map((item, idx) => (
                             <li key={idx} className="flex items-start gap-2">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#9A3412] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6B00] shrink-0 mt-0.5" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -337,7 +337,7 @@ export default function CareersPage() {
                         Apply online below, or email your resume &amp; college ID details to{" "}
                         <a
                           href={`mailto:${activeJob.howToApply.email}?subject=${encodeURIComponent(activeJob.howToApply.subjectFormat)}`}
-                          className="text-[#9A3412] font-bold underline"
+                          className="text-[#FF6B00] font-bold underline"
                         >
                           {activeJob.howToApply.email}
                         </a>{" "}
@@ -371,7 +371,7 @@ export default function CareersPage() {
                   <button
                     type="button"
                     onClick={() => handleApplyClick(getCareerRoleLabel(activeJob))}
-                    className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-black uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#FF6B00] hover:bg-[#E05E00] text-white text-xs font-black uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
                   >
                     <span>Apply Now</span>
                     <ArrowRight className="w-4 h-4" />

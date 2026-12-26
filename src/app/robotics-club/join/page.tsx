@@ -340,7 +340,7 @@ export default function JoinClubPage() {
                         name="countryCode"
                         value={formData.countryCode}
                         onChange={handleChange}
-                        className="w-[95px] bg-white border border-slate-300 rounded-xl px-2 py-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#FF6A00]"
+                        className="w-[95px] bg-white border border-slate-300 rounded-xl px-2 py-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#FF6B00]"
                         aria-label="Country Code"
                       >
                         {COMMON_COUNTRY_CODES.map((c) => (
@@ -558,7 +558,7 @@ export default function JoinClubPage() {
                   <button 
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FF6A00] hover:bg-[#E05300] text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition-all duration-200 cursor-pointer disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition-all duration-200 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? "Submitting..." : "Submit Application"} <Send className="w-4 h-4 ml-1" />
                   </button>

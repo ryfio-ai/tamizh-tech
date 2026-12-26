@@ -296,9 +296,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     whatsappMessage: "Hi Tamizh Tech, I am interested in your 3D Printing service for prototypes / custom parts.",
     seo: {
-      title: "High-Precision 3D Printing Services in Coimbatore | Tamizh Tech",
-      description: "Professional 3D printing services in Coimbatore. Fast turnaround prototyping, custom parts, robotic components, and miniatures in PLA, PETG, and TPU. Get a quote.",
-      keywords: ["3d printing coimbatore", "3d printing service coimbatore", "rapid prototyping coimbatore", "PLA PETG TPU 3d printing", "custom robotics 3d printing"]
+      title: "3D Printing Services Coimbatore & Tamil Nadu | FDM & SLA",
+      description: "FDM and SLA 3D printing services in Coimbatore, Tamil Nadu and India. Functional prototypes, enclosures, custom 3D printed parts and small batches in PLA, ABS, PETG and TPU.",
+      keywords: ["3d printing coimbatore", "3d printing services tamil nadu", "fdm 3d printing coimbatore", "sla 3d printing india", "rapid prototyping india", "custom 3d printed components"]
     }
   },
 
@@ -493,9 +493,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     whatsappMessage: "Hi Tamizh Tech, I need a Laser Cutting requirement for Stainless Steel parts.",
     seo: {
-      title: "Precision Stainless Steel Laser Cutting in Coimbatore | Tamizh Tech",
-      description: "Industrial fiber laser cutting specialized strictly in Stainless Steel (SS 304, SS 316) sheet metal. High-accuracy CAD nesting, burr-free edges, no wood/MDF. Get a quote.",
-      keywords: ["laser cutting coimbatore", "stainless steel laser cutting coimbatore", "fiber laser cutting", "SS 304 laser cutting", "sheet metal cutting coimbatore"]
+      title: "SS304 & SS316 Laser Cutting Coimbatore & Tamil Nadu",
+      description: "Precision CNC fiber laser cutting and fabrication strictly for Stainless Steel (SS 304 & SS 316) in Coimbatore, Tamil Nadu and India. Robot chassis, brackets and sheet metal parts.",
+      keywords: ["laser cutting services coimbatore", "stainless steel laser cutting tamil nadu", "ss304 laser cutting", "ss316 laser cutting", "robotics chassis fabrication", "custom metal fabrication coimbatore"]
     }
   },
 
@@ -874,8 +874,8 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     whatsappMessage: "Hi Tamizh Tech, I need PCB Design/Fabrication/Assembly support for my hardware project.",
     seo: {
-      title: "PCB Fabrication & Turnkey PCBA Services in Coimbatore | Tamizh Tech",
-      description: "Premier turnkey PCB design, bare board fabrication, and SMT/THT assembly (PCBA) services in Coimbatore, India. 1-4 layer FR-4, Lead-Free HASL, ENIG, rapid prototyping. Direct quotation.",
+      title: "PCB Design, Fabrication & Assembly India | Coimbatore",
+      description: "Turnkey PCB design, 1-4 layer FR-4 fabrication, and SMT/THT assembly (PCBA) from Coimbatore, India. No MOQ prototyping, small-batch PCBA, Lead-Free HASL/ENIG and DFM review.",
       keywords: [
         "pcb fabrication service india",
         "pcb design coimbatore",
@@ -1061,9 +1061,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     whatsappMessage: "Hi Tamizh Tech, I have a Robotics & Automation requirement.",
     seo: {
-      title: "Custom Robotics & Automation Engineering | Tamizh Tech Coimbatore",
-      description: "Custom robotics engineering in Coimbatore. Competition combat robots, autonomous mobile platforms, robotic arms, and embedded motion control. Get a consultation.",
-      keywords: ["robotics company coimbatore", "custom robotics engineering", "competition robots india", "autonomous mobile robots coimbatore", "combat bot manufacturer"]
+      title: "Custom Robotics Engineering & Automation India",
+      description: "Custom robotics engineering and prototyping from Coimbatore, India. Mechatronic chassis design, motor control PCBs, autonomous sensing and embedded robotics development.",
+      keywords: ["robotics engineering coimbatore", "robotics product development india", "custom robot development", "mechatronics product development", "robotics engineering partner india"]
     }
   },
 
@@ -1238,9 +1238,9 @@ export const commercialServices: Record<string, CommercialServiceDetail> = {
     ],
     whatsappMessage: "Hi Tamizh Tech, I have an Industrial Automation requirement.",
     seo: {
-      title: "Industrial Automation Solutions in Coimbatore | PLC & SCADA | Tamizh Tech",
-      description: "B2B industrial automation in Coimbatore & Tamil Nadu. PLC programming (Siemens, Delta), SCADA/HMI dashboards, control panel fabrication, and machine retrofits. Request a quote.",
-      keywords: ["industrial automation coimbatore", "PLC programming coimbatore", "SCADA panel coimbatore", "machine retrofit coimbatore", "factory automation tamil nadu"]
+      title: "Industrial Automation Coimbatore & Tamil Nadu | PLC & SCADA",
+      description: "Industrial automation services in Coimbatore and Tamil Nadu: PLC programming, SCADA/HMI panels, sensor integration, machine vision and Industrial IoT solutions.",
+      keywords: ["industrial automation coimbatore", "industrial automation tamil nadu", "industrial automation services india", "custom automation systems", "industrial iot development"]
     }
   }
 };

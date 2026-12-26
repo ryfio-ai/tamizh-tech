@@ -45,14 +45,14 @@ export function DecaShowcaseSection() {
           {/* Left: Soft Launch Positioning */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6A00]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#FF6B00]">
                 {DECA_PRODUCT.eyebrow}
               </span>
               <span
                 style={{ color: "#FFFFFF" }}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#FF6A00]" />
+                <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
                 {DECA_PRODUCT.statusBadge}
               </span>
             </div>
@@ -88,7 +88,7 @@ export function DecaShowcaseSection() {
                   })
                 }
                 style={{ color: "#FFFFFF" }}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FF6B00] hover:bg-[#E05E00] text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
               >
                 <span>Apply for Pilot Program</span>
                 <ArrowRight className="w-4 h-4" />
@@ -132,7 +132,7 @@ export function DecaShowcaseSection() {
                     Key Features
                   </span>
                   <span
-                    style={{ color: "#FF6A00" }}
+                    style={{ color: "#FF6B00" }}
                     className="text-[11px] font-mono font-bold uppercase tracking-wider"
                   >
                     Mid-2027
@@ -143,7 +143,7 @@ export function DecaShowcaseSection() {
                   {DECA_FEATURES.map((feature) => (
                     <div key={feature.id} className="space-y-1.5">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#FF6B00] shrink-0" />
                         <span
                           style={{ color: "#FFFFFF" }}
                           className="text-sm font-bold"

@@ -128,7 +128,7 @@ export default function RoboticsClubPage() {
                   <Button
                     variant="primary"
                     size="lg"
-                    className="!bg-[#FF6A00] hover:!bg-[#E05300] text-white font-bold px-7 py-3.5 rounded-full"
+                    className="!bg-[#FF6B00] hover:!bg-[#E05E00] text-white font-bold px-7 py-3.5 rounded-full"
                   >
                     Join Tamizh Robotics Club <ArrowRight className="w-4 h-4 ml-1.5" />
                   </Button>

@@ -117,7 +117,7 @@ export default function IndustrialConsultationForm() {
   );
 
   const formInputClass =
-    "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-xs transition-all";
+    "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-xs transition-all";
 
   if (status === "success") {
     return (
@@ -243,7 +243,7 @@ export default function IndustrialConsultationForm() {
             <select
               value={form.countryCode}
               onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
-              className="w-[95px] bg-white border border-slate-300 rounded-xl px-2 py-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-xs"
+              className="w-[95px] bg-white border border-slate-300 rounded-xl px-2 py-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-xs"
               aria-label="Country Code"
             >
               {COMMON_COUNTRY_CODES.map((c) => (
@@ -262,7 +262,7 @@ export default function IndustrialConsultationForm() {
                 const val = e.target.value.replace(/\D/g, "").slice(0, 10);
                 setForm({ ...form, mobile: val });
               }}
-              className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 shadow-xs font-mono tracking-wide"
+              className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/20 shadow-xs font-mono tracking-wide"
             />
           </div>
           <span className="text-[10px] text-slate-400">
@@ -389,7 +389,7 @@ export default function IndustrialConsultationForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="flex-1 justify-center py-4 px-6 bg-[#FF6A00] hover:bg-[#E05300] text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition-all inline-flex items-center disabled:opacity-50 cursor-pointer"
+          className="flex-1 justify-center py-4 px-6 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/25 transition-all inline-flex items-center disabled:opacity-50 cursor-pointer"
         >
           {status === "submitting" ? (
             <>

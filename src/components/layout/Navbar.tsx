@@ -125,8 +125,8 @@ export function Navbar() {
   const navButtonClass = (active: boolean) =>
     `flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap ${
       active
-        ? "text-[#C2410C] bg-orange-50"
-        : "text-[#002B66] hover:text-[#C2410C] hover:bg-slate-50"
+        ? "text-[#FF6B00] bg-orange-50"
+        : "text-[#002B66] hover:text-[#FF6B00] hover:bg-slate-50"
     }`;
 
   return (
@@ -143,7 +143,7 @@ export function Navbar() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] rounded-lg"
+            className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-lg"
           >
             <Image
               src="/logo/TTRC LOGO.png"
@@ -155,7 +155,7 @@ export function Navbar() {
             />
             <div className="flex flex-col leading-none">
               <span className="text-sm font-extrabold tracking-tight text-[#002B66]">
-                TAMIZH <span className="text-[#C2410C]">TECH</span>
+                TAMIZH <span className="text-[#FF6B00]">TECH</span>
               </span>
               <span className="text-[7.5px] font-bold uppercase tracking-[0.14em] text-slate-500 mt-0.5">
                 Private Limited
@@ -210,7 +210,7 @@ export function Navbar() {
                         </span>
                         <Link
                           href={manufacturingMenu.viewAllHref}
-                          className="text-[11px] font-bold text-[#FF6A00] hover:underline"
+                          className="text-[11px] font-bold text-[#FF6B00] hover:underline"
                         >
                           {manufacturingMenu.viewAllLabel} →
                         </Link>
@@ -223,11 +223,11 @@ export function Navbar() {
                             className="block px-2.5 py-2 rounded-xl hover:bg-slate-50 transition-colors group"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6A00] transition-colors">
+                              <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6B00] transition-colors">
                                 {item.label}
                               </span>
                               {item.badge && (
-                                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-orange-50 text-[#FF6A00]">
+                                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-orange-50 text-[#FF6B00]">
                                   {item.badge}
                                 </span>
                               )}
@@ -282,7 +282,7 @@ export function Navbar() {
                         </span>
                         <Link
                           href={rdMenu.viewAllHref}
-                          className="text-[11px] font-bold text-[#FF6A00] hover:underline"
+                          className="text-[11px] font-bold text-[#FF6B00] hover:underline"
                         >
                           {rdMenu.viewAllLabel} →
                         </Link>
@@ -295,7 +295,7 @@ export function Navbar() {
                             className="block px-2.5 py-2 rounded-xl hover:bg-slate-50 transition-colors group"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6A00] transition-colors">
+                              <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6B00] transition-colors">
                                 {item.label}
                               </span>
                               {item.badge && (
@@ -350,7 +350,7 @@ export function Navbar() {
                           href={item.href}
                           className="block px-2.5 py-2 rounded-xl hover:bg-slate-50 transition-colors group"
                         >
-                          <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6A00] transition-colors block">
+                          <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6B00] transition-colors block">
                             {item.label}
                           </span>
                           <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -398,7 +398,7 @@ export function Navbar() {
                           href={item.href}
                           className="block px-2.5 py-2 rounded-xl hover:bg-slate-50 transition-colors group"
                         >
-                          <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6A00] transition-colors block">
+                          <span className="text-xs font-bold text-[#002B66] group-hover:text-[#FF6B00] transition-colors block">
                             {item.label}
                           </span>
                           <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -426,7 +426,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="w-8 h-8 flex items-center justify-center text-slate-500 hover:text-[#002B66] bg-slate-100 hover:bg-slate-200/80 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6A00]"
+              className="w-8 h-8 flex items-center justify-center text-slate-500 hover:text-[#002B66] bg-slate-100 hover:bg-slate-200/80 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
               aria-label="Open global search"
               title="Search (Ctrl+K)"
             >
@@ -438,7 +438,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackMarketingEvent("store_click", { location: "navbar" })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#002B66] hover:text-[#FF6A00] border border-slate-300 hover:border-[#FF6A00] rounded-full transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-[#844AFB] hover:bg-[#6D32E6] rounded-full shadow-xs transition-colors whitespace-nowrap"
             >
               <span>TTRC Store</span>
               <ExternalLink className="w-3 h-3" />
@@ -447,7 +447,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => openQuote()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-xs transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-xs transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -467,7 +467,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-[#002B66] rounded-full hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#FF6A00]"
+              className="p-2 text-[#002B66] rounded-full hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -501,7 +501,7 @@ export function Navbar() {
                 <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
                   <Image src="/logo/TTRC LOGO.png" alt="Tamizh Tech" width={30} height={30} />
                   <span className="font-extrabold text-[#002B66] text-sm">
-                    TAMIZH <span className="text-[#FF6A00]">TECH</span>
+                    TAMIZH <span className="text-[#FF6B00]">TECH</span>
                   </span>
                 </Link>
                 <button
@@ -539,7 +539,7 @@ export function Navbar() {
                           key={item.label}
                           href={item.href}
                           onClick={() => setIsOpen(false)}
-                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6A00]"
+                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6B00]"
                         >
                           {item.label}
                         </Link>
@@ -569,7 +569,7 @@ export function Navbar() {
                           key={item.label}
                           href={item.href}
                           onClick={() => setIsOpen(false)}
-                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6A00]"
+                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6B00]"
                         >
                           {item.label}
                         </Link>
@@ -595,7 +595,7 @@ export function Navbar() {
                           key={item.label}
                           href={item.href}
                           onClick={() => setIsOpen(false)}
-                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6A00]"
+                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6B00]"
                         >
                           {item.label}
                         </Link>
@@ -621,7 +621,7 @@ export function Navbar() {
                           key={item.label}
                           href={item.href}
                           onClick={() => setIsOpen(false)}
-                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6A00]"
+                          className="block px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-[#FF6B00]"
                         >
                           {item.label}
                         </Link>
@@ -646,10 +646,10 @@ export function Navbar() {
                       trackMarketingEvent("store_click", { location: "mobile_drawer" });
                       setIsOpen(false);
                     }}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-[#002B66] hover:border-[#FF6A00]"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#844AFB] hover:bg-[#6D32E6] text-xs font-bold text-white transition-colors"
                   >
                     <span>TTRC Store (ttrc.store)</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#FF6A00]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-white" />
                   </a>
                 </div>
               </div>
@@ -658,7 +658,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => openQuote()}
-                  className="w-full py-3 bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-sm"
+                  className="w-full py-3 bg-[#FF6B00] hover:bg-[#E05E00] text-white font-bold text-xs uppercase tracking-wider rounded-full shadow-sm"
                 >
                   Request a Quote
                 </button>

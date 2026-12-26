@@ -18,7 +18,7 @@ export const DECA_PRODUCT = {
   homepageDescription:
     "DECA is an agricultural robotics system developed by Tamizh Tech, designed to assist poultry farm operators with litter management, environmental monitoring, and intelligent farm alerts.",
   canonicalPath: "/research-and-development/deca",
-  seoTitle: "DECA – Smart Poultry Management Robot | Tamizh Tech",
+  seoTitle: "DECA – Smart Poultry Management Robot",
   seoDescription:
     "DECA is a smart broiler poultry management robot by Tamizh Tech in Coimbatore for litter management, shed monitoring, and intelligent alerts. Launching Mid-2027.",
   conceptVisualPath: null as string | null,

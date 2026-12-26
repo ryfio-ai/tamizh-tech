@@ -24,14 +24,14 @@ import { RoboticsIcon, AIIcon, IoTIcon, EmbeddedIcon, AutomationIcon, MfgIcon } 
 import IndustrialConsultationForm from "@/components/forms/IndustrialConsultationForm";
 
 export const metadata: Metadata = {
-  title: "Industrial Automation & Robotics | Coimbatore | Tamizh Tech",
+  title: "Industrial Automation & Robotics | Coimbatore",
   description:
     "Industrial automation, PLC/SCADA engineering, machine vision, AGV/AMR robotics, and IoT monitoring solutions built in Coimbatore, Tamil Nadu.",
   alternates: {
     canonical: "https://www.tamizhtech.in/industries",
   },
   openGraph: {
-    title: "Industrial Automation & Robotics | Coimbatore | Tamizh Tech",
+    title: "Industrial Automation & Robotics | Coimbatore",
     description:
       "Custom industrial automation, PLC/SCADA engineering, machine vision, and robotics solutions from Coimbatore.",
     url: "https://www.tamizhtech.in/industries",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Industrial Automation & Robotics | Coimbatore | Tamizh Tech",
+    title: "Industrial Automation & Robotics | Coimbatore",
     description: "PLC/SCADA, machine vision, IoT monitoring, and custom robotics from Coimbatore.",
     images: ["/logo/banner.png"],
   },

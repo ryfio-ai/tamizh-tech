@@ -145,7 +145,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <span className="text-text-muted text-xs block">Corporate Working Office</span>
-                    Thiruchendur Gdn Rd, Kurumbapalayam, Coimbatore, Tamil Nadu 641107
+                    Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam, Coimbatore, Tamil Nadu 641107
                   </div>
                   <div className="sm:col-span-2">
                     <span className="text-text-muted text-xs block">Registered Address</span>
@@ -359,7 +359,7 @@ export default function AboutPage() {
 
       {/* CTA - Final Manufacturing Pitch */}
       <section className="bg-white py-24 text-text-primary border-t border-border/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,106,0,0.06)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255, 107, 0,0.06)_0%,transparent_70%)] pointer-events-none" />
         <div className="container relative z-10 px-6 max-w-4xl mx-auto text-center">
           <AnimatedSection>
             <h2 className="text-3xl md:text-4xl font-black font-heading tracking-tight mb-4 text-text-primary uppercase">
@@ -370,7 +370,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/contact" className="w-full sm:w-auto">
-                <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold text-white !bg-[#FF6A00] hover:!bg-[#E05300] px-8 py-3.5 rounded-lg border-none shadow-lg shadow-orange-500/25 transition-all">
+                <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold text-white !bg-[#FF6B00] hover:!bg-[#E05E00] px-8 py-3.5 rounded-lg border-none shadow-lg shadow-orange-500/25 transition-all">
                   Get a Manufacturing Quote <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>
