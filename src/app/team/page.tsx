@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   },
 };
 
+const SHOW_FOUNDER_BIOS = false;
+const SHOW_FOUNDER_CORE_DOMAINS = false;
+
 const tamizharasanCoreDomains = [
   "Robotics",
   "Artificial Intelligence",
@@ -92,7 +95,7 @@ export default function TeamPage() {
             {/* Managing Director: Krishnan Tamizharasan Detailed Profile */}
             <div className="bg-subtle/60 border border-border rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:border-accent/40 transition-colors">
               <div>
-                <div className="flex flex-col sm:flex-row sm:items-start gap-5 mb-6">
+                <div className={`flex flex-col sm:flex-row sm:items-start gap-5 ${SHOW_FOUNDER_BIOS || SHOW_FOUNDER_CORE_DOMAINS ? "mb-6" : "mb-2"}`}>
                   <div className="relative w-24 h-28 rounded-2xl overflow-hidden border border-slate-200 shrink-0 bg-white">
                     <Image
                       src="/team/Tamizharasan K.PNG"
@@ -120,41 +123,45 @@ export default function TeamPage() {
                   </div>
                 </div>
 
-                {/* Biography */}
-                <div className="space-y-3 text-sm text-text-secondary leading-relaxed mb-6">
-                  <p>
-                    Krishnan Tamizharasan is a robotics and technology entrepreneur with an academic background in Electronics and Communication Engineering and advanced specialization in Robotics and Artificial Intelligence.
-                  </p>
-                  <p>
-                    He holds a Bachelor of Engineering (B.E.) in Electronics and Communication Engineering from Adithya Institute of Technology, Coimbatore, and a Master of Technology (M.Tech.) in Robotics and Artificial Intelligence from Sri Ramakrishna Institute of Technology, Coimbatore.
-                  </p>
-                  <p>
-                    As the Founder and Managing Director of Tamizh Tech Private Limited, he leads the company&apos;s vision, technical direction and product engineering initiatives, focusing on developing innovative robotics platforms, autonomous systems and intelligent hardware solutions.
-                  </p>
-                  <p>
-                    His expertise and interests span robotics engineering, embedded systems, electronic hardware development, PCB design and assembly, motor drivers, control systems and autonomous robotic technologies.
-                  </p>
-                  <p>
-                    He is focused on transforming engineering concepts into practical, reliable and scalable technology products through research, development and continuous innovation.
-                  </p>
-                </div>
-
-                {/* Core Domains */}
-                <div className="mb-6">
-                  <span className="text-[10px] font-mono font-black uppercase tracking-widest text-text-muted block mb-2.5">
-                    CORE DOMAINS
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {tamizharasanCoreDomains.map((domain) => (
-                      <span
-                        key={domain}
-                        className="px-3 py-1 rounded-lg bg-white border border-border text-xs font-semibold text-text-primary"
-                      >
-                        {domain}
-                      </span>
-                    ))}
+                {/* Biography (hidden when SHOW_FOUNDER_BIOS is false) */}
+                {SHOW_FOUNDER_BIOS && (
+                  <div className="space-y-3 text-sm text-text-secondary leading-relaxed mb-6">
+                    <p>
+                      Krishnan Tamizharasan is a robotics and technology entrepreneur with an academic background in Electronics and Communication Engineering and advanced specialization in Robotics and Artificial Intelligence.
+                    </p>
+                    <p>
+                      He holds a Bachelor of Engineering (B.E.) in Electronics and Communication Engineering from Adithya Institute of Technology, Coimbatore, and a Master of Technology (M.Tech.) in Robotics and Artificial Intelligence from Sri Ramakrishna Institute of Technology, Coimbatore.
+                    </p>
+                    <p>
+                      As the Founder and Managing Director of Tamizh Tech Private Limited, he leads the company&apos;s vision, technical direction and product engineering initiatives, focusing on developing innovative robotics platforms, autonomous systems and intelligent hardware solutions.
+                    </p>
+                    <p>
+                      His expertise and interests span robotics engineering, embedded systems, electronic hardware development, PCB design and assembly, motor drivers, control systems and autonomous robotic technologies.
+                    </p>
+                    <p>
+                      He is focused on transforming engineering concepts into practical, reliable and scalable technology products through research, development and continuous innovation.
+                    </p>
                   </div>
-                </div>
+                )}
+
+                {/* Core Domains (hidden when SHOW_FOUNDER_CORE_DOMAINS is false) */}
+                {SHOW_FOUNDER_CORE_DOMAINS && (
+                  <div className="mb-6">
+                    <span className="text-[10px] font-mono font-black uppercase tracking-widest text-text-muted block mb-2.5">
+                      CORE DOMAINS
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {tamizharasanCoreDomains.map((domain) => (
+                        <span
+                          key={domain}
+                          className="px-3 py-1 rounded-lg bg-white border border-border text-xs font-semibold text-text-primary"
+                        >
+                          {domain}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="pt-5 border-t border-border/70 flex items-center justify-end">
@@ -184,7 +191,7 @@ export default function TeamPage() {
             {/* Director: Sathish Kumar P. Detailed Profile */}
             <div className="bg-subtle/60 border border-border rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:border-accent/40 transition-colors">
               <div>
-                <div className="flex flex-col sm:flex-row sm:items-start gap-5 mb-6">
+                <div className={`flex flex-col sm:flex-row sm:items-start gap-5 ${SHOW_FOUNDER_BIOS || SHOW_FOUNDER_CORE_DOMAINS ? "mb-6" : "mb-2"}`}>
                   <div className="relative w-24 h-28 rounded-2xl overflow-hidden border border-slate-200 shrink-0 bg-white">
                     <Image
                       src="/team/sathish.jpeg"
@@ -212,41 +219,45 @@ export default function TeamPage() {
                   </div>
                 </div>
 
-                {/* Biography */}
-                <div className="space-y-3 text-sm text-text-secondary leading-relaxed mb-6">
-                  <p>
-                    Sathish Kumar P. is a Production Engineering graduate from PSG College of Technology, entrepreneur, and product builder with a strong focus on the intersection of engineering, technology, and business. As Director &amp; Co-founder of <strong className="text-text-primary">TAMIZH TECH PRIVATE LIMITED</strong>, he builds technology-driven products and business initiatives across robotics, automation, software, and engineering.
-                  </p>
-                  <p>
-                    As a <strong className="text-text-primary">first-generation founder</strong>—the first entrepreneur in his family—his journey began with a passion for robotics, coding, and hands-on engineering, evolving into product creation, company operations, and building from the ground up.
-                  </p>
-                  <p>
-                    His experience spans AI, robotics, manufacturing, product development, and full-stack software development. At Tamizh Tech, he has contributed across technology, product development, and business operations—including initiatives such as <strong className="text-text-primary">TamizhTech.in</strong>, <strong className="text-text-primary">TTRC Store</strong>, <strong className="text-text-primary">Tamizh Tech ERP</strong>, and <strong className="text-text-primary">Thiranoli</strong>—alongside hands-on exposure to component selection, BOM preparation, supplier coordination, manufacturing feasibility, automation, and digital product engineering.
-                  </p>
-                  <p>
-                    Driven by the intersection of <strong className="text-text-primary">AI × Manufacturing × Technology</strong>, he focuses on connecting engineering fundamentals with customer needs to create practical, high-value hardware and software products.
-                  </p>
-                  <p className="font-bold text-text-primary pt-1">
-                    First-generation founder. Engineer by education. Product builder by passion. Always learning, always building.
-                  </p>
-                </div>
-
-                {/* Core Domains */}
-                <div className="mb-6">
-                  <span className="text-[10px] font-mono font-black uppercase tracking-widest text-text-muted block mb-2.5">
-                    CORE DOMAINS
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {sathishCoreDomains.map((domain) => (
-                      <span
-                        key={domain}
-                        className="px-3 py-1 rounded-lg bg-white border border-border text-xs font-semibold text-text-primary"
-                      >
-                        {domain}
-                      </span>
-                    ))}
+                {/* Biography (hidden when SHOW_FOUNDER_BIOS is false) */}
+                {SHOW_FOUNDER_BIOS && (
+                  <div className="space-y-3 text-sm text-text-secondary leading-relaxed mb-6">
+                    <p>
+                      Sathish Kumar P. is a Production Engineering graduate from PSG College of Technology, entrepreneur, and product builder with a strong focus on the intersection of engineering, technology, and business. As Director &amp; Co-founder of <strong className="text-text-primary">TAMIZH TECH PRIVATE LIMITED</strong>, he builds technology-driven products and business initiatives across robotics, automation, software, and engineering.
+                    </p>
+                    <p>
+                      As a <strong className="text-text-primary">first-generation founder</strong>—the first entrepreneur in his family—his journey began with a passion for robotics, coding, and hands-on engineering, evolving into product creation, company operations, and building from the ground up.
+                    </p>
+                    <p>
+                      His experience spans AI, robotics, manufacturing, product development, and full-stack software development. At Tamizh Tech, he has contributed across technology, product development, and business operations—including initiatives such as <strong className="text-text-primary">TamizhTech.in</strong>, <strong className="text-text-primary">TTRC Store</strong>, <strong className="text-text-primary">Tamizh Tech ERP</strong>, and <strong className="text-text-primary">Thiranoli</strong>—alongside hands-on exposure to component selection, BOM preparation, supplier coordination, manufacturing feasibility, automation, and digital product engineering.
+                    </p>
+                    <p>
+                      Driven by the intersection of <strong className="text-text-primary">AI × Manufacturing × Technology</strong>, he focuses on connecting engineering fundamentals with customer needs to create practical, high-value hardware and software products.
+                    </p>
+                    <p className="font-bold text-text-primary pt-1">
+                      First-generation founder. Engineer by education. Product builder by passion. Always learning, always building.
+                    </p>
                   </div>
-                </div>
+                )}
+
+                {/* Core Domains (hidden when SHOW_FOUNDER_CORE_DOMAINS is false) */}
+                {SHOW_FOUNDER_CORE_DOMAINS && (
+                  <div className="mb-6">
+                    <span className="text-[10px] font-mono font-black uppercase tracking-widest text-text-muted block mb-2.5">
+                      CORE DOMAINS
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {sathishCoreDomains.map((domain) => (
+                        <span
+                          key={domain}
+                          className="px-3 py-1 rounded-lg bg-white border border-border text-xs font-semibold text-text-primary"
+                        >
+                          {domain}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="pt-5 border-t border-border/70 flex items-center justify-end">
