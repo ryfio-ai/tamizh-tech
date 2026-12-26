@@ -308,7 +308,7 @@ export function Footer() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#FF6B00] shrink-0" />
-                  <span><strong className="text-[#002B66]">Headquarters:</strong> Unit 1 - Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam, Coimbatore, Tamil Nadu 641107, India</span>
+                  <span><strong className="text-[#002B66]">Unit 1:</strong> Sri Vari Garden, 22, 3rd Cross, Kurumbapalayam, Sarcarsamakulam, Coimbatore, Tamil Nadu 641107, India</span>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-slate-500">
                   <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
