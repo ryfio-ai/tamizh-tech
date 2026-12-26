@@ -16,7 +16,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, onDiscuss, className }: ProjectCardProps) {
   const isCompleted = project.projectType === "completed";
   const projectHref = getProjectUrl(project.categorySlug, project.slug);
-  const imageSrc = project.coverImage || (isCompleted ? "/hero-combined.jpg" : "/hero-robotics.jpg");
+  const imageSrc = project.coverImage || (isCompleted ? "/pcb.jpg" : "/hero-robotics.jpg");
 
   return (
     <div

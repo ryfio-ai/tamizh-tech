@@ -14,7 +14,7 @@ export function GlobalSiteGraphSchema() {
         "slogan": "Engineering What's Next.",
         "url": "https://www.tamizhtech.in/",
         "logo": "https://www.tamizhtech.in/logo.png",
-        "image": "https://www.tamizhtech.in/hero-combined.jpg",
+        "image": "https://www.tamizhtech.in/logo/banner.png",
         "description": "TAMIZH TECH PRIVATE LIMITED (CIN: U28299TZ2026PTC041878) is an Indian robotics and hardware engineering company headquartered in Kurumbapalayam, Coimbatore, Tamil Nadu, providing PCB fabrication and assembly, 3D printing, SS 304/316 laser cutting, embedded systems, industrial automation, and custom product development.",
         "telephone": "+918148045030",
         "email": "tamizhtechpvtltd@gmail.com",
